@@ -1,0 +1,10 @@
+﻿[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "it.ironlog.pro",
+    "sha256_cert_fingerprints": [
+      "A7:1D:6F:54:41:4E:5E:F7:F8:B2:44:F9:BC:46:BD:BB:00:D5:F4:5B:20:26:85:B8:F7:7C:CB:A3:0B:DC:C7:64"
+    ]
+  }
+}]

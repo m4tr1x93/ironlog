@@ -1,0 +1,3176 @@
+<!DOCTYPE html>
+<html lang="it" data-theme="apex">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>IronLog Pro — Gym Tracker & Biomechanical Atlas</title>
+  <meta name="theme-color" content="#050607" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="IronLog Pro" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="/icons/icon.svg" />
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,600;0,700;1,700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@600;700;800&display=swap');
+
+    /* =====================================================================
+       SISTEMA MULTI-TEMA DINAMICO (4 TEMI: APEX BLACK & LIME, IRON, CYBER, LIGHT)
+       ===================================================================== */
+    :root,
+    [data-theme="apex"] {
+      color-scheme: dark;
+      --bg-950: #050607;
+      --bg-900: #0b0e11;
+      --bg-800: #12171c;
+      --bg-700: #1b232b;
+      --text-main: #f8fafc;
+      --text-sub: #d1fae5;
+      --text-muted: #8b9bb0;
+      --accent: #b8ff01;
+      --accent-secondary: #84cc16;
+      --accent-hover: #ccff33;
+      --accent-contrast: #050800;
+      --accent-soft: rgba(184, 255, 1, 0.13);
+      --accent-glow: rgba(184, 255, 1, 0.32);
+      --border-col: rgba(184, 255, 1, 0.18);
+      --border-strong: rgba(184, 255, 1, 0.48);
+      --input-border: rgba(184, 255, 1, 0.32);
+      --glass-nav: rgba(7, 9, 11, 0.88);
+      --card-shadow: 0 14px 32px -8px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(184, 255, 1, 0.06);
+      --svg-bg: #070a0d;
+      --svg-grid: rgba(184, 255, 1, 0.06);
+      --svg-equip: #475569;
+      --svg-equip-hi: #94a3b8;
+      --svg-body: #e2e8f0;
+      --svg-limb: #cbd5e1;
+      --svg-arrow: #22c55e;
+      --hero-glow: radial-gradient(circle at 18% 0%, rgba(184, 255, 1, 0.11), transparent 42%),
+                   radial-gradient(circle at 85% 5%, rgba(132, 204, 22, 0.07), transparent 38%);
+    }
+
+    [data-theme="iron"] {
+      color-scheme: dark;
+      --bg-950: #090b10;
+      --bg-900: #10141f;
+      --bg-800: #181f2e;
+      --bg-700: #252f45;
+      --text-main: #f8fafc;
+      --text-sub: #cbd5e1;
+      --text-muted: #94a3b8;
+      --accent: #f97316;
+      --accent-secondary: #fb923c;
+      --accent-hover: #ea580c;
+      --accent-contrast: #ffffff;
+      --accent-soft: rgba(249, 115, 22, 0.15);
+      --accent-glow: rgba(249, 115, 22, 0.30);
+      --border-col: rgba(255, 255, 255, 0.11);
+      --border-strong: rgba(249, 115, 22, 0.45);
+      --input-border: rgba(148, 163, 184, 0.35);
+      --glass-nav: rgba(12, 16, 25, 0.88);
+      --card-shadow: 0 12px 28px -6px rgba(0, 0, 0, 0.5);
+      --svg-bg: #090c14;
+      --svg-grid: rgba(255, 255, 255, 0.04);
+      --svg-equip: #475569;
+      --svg-equip-hi: #94a3b8;
+      --svg-body: #e2e8f0;
+      --svg-limb: #cbd5e1;
+      --svg-arrow: #22c55e;
+      --hero-glow: radial-gradient(circle at 20% 0%, rgba(249, 115, 22, 0.10), transparent 40%);
+    }
+
+    [data-theme="cyber"] {
+      color-scheme: dark;
+      --bg-950: #000000;
+      --bg-900: #07080a;
+      --bg-800: #101318;
+      --bg-700: #1c212b;
+      --text-main: #ffffff;
+      --text-sub: #e2e8f0;
+      --text-muted: #8e96a4;
+      --accent: #a3e635;
+      --accent-secondary: #4ade80;
+      --accent-hover: #84cc16;
+      --accent-contrast: #040701;
+      --accent-soft: rgba(163, 230, 53, 0.14);
+      --accent-glow: rgba(163, 230, 53, 0.36);
+      --border-col: rgba(163, 230, 53, 0.22);
+      --border-strong: rgba(163, 230, 53, 0.52);
+      --input-border: rgba(163, 230, 53, 0.34);
+      --glass-nav: rgba(3, 4, 5, 0.92);
+      --card-shadow: 0 0 26px -6px rgba(163, 230, 53, 0.14);
+      --svg-bg: #030406;
+      --svg-grid: rgba(163, 230, 53, 0.06);
+      --svg-equip: #475569;
+      --svg-equip-hi: #94a3b8;
+      --svg-body: #f1f5f9;
+      --svg-limb: #cbd5e1;
+      --svg-arrow: #38bdf8;
+      --hero-glow: radial-gradient(circle at 50% 0%, rgba(163, 230, 53, 0.09), transparent 45%);
+    }
+
+    [data-theme="light"] {
+      color-scheme: light;
+      --bg-950: #f1f5f9;
+      --bg-900: #ffffff;
+      --bg-800: #f8fafc;
+      --bg-700: #e2e8f0;
+      --text-main: #0f172a;
+      --text-sub: #334155;
+      --text-muted: #52637a;
+      --accent: #2563eb;
+      --accent-secondary: #3b82f6;
+      --accent-hover: #1d4ed8;
+      --accent-contrast: #ffffff;
+      --accent-soft: rgba(37, 99, 235, 0.11);
+      --accent-glow: rgba(37, 99, 235, 0.24);
+      --border-col: #cbd5e1;
+      --border-strong: #64748b;
+      --input-border: #94a3b8;
+      --glass-nav: rgba(255, 255, 255, 0.92);
+      --card-shadow: 0 8px 24px -4px rgba(15, 23, 42, 0.07);
+      --svg-bg: #0f172a;
+      --svg-grid: rgba(255, 255, 255, 0.05);
+      --svg-equip: #475569;
+      --svg-equip-hi: #94a3b8;
+      --svg-body: #f1f5f9;
+      --svg-limb: #cbd5e1;
+      --svg-arrow: #22c55e;
+      --hero-glow: radial-gradient(circle at 20% 0%, rgba(37, 99, 235, 0.07), transparent 40%);
+    }
+
+    html {
+      accent-color: var(--accent);
+      scrollbar-color: var(--bg-700) var(--bg-950);
+      overflow-x: clip;
+      max-inline-size: 100%;
+    }
+
+    ::selection {
+      background-color: var(--accent);
+      color: var(--accent-contrast);
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-950);
+      background-image: var(--hero-glow);
+      background-repeat: no-repeat;
+      color: var(--text-main);
+      overflow-x: clip;
+      max-inline-size: 100%;
+      -webkit-tap-highlight-color: transparent;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+    @media (min-width: 768px) {
+      body {
+        background-attachment: fixed;
+      }
+    }
+
+    /* PWA Standalone / Safe-Area Support */
+    header.pwa-safe-top {
+      padding-top: env(safe-area-inset-top);
+    }
+    nav.pwa-safe-bottom {
+      padding-bottom: calc(0.375rem + env(safe-area-inset-bottom));
+    }
+    @media (max-width: 767px) {
+      body {
+        padding-bottom: calc(6rem + env(safe-area-inset-bottom));
+      }
+    }
+    .font-display {
+      font-family: 'Chakra Petch', sans-serif;
+    }
+    .font-mono-num {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* Utility Classes Tematizzate */
+    .t-bg-base { background-color: var(--bg-950); }
+    .t-bg-card { background-color: var(--bg-900); box-shadow: var(--card-shadow); }
+    .t-bg-elevated { background-color: var(--bg-800); }
+    .t-bg-control { background-color: var(--bg-700); }
+    .t-glass { background-color: var(--glass-nav); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); }
+    .t-border { border-color: var(--border-col); }
+    .t-border-strong { border-color: var(--border-strong); }
+    .t-input-border { border-color: var(--input-border); }
+    .t-text-main { color: var(--text-main); }
+    .t-text-sub { color: var(--text-sub); }
+    .t-text-muted { color: var(--text-muted); }
+    .t-accent-text { color: var(--accent); }
+    .t-accent-bg { background-color: var(--accent); color: var(--accent-contrast); }
+    .t-accent-bg:hover { background-color: var(--accent-hover); }
+    .t-accent-soft { background-color: var(--accent-soft); color: var(--accent); }
+    .t-accent-border { border-color: var(--accent); }
+    .t-svg-box {
+      background-color: var(--svg-bg);
+      background-image:
+        linear-gradient(to right, var(--svg-grid) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--svg-grid) 1px, transparent 1px);
+      background-size: 14px 14px;
+    }
+
+    /* Card hover & Apex Noir details */
+    .exercise-card {
+      position: relative;
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .exercise-card:hover {
+      transform: translateY(-2px);
+    }
+    [data-theme="apex"] .exercise-card.has-pr {
+      box-shadow: 0 12px 30px -8px rgba(0, 0, 0, 0.8), 0 0 20px -6px rgba(184, 255, 1, 0.22);
+    }
+
+    /* Logo Glow & Pulse */
+    .brand-emblem {
+      box-shadow: 0 0 22px -3px var(--accent-glow), inset 0 1px 1px rgba(255, 255, 255, 0.25);
+    }
+
+    @keyframes prPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.03); box-shadow: 0 0 24px var(--accent-glow); }
+    }
+    .pr-animate {
+      animation: prPulse 0.55s ease-in-out;
+    }
+
+    @media (forced-colors: active) {
+      .t-border, .t-border-strong, .t-accent-border, .t-input-border {
+        border-color: CanvasText;
+      }
+      .t-accent-bg {
+        background-color: Highlight;
+        color: HighlightText;
+      }
+    }
+
+    input[type=number]::-webkit-inner-spin-button,
+    input[type=number]::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    input[type=number] { -moz-appearance: textfield; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col pb-24 md:pb-12">
+
+  <!-- ===================================================================== -->
+  <!-- TOP NAVBAR CON NUOVO LOGO FORGED-PRO, SELETTORE 4 TEMI, TIMER & CLOUD -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-40 t-glass border-b t-border pwa-safe-top">
+    <!-- Subtle Top Accent Line -->
+    <div class="h-[2px] w-full bg-gradient-to-r from-transparent via-[var(--accent)] to-transparent opacity-80"></div>
+
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 sm:py-3 flex items-center justify-between gap-2 sm:gap-3">
+      <!-- Brand + Bespoke Logo -->
+      <div class="flex items-center gap-2.5 sm:gap-3.5 min-w-0 flex-1 md:flex-initial">
+        <div class="relative group cursor-pointer shrink-0" onclick="switchMainTab('catalog')" title="IronLog Pro — Home">
+          <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl t-bg-elevated border-2 t-accent-border brand-emblem flex items-center justify-center overflow-hidden transition-transform group-hover:scale-105">
+            <!-- Custom SVG Emblem: Hexagonal Crest + Olympic Barbell + Volt Pulse -->
+            <svg class="w-8 h-8 sm:w-10 sm:h-10" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Outer Shield / Hex Frame -->
+              <path d="M24 3L42 11.5V26.5C42 36.2 34.2 42.6 24 45C13.8 42.6 6 36.2 6 26.5V11.5L24 3Z" fill="var(--bg-950)" stroke="var(--accent)" stroke-width="2" stroke-linejoin="round"/>
+              <!-- Inner Geometric Grid Accent -->
+              <path d="M24 7L38 13.6V25.8C38 33.2 31.8 38.4 24 40.5C16.2 38.4 10 33.2 10 25.8V13.6L24 7Z" fill="var(--accent-soft)"/>
+              <!-- Barbell Central Shaft -->
+              <line x1="8" y1="24" x2="40" y2="24" stroke="var(--text-main)" stroke-width="2.8" stroke-linecap="round"/>
+              <!-- Left Olympic Plates -->
+              <rect x="10.5" y="15" width="3.5" height="18" rx="1.2" fill="var(--accent)"/>
+              <rect x="15" y="17.5" width="2.8" height="13" rx="1" fill="var(--text-main)"/>
+              <!-- Right Olympic Plates -->
+              <rect x="34" y="15" width="3.5" height="18" rx="1.2" fill="var(--accent)"/>
+              <rect x="30.2" y="17.5" width="2.8" height="13" rx="1" fill="var(--text-main)"/>
+              <!-- Central Power Bolt / Pulse -->
+              <path d="M25.8 12L19.5 24.2H24.6L22.2 36L29.5 22.8H24.2L25.8 12Z" fill="var(--accent)" stroke="var(--bg-950)" stroke-width="1" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <span class="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 rounded-full t-accent-bg border-2 border-[var(--bg-950)] flex items-center justify-center text-[7px] font-black">⚡</span>
+        </div>
+
+        <div class="min-w-0">
+          <div class="flex items-center gap-1.5 sm:gap-2 min-w-0">
+            <h1 class="text-base sm:text-2xl font-extrabold tracking-tight font-display uppercase leading-none flex items-center gap-1 sm:gap-1.5 shrink-0">
+              <span>IRON<span class="t-accent-text">LOG</span></span>
+              <span class="text-[9px] sm:text-[11px] px-1.5 py-0.5 rounded-md t-accent-bg font-mono-num font-extrabold tracking-wider uppercase shadow-sm">PRO</span>
+            </h1>
+            <span id="syncBadge" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold t-bg-elevated t-text-sub border t-border min-w-0 max-w-[96px] sm:max-w-none">
+              <span id="syncDot" class="w-1.5 h-1.5 rounded-full bg-slate-400 shrink-0"></span>
+              <span id="syncText" class="truncate">Locale</span>
+            </span>
+          </div>
+          <div class="flex items-center gap-2 mt-1">
+            <p class="text-[11px] t-text-muted hidden sm:flex items-center gap-1.5 font-medium">
+              <span class="inline-block w-1.5 h-1.5 rounded-full t-accent-bg"></span>
+              <span>Atlante Biomeccanico 88+ Esercizi • Calcolo 1RM • Cloud Sync</span>
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Desktop Navigation Tabs -->
+      <div class="hidden md:flex items-center t-bg-base p-1.5 rounded-2xl border t-border shadow-inner shrink-0">
+        <button id="tabCatalogBtn" onclick="switchMainTab('catalog')" class="px-4 py-2 rounded-xl text-xs font-bold transition-all t-accent-bg shadow flex items-center gap-1.5">
+          <span>🏋️</span>
+          <span>Catalogo & Massimali</span>
+        </button>
+        <button id="tabPlannerBtn" onclick="switchMainTab('planner')" class="px-4 py-2 rounded-xl text-xs font-bold transition-all t-text-muted hover:t-text-main flex items-center gap-1.5">
+          <span>📅</span>
+          <span>Schede & Consigli</span>
+        </button>
+      </div>
+
+      <!-- Right Controls: Theme Picker, Timer Toggle, Add Ex, Auth -->
+      <div class="flex items-center gap-1.5 sm:gap-2 relative shrink-0">
+
+        <!-- Theme Picker Button & Popover -->
+        <div class="relative">
+          <button id="themeMenuBtn" onclick="toggleThemePopover(event)" title="Cambia Tema Grafico (4 Temi)" class="inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3 py-2 rounded-xl text-xs font-bold t-bg-elevated border t-border hover:t-border-strong transition">
+            <span id="activeThemeIcon" class="text-sm">🟢</span>
+            <span class="hidden lg:inline" id="activeThemeName">Apex Lime</span>
+            <svg class="w-3.5 h-3.5 opacity-70" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+
+          <!-- Dropdown Selettore 4 Temi -->
+          <div id="themePopover" onclick="event.stopPropagation()" class="hidden absolute right-0 mt-2.5 w-72 max-w-[calc(100vw-1.5rem)] rounded-2xl t-bg-card border t-border-strong p-2.5 shadow-2xl z-50 space-y-1.5">
+            <div class="px-2.5 py-1 flex items-center justify-between">
+              <span class="text-[10px] font-extrabold uppercase tracking-wider t-text-muted">Seleziona Tema Visivo</span>
+              <span class="text-[9px] font-mono-num px-1.5 py-0.5 rounded t-accent-soft font-bold">4 Temi</span>
+            </div>
+
+            <!-- Tema 1 (NUOVO): Apex Noir & Lime -->
+            <button onclick="setAppTheme('apex')" id="themeOpt_apex" class="w-full flex items-center justify-between p-2.5 rounded-xl text-left transition hover:opacity-95">
+              <div class="flex items-center gap-2.5">
+                <span class="w-8 h-8 rounded-xl bg-[#050607] border-2 border-[#b8ff01] flex items-center justify-center text-sm shadow-sm">🟢</span>
+                <div>
+                  <div class="text-xs font-extrabold t-text-main flex items-center gap-1.5">
+                    <span>Apex Noir & Lime</span>
+                    <span class="text-[9px] px-1.5 py-0.2 rounded bg-[#b8ff01] text-black font-black uppercase">New</span>
+                  </div>
+                  <div class="text-[10px] t-text-muted">Nero Carbonio & Volt Lime Pro</div>
+                </div>
+              </div>
+              <span class="w-3.5 h-3.5 rounded-full bg-[#b8ff01] ring-2 ring-[#b8ff01]/30"></span>
+            </button>
+
+            <!-- Tema 2: Iron Classic -->
+            <button onclick="setAppTheme('iron')" id="themeOpt_iron" class="w-full flex items-center justify-between p-2.5 rounded-xl text-left transition hover:opacity-95">
+              <div class="flex items-center gap-2.5">
+                <span class="w-8 h-8 rounded-xl bg-[#0f131c] border-2 border-orange-500 flex items-center justify-center text-sm">🔥</span>
+                <div>
+                  <div class="text-xs font-bold t-text-main">Iron Classic</div>
+                  <div class="text-[10px] t-text-muted">Dark Slate & Arancio</div>
+                </div>
+              </div>
+              <span class="w-3.5 h-3.5 rounded-full bg-orange-500"></span>
+            </button>
+
+            <!-- Tema 3: OLED Cyber Lime -->
+            <button onclick="setAppTheme('cyber')" id="themeOpt_cyber" class="w-full flex items-center justify-between p-2.5 rounded-xl text-left transition hover:opacity-95">
+              <div class="flex items-center gap-2.5">
+                <span class="w-8 h-8 rounded-xl bg-black border-2 border-lime-400 flex items-center justify-center text-sm">⚡</span>
+                <div>
+                  <div class="text-xs font-bold t-text-main">OLED Cyber Lime</div>
+                  <div class="text-[10px] t-text-muted">Nero Assoluto & Verde Acido</div>
+                </div>
+              </div>
+              <span class="w-3.5 h-3.5 rounded-full bg-lime-400"></span>
+            </button>
+
+            <!-- Tema 4: Arctic Daylight -->
+            <button onclick="setAppTheme('light')" id="themeOpt_light" class="w-full flex items-center justify-between p-2.5 rounded-xl text-left transition hover:opacity-95">
+              <div class="flex items-center gap-2.5">
+                <span class="w-8 h-8 rounded-xl bg-slate-100 border-2 border-blue-600 flex items-center justify-center text-sm">☀️</span>
+                <div>
+                  <div class="text-xs font-bold t-text-main">Arctic Daylight</div>
+                  <div class="text-[10px] t-text-muted">Chiaro Sportivo & Blu</div>
+                </div>
+              </div>
+              <span class="w-3.5 h-3.5 rounded-full bg-blue-600"></span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Timer Rapido Button -->
+        <button onclick="toggleTimerDrawer()" title="Timer di Recupero" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl text-xs font-bold t-bg-elevated border t-border hover:t-border-strong transition">
+          <span>⏱️</span>
+          <span id="navTimerDisplay" class="font-mono-num hidden sm:inline">Timer</span>
+        </button>
+
+        <!-- Installa PWA Button (mostrato solo se installabile) -->
+        <button id="installAppBtn" type="button" hidden title="Installa come App Fullscreen" class="inline-flex items-center gap-1 px-2.5 sm:px-3 py-2 rounded-xl text-xs font-extrabold t-accent-bg shadow-sm transition">
+          <span>📲</span>
+          <span class="hidden sm:inline">Installa</span>
+        </button>
+
+        <!-- + Nuovo Esercizio (Desktop) -->
+        <button onclick="openAddExerciseModal()" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-extrabold t-accent-soft border t-accent-border hover:t-accent-bg transition">
+          <span>+ Esercizio</span>
+        </button>
+
+        <!-- Google Login / User Profile -->
+        <button id="googleLoginBtn" onclick="loginWithGoogle()" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl text-xs font-bold bg-white text-slate-900 hover:bg-slate-100 border border-slate-300 transition shadow-sm">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24">
+            <path fill="#EA4335" d="M12 5c1.6 0 3 .6 4.1 1.7l3.1-3.1C17.3 1.8 14.8 1 12 1 7.4 1 3.5 3.6 1.6 7.4l3.7 2.8C6.2 7.2 8.9 5 12 5z"/>
+            <path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5c-.3 1.5-1.1 2.8-2.4 3.6l3.7 2.9c2.2-2 3.7-5 3.7-8.7z"/>
+            <path fill="#FBBC05" d="M5.3 14.8c-.2-.8-.4-1.6-.4-2.5s.2-1.7.4-2.5L1.6 7C.6 9 0 11.2 0 13.5s.6 4.5 1.6 6.5l3.7-2.9z"/>
+            <path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-3l-3.7-2.9c-1.1.7-2.5 1.2-4.3 1.2-3.1 0-5.8-2.1-6.7-5l-3.7 2.8C3.5 20.9 7.4 24 12 24z"/>
+          </svg>
+          <span class="hidden sm:inline">Accedi</span>
+        </button>
+
+        <div id="userProfileBox" class="hidden items-center gap-1.5 sm:gap-2 t-bg-elevated border t-border px-2 sm:px-2.5 py-1.5 rounded-xl">
+          <img id="userAvatar" src="" alt="Avatar" class="w-6 h-6 rounded-full border t-accent-border shrink-0" />
+          <span id="userName" class="text-xs font-semibold t-text-main max-w-[90px] truncate hidden sm:inline">Utente</span>
+          <button onclick="logoutGoogle()" title="Esci" class="text-[11px] t-text-muted hover:text-red-500 font-bold px-1">Esci</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- MAIN CONTAINER (BENTO GRID & ATLANTE BIOMECCANICO)                    -->
+  <!-- ===================================================================== -->
+  <main class="flex-1 max-w-7xl w-full min-w-0 mx-auto px-3 sm:px-6 py-4 sm:py-5">
+
+    <!-- BENTO STATS SUMMARY BAR -->
+    <section class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3.5 mb-5 sm:mb-6">
+      <div class="t-bg-card border t-border rounded-2xl p-3 sm:p-4 flex items-center justify-between gap-2 relative overflow-hidden min-w-0">
+        <div class="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-[var(--accent)]/60 to-transparent"></div>
+        <div class="min-w-0">
+          <span class="text-[10px] uppercase tracking-wider t-text-muted font-extrabold block truncate">Esercizi in Catalogo</span>
+          <div id="statTotalExercises" class="text-2xl sm:text-3xl font-extrabold t-text-main font-mono-num mt-0.5">88</div>
+        </div>
+        <span class="w-9 h-9 sm:w-11 sm:h-11 shrink-0 rounded-xl t-bg-elevated border t-border flex items-center justify-center text-base sm:text-lg">🏋️</span>
+      </div>
+
+      <div class="t-bg-card border t-border rounded-2xl p-3 sm:p-4 flex items-center justify-between gap-2 cursor-pointer hover:t-border-strong transition relative overflow-hidden min-w-0" onclick="toggleOnlyRecordedFilter()">
+        <div class="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-[var(--accent)] to-transparent"></div>
+        <div class="min-w-0">
+          <span class="text-[10px] uppercase tracking-wider t-text-muted font-extrabold block truncate">I Miei Massimali</span>
+          <div class="flex items-baseline gap-1.5 sm:gap-2 mt-0.5">
+            <span id="statRecorded" class="text-2xl sm:text-3xl font-extrabold t-accent-text font-mono-num">0</span>
+            <span class="text-[9px] sm:text-[10px] t-accent-soft px-1.5 py-0.5 rounded font-bold whitespace-nowrap">Filtra PR</span>
+          </div>
+        </div>
+        <span class="w-9 h-9 sm:w-11 sm:h-11 shrink-0 rounded-xl t-accent-soft border t-accent-border flex items-center justify-center text-base sm:text-lg">🏆</span>
+      </div>
+
+      <div class="t-bg-card border t-border rounded-2xl p-3 sm:p-4 flex items-center justify-between gap-2 relative overflow-hidden min-w-0">
+        <div class="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-emerald-400/70 to-transparent"></div>
+        <div class="min-w-0 pr-1">
+          <span class="text-[10px] uppercase tracking-wider t-text-muted font-extrabold block truncate">Miglior 1RM Stimato</span>
+          <div id="statBest1RM" class="text-sm sm:text-lg font-extrabold text-emerald-400 font-mono-num mt-1 truncate">—</div>
+        </div>
+        <span class="w-9 h-9 sm:w-11 sm:h-11 shrink-0 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 flex items-center justify-center text-base sm:text-lg">📈</span>
+      </div>
+
+      <div class="t-bg-card border t-border rounded-2xl p-3 sm:p-4 flex items-center justify-between gap-2 cursor-pointer hover:t-border-strong transition relative overflow-hidden min-w-0" onclick="switchMainTab('planner')">
+        <div class="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-sky-400/70 to-transparent"></div>
+        <div class="min-w-0 pr-1">
+          <span class="text-[10px] uppercase tracking-wider t-text-muted font-extrabold block truncate">Programma Attivo</span>
+          <div id="statActivePlan" class="text-xs sm:text-sm font-extrabold t-text-main mt-1.5 truncate">Split 3 Giorni (Default)</div>
+        </div>
+        <span class="w-9 h-9 sm:w-11 sm:h-11 shrink-0 rounded-xl t-bg-elevated border t-border flex items-center justify-center text-base sm:text-lg">📅</span>
+      </div>
+    </section>
+    <!-- =================================================================== -->
+    <!-- TAB 1: CATALOGO ESERCIZI & MASSIMALI                                -->
+    <!-- =================================================================== -->
+    <section id="viewCatalog" class="space-y-4 min-w-0">
+      <!-- Muscle Group Pills -->
+      <div class="flex items-center gap-2 overflow-x-auto pb-1.5 w-full max-w-full min-w-0 overscroll-x-contain" id="muscleFilterBar"></div>
+
+      <!-- Search, Recorded Toggle & Equipment Filter -->
+      <div class="flex flex-col lg:flex-row gap-3 items-stretch lg:items-center justify-between t-bg-card p-3 sm:p-3.5 rounded-2xl border t-border min-w-0">
+        <div class="flex items-center gap-2 sm:gap-2.5 flex-1 min-w-0">
+          <div class="relative flex-1 min-w-0">
+            <input
+              id="searchInput"
+              type="text"
+              oninput="renderCatalog()"
+              placeholder="Cerca esercizio o macchinario..."
+              class="w-full min-w-0 t-bg-base border t-input-border rounded-xl pl-9 pr-8 py-2.5 text-xs sm:text-sm t-text-main placeholder-slate-400 focus:outline-none focus:t-accent-border transition"
+            />
+            <span class="absolute left-3 top-2.5 t-text-muted text-sm">🔍</span>
+            <button onclick="clearSearch()" id="clearSearchBtn" class="hidden absolute right-2.5 top-2.5 text-xs t-text-muted hover:t-text-main">✕</button>
+          </div>
+
+          <!-- Toggle Rapido "Solo con carico" -->
+          <button id="onlyRecordedBtn" onclick="toggleOnlyRecordedFilter()" class="shrink-0 px-3 sm:px-3.5 py-2.5 rounded-xl text-xs font-bold border t-input-border t-bg-base t-text-muted hover:t-text-main transition flex items-center gap-1.5">
+            <span>🏆</span>
+            <span class="hidden sm:inline">Solo Registrati</span>
+          </button>
+        </div>
+
+        <div class="flex items-center gap-1.5 overflow-x-auto pb-0.5 lg:pb-0 w-full lg:w-auto max-w-full min-w-0 overscroll-x-contain" id="equipFilterBar"></div>
+      </div>
+
+      <!-- Exercise Cards Bento Grid -->
+      <div id="catalogGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-4 min-w-0"></div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 2: PIANIFICATORE SCHEDE & CONSIGLI                              -->
+    <!-- =================================================================== -->
+    <section id="viewPlanner" class="hidden space-y-5 min-w-0">
+      <!-- Mode Selector -->
+      <div class="t-bg-card border t-border rounded-2xl p-4 sm:p-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <div>
+            <h2 class="text-base sm:text-lg font-extrabold font-display uppercase tracking-wide t-text-main">Programma di Allenamento</h2>
+            <p class="text-xs t-text-muted">Clicca su 🔄 <b>Cambia</b> accanto a qualsiasi esercizio per scegliere una variante, oppure modifica i carichi in tempo reale.</p>
+          </div>
+          <button onclick="startRestTimer(90)" class="px-3.5 py-2 rounded-xl text-xs font-extrabold t-accent-soft border t-accent-border flex items-center gap-1.5 hover:t-accent-bg transition">
+            ⏱️ Avvia Recupero 90s
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+          <button id="planBtn_split3" onclick="selectWorkoutPlan('split3')" class="text-left p-4 rounded-2xl border-2 transition-all t-accent-border t-accent-soft">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-[10px] font-extrabold uppercase tracking-wider t-accent-text">Opzione 1 • Default</span>
+              <span class="text-[10px] px-2 py-0.5 rounded-full t-accent-bg font-bold">3 Giorni</span>
+            </div>
+            <div class="font-bold t-text-main text-sm font-display uppercase">Il Tuo Split Classico 3 Giorni</div>
+            <p class="text-xs t-text-muted mt-1">G1: Petto + Bicipiti • G2: Gambe + Spalle • G3: Dorso + Tricipiti (+ Addome)</p>
+          </button>
+
+          <button id="planBtn_fullbody3" onclick="selectWorkoutPlan('fullbody3')" class="text-left p-4 rounded-2xl border-2 transition-all t-border t-bg-base">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-400">Opzione 2 • Total Body</span>
+              <span class="text-[10px] px-2 py-0.5 rounded-full t-bg-elevated t-text-sub font-bold">3 Giorni A/B/C</span>
+            </div>
+            <div class="font-bold t-text-main text-sm font-display uppercase">Full Body 3 Giorni (con Variazioni)</div>
+            <p class="text-xs t-text-muted mt-1">3 sedute Total Body diverse (A: Fondamentali, B: Manubri/Catena Post., C: Macchinari/Ipertrofia)</p>
+          </button>
+
+          <button id="planBtn_custom" onclick="selectWorkoutPlan('custom')" class="text-left p-4 rounded-2xl border-2 transition-all t-border t-bg-base">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-[10px] font-extrabold uppercase tracking-wider text-sky-400">Opzione 3 • Generatore</span>
+              <span class="text-[10px] px-2 py-0.5 rounded-full t-bg-elevated t-text-sub font-bold">Su Misura</span>
+            </div>
+            <div class="font-bold t-text-main text-sm font-display uppercase">Consigli per Gruppi Selezionati</div>
+            <p class="text-xs t-text-muted mt-1">Scegli i muscoli da allenare oggi e ottieni la scheda completa per tutti i fasci muscolari.</p>
+          </button>
+        </div>
+      </div>
+
+      <!-- Custom Muscle Selector -->
+      <div id="customGeneratorPanel" class="hidden t-bg-card border t-border rounded-2xl p-4">
+        <h3 class="text-xs font-extrabold uppercase tracking-wider t-text-muted mb-2.5">Seleziona i gruppi muscolari della sessione:</h3>
+        <div id="customMuscleCheckboxes" class="flex flex-wrap gap-2"></div>
+      </div>
+
+      <!-- Workout Days Output -->
+      <div id="plannerDaysContainer" class="grid grid-cols-1 lg:grid-cols-3 gap-5"></div>
+    </section>
+
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- FLOATING REST TIMER DRAWER (60s / 90s / 120s / 180s)                  -->
+  <!-- ===================================================================== -->
+  <div id="timerDrawer" class="fixed bottom-20 md:bottom-6 right-3 sm:right-4 z-40 hidden max-w-[calc(100vw-1.5rem)]">
+    <div class="t-bg-card border-2 t-accent-border rounded-2xl p-4 shadow-2xl w-72 max-w-full">
+      <div class="flex items-center justify-between mb-2">
+        <span class="text-[11px] font-extrabold uppercase tracking-wider t-accent-text flex items-center gap-1">
+          ⏱️ Timer Recupero Serie
+        </span>
+        <button onclick="toggleTimerDrawer()" class="text-xs t-text-muted hover:t-text-main font-bold px-1.5">✕</button>
+      </div>
+      <div class="flex items-center justify-between t-bg-base border t-border rounded-xl px-3.5 py-2.5 mb-2.5">
+        <div id="timerBigDisplay" class="text-3xl font-extrabold font-mono-num t-text-main">01:30</div>
+        <div class="flex items-center gap-1.5">
+          <button onclick="pauseResumeTimer()" id="timerPlayPauseBtn" class="px-3 py-1.5 rounded-lg text-xs font-bold t-accent-bg">Avvia</button>
+          <button onclick="resetRestTimer()" class="px-2.5 py-1.5 rounded-lg text-xs font-bold t-bg-elevated t-text-sub">Reset</button>
+        </div>
+      </div>
+      <div class="grid grid-cols-4 gap-1.5">
+        <button onclick="startRestTimer(60)" class="py-1.5 rounded-lg text-xs font-bold t-bg-elevated hover:t-accent-bg transition font-mono-num">60s</button>
+        <button onclick="startRestTimer(90)" class="py-1.5 rounded-lg text-xs font-bold t-bg-elevated hover:t-accent-bg transition font-mono-num">90s</button>
+        <button onclick="startRestTimer(120)" class="py-1.5 rounded-lg text-xs font-bold t-bg-elevated hover:t-accent-bg transition font-mono-num">120s</button>
+        <button onclick="startRestTimer(180)" class="py-1.5 rounded-lg text-xs font-bold t-bg-elevated hover:t-accent-bg transition font-mono-num">180s</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MOBILE BOTTOM NAVIGATION BAR (ERGONOMICA DA SALA PESI)                -->
+  <!-- ===================================================================== -->
+  <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 t-glass border-t t-border px-2 py-1.5 pwa-safe-bottom">
+    <div class="grid grid-cols-4 gap-1 max-w-md mx-auto">
+      <button id="mobNavCatalog" onclick="switchMainTab('catalog')" class="flex flex-col items-center justify-center py-1.5 rounded-xl t-accent-soft font-bold">
+        <span class="text-base leading-none">🏋️</span>
+        <span class="text-[10px] mt-1">Catalogo</span>
+      </button>
+      <button id="mobNavPlanner" onclick="switchMainTab('planner')" class="flex flex-col items-center justify-center py-1.5 rounded-xl t-text-muted font-semibold">
+        <span class="text-base leading-none">📅</span>
+        <span class="text-[10px] mt-1">Schede</span>
+      </button>
+      <button onclick="toggleTimerDrawer()" class="flex flex-col items-center justify-center py-1.5 rounded-xl t-text-muted font-semibold">
+        <span class="text-base leading-none">⏱️</span>
+        <span id="mobTimerLabel" class="text-[10px] mt-1 font-mono-num">Recupero</span>
+      </button>
+      <button onclick="openAddExerciseModal()" class="flex flex-col items-center justify-center py-1.5 rounded-xl t-text-muted font-semibold">
+        <span class="text-base leading-none">➕</span>
+        <span class="text-[10px] mt-1">Nuovo</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ===================================================================== -->
+  <!-- MODALS: ZOOM SVG BIOMECCANICO, SWAP VARIANT & ADD CUSTOM EXERCISE     -->
+  <!-- ===================================================================== -->
+  <div id="svgZoomModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-md p-4" onclick="closeSvgModal()">
+    <div class="t-bg-card border-2 t-border-strong rounded-2xl max-w-lg w-full p-5 shadow-2xl" onclick="event.stopPropagation()">
+      <div class="flex items-start justify-between gap-3 mb-3">
+        <div>
+          <span id="zoomMuscleBadge" class="text-[11px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded t-accent-soft"></span>
+          <h3 id="zoomTitle" class="text-lg sm:text-xl font-extrabold t-text-main font-display mt-1"></h3>
+        </div>
+        <button onclick="closeSvgModal()" class="w-8 h-8 rounded-xl t-bg-elevated t-text-sub hover:t-accent-bg font-bold transition">✕</button>
+      </div>
+      <div id="zoomSvgContainer" class="w-full h-64 sm:h-72 t-svg-box rounded-2xl border t-border-strong flex items-center justify-center p-3 mb-3 shadow-inner"></div>
+      <div class="flex items-center justify-between text-[11px] t-text-muted mb-2 px-1">
+        <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full t-accent-bg inline-block"></span> Muscolo / Carico Attivo</span>
+        <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-emerald-400 inline-block"></span> Vettore di Spinta / Traiettoria</span>
+      </div>
+      <p id="zoomSubtarget" class="text-xs t-text-sub t-bg-base border t-border rounded-xl p-3"></p>
+    </div>
+  </div>
+
+  <div id="swapExModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-md p-4" onclick="closeSwapModal()">
+    <div class="t-bg-card border-2 t-border-strong rounded-2xl max-w-lg w-full p-5 shadow-2xl max-h-[85vh] flex flex-col" onclick="event.stopPropagation()">
+      <div class="flex items-center justify-between mb-3">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider t-accent-text">Sostituisci Variante</span>
+          <h3 id="swapModalTitle" class="text-base font-extrabold t-text-main font-display">Scegli un altro esercizio</h3>
+        </div>
+        <button onclick="closeSwapModal()" class="w-8 h-8 rounded-lg t-bg-elevated t-text-sub">✕</button>
+      </div>
+      <div id="swapModalList" class="space-y-2 overflow-y-auto pr-1 flex-1"></div>
+    </div>
+  </div>
+
+  <div id="addExModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-md p-4" onclick="closeAddExerciseModal()">
+    <div class="t-bg-card border-2 t-border-strong rounded-2xl max-w-md w-full p-5 shadow-2xl" onclick="event.stopPropagation()">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-base font-extrabold t-text-main font-display uppercase">+ Aggiungi Nuovo Esercizio</h3>
+        <button onclick="closeAddExerciseModal()" class="w-8 h-8 rounded-lg t-bg-elevated t-text-sub">✕</button>
+      </div>
+      <div class="space-y-3">
+        <div>
+          <label class="text-xs t-text-muted font-semibold block mb-1">Nome Esercizio o Macchinario</label>
+          <input id="newExName" type="text" placeholder="Es. Chest Press Convergente Technogym" class="w-full t-bg-base border t-input-border rounded-xl px-3 py-2 text-sm t-text-main" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="text-xs t-text-muted font-semibold block mb-1">Gruppo Muscolare</label>
+            <select id="newExMuscle" class="w-full t-bg-base border t-input-border rounded-xl px-3 py-2 text-sm t-text-main">
+              <option value="pettorali">Pettorali</option>
+              <option value="dorsali">Dorsali</option>
+              <option value="gambe">Gambe</option>
+              <option value="spalle">Spalle</option>
+              <option value="bicipiti">Bicipiti</option>
+              <option value="tricipiti">Tricipiti</option>
+              <option value="addominali">Addominali</option>
+            </select>
+          </div>
+          <div>
+            <label class="text-xs t-text-muted font-semibold block mb-1">Attrezzo</label>
+            <select id="newExEquip" class="w-full t-bg-base border t-input-border rounded-xl px-3 py-2 text-sm t-text-main">
+              <option value="Macchinario">Macchinario</option>
+              <option value="Cavi">Cavi</option>
+              <option value="Bilanciere">Bilanciere</option>
+              <option value="Manubri">Manubri</option>
+              <option value="Corpo Libero">Corpo Libero</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="text-xs t-text-muted font-semibold block mb-1">Schema Illustrazione Biomeccanica</label>
+          <select id="newExSvg" class="w-full t-bg-base border t-input-border rounded-xl px-3 py-2 text-sm t-text-main">
+            <option value="auto">Automatico (in base a muscolo e attrezzo)</option>
+            <option value="bench_barbell">Panca Piana con Bilanciere</option>
+            <option value="bench_dumbbell">Panca Piana con 2 Manubri</option>
+            <option value="incline_barbell">Panca Inclinata 30° con Bilanciere</option>
+            <option value="incline_dumbbell">Panca Inclinata 30° con 2 Manubri</option>
+            <option value="decline_barbell">Panca Declinata con Bilanciere</option>
+            <option value="chest_press">Chest Press Orizzontale</option>
+            <option value="incline_chest_press">Chest Press Inclinata Convergente</option>
+            <option value="peck_deck">Peck Deck / Pectoral Machine</option>
+            <option value="cable_crossover_high">Croci ai Cavi Alti</option>
+            <option value="cable_crossover_low">Croci ai Cavi Bassi</option>
+            <option value="lat_pulldown_wide">Lat Machine Presa Larga</option>
+            <option value="lat_pulldown_close">Lat Machine Triangolo / Stretta</option>
+            <option value="seated_cable_row">Pulley Basso al Cavo</option>
+            <option value="low_row_machine">Low Row Machine Convergente</option>
+            <option value="barbell_row">Rematore con Bilanciere</option>
+            <option value="dumbbell_row">Rematore con Manubrio su Panca</option>
+            <option value="squat_barbell">Back Squat con Bilanciere</option>
+            <option value="front_squat">Front Squat con Bilanciere</option>
+            <option value="leg_press_45">Leg Press 45° Inclinata</option>
+            <option value="leg_press_horiz">Leg Press Orizzontale</option>
+            <option value="hack_squat">Hack Squat Machine</option>
+            <option value="pendulum_squat">Pendulum Squat Machine</option>
+            <option value="leg_ext">Leg Extension</option>
+            <option value="lying_leg_curl">Leg Curl Sdraiato</option>
+            <option value="seated_leg_curl">Leg Curl Seduto</option>
+            <option value="deadlift_barbell">Stacco da Terra Classico</option>
+            <option value="rdl_barbell">Stacco Rumeno Bilanciere</option>
+            <option value="hip_thrust">Hip Thrust con Bilanciere</option>
+            <option value="bulgarian_squat">Squat Bulgaro su Panca</option>
+            <option value="abductor_machine">Abductor Machine (Esterno)</option>
+            <option value="adductor_machine">Adductor Machine (Interno)</option>
+            <option value="ohp_barbell">Military Press Bilanciere</option>
+            <option value="ohp_dumbbell">Spinte Spalle con 2 Manubri</option>
+            <option value="lat_raise_dumbbell">Alzate Laterali Manubri</option>
+            <option value="curl_barbell">Curl in Piedi con Bilanciere</option>
+            <option value="curl_dumbbell">Curl con 2 Manubri</option>
+            <option value="hammer_curl">Hammer Curl a Martello</option>
+            <option value="preacher_curl">Curl su Panca Scott</option>
+            <option value="pushdown_rope">Pushdown Tricipiti con Corda</option>
+            <option value="pushdown_bar">Pushdown Tricipiti con Barra</option>
+            <option value="french_press_ez">French Press su Panca</option>
+          </select>
+        </div>
+        <div>
+          <label class="text-xs t-text-muted font-semibold block mb-1">Focus Muscolare / Dettaglio</label>
+          <input id="newExTarget" type="text" placeholder="Es. Fascio medio pettorale" class="w-full t-bg-base border t-input-border rounded-xl px-3 py-2 text-sm t-text-main" />
+        </div>
+        <button onclick="saveCustomExercise()" class="w-full py-2.5 rounded-xl t-accent-bg font-extrabold text-sm transition shadow-lg">
+          Salva nel Catalogo
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. CATALOGO COMPLETO ESERCIZI (88 ESERCIZI CON SVG BIOMECCANICO UNICO)
+    // =========================================================================
+    const MUSCLE_GROUPS = [
+      { id: 'tutti', label: 'Tutti', icon: '⚡' },
+      { id: 'pettorali', label: 'Pettorali', icon: '🦍' },
+      { id: 'dorsali', label: 'Dorsali', icon: '🪽' },
+      { id: 'gambe', label: 'Gambe', icon: '🦵' },
+      { id: 'spalle', label: 'Spalle', icon: '🛡️' },
+      { id: 'bicipiti', label: 'Bicipiti', icon: '💪' },
+      { id: 'tricipiti', label: 'Tricipiti', icon: '🔱' },
+      { id: 'addominali', label: 'Addominali', icon: '🧱' }
+    ];
+
+    const EQUIP_TYPES = ['Tutti', 'Macchinario', 'Cavi', 'Bilanciere', 'Manubri', 'Corpo Libero'];
+
+    const DEFAULT_EXERCISES = [
+      // ================= PETTORALI (15 Esercizi — 15 Schemi Distinti) =================
+      { id: 'panca_piana_bil', name: 'Panca Piana con Bilanciere', muscle: 'pettorali', equip: 'Bilanciere', target: 'Fascio medio/sternale del pettorale (Fondamentale)', sets: '4x6-8', svgType: 'bench_barbell' },
+      { id: 'panca_piana_man', name: 'Spinte su Panca Piana con Manubri', muscle: 'pettorali', equip: 'Manubri', target: 'Fascio medio pettorale con maggior ROM di allungamento', sets: '4x8-10', svgType: 'bench_dumbbell' },
+      { id: 'panca_incl_bil', name: 'Panca Inclinata 30° con Bilanciere', muscle: 'pettorali', equip: 'Bilanciere', target: 'Fascio clavicolare (Petto Alto)', sets: '4x6-8', svgType: 'incline_barbell' },
+      { id: 'panca_incl_man', name: 'Spinte su Panca Inclinata 30° con Manubri', muscle: 'pettorali', equip: 'Manubri', target: 'Fascio clavicolare (Petto Alto) e stabilizzatori', sets: '3x8-10', svgType: 'incline_dumbbell' },
+      { id: 'panca_decl_bil', name: 'Panca Declinata con Bilanciere / Multipower', muscle: 'pettorali', equip: 'Bilanciere', target: 'Fascio costale/inferiore (Petto Basso)', sets: '3x8-10', svgType: 'decline_barbell' },
+      { id: 'panca_multipower', name: 'Panca Piana / Inclinata al Multipower (Smith Machine)', muscle: 'pettorali', equip: 'Macchinario', target: 'Spinta guidata su binari ad alta tensione sul pettorale', sets: '3x8-10', svgType: 'smith_bench' },
+      { id: 'chest_press', name: 'Chest Press Machine (Orizzontale)', muscle: 'pettorali', equip: 'Macchinario', target: 'Pettorale medio guidato in sicurezza', sets: '3x10-12', svgType: 'chest_press' },
+      { id: 'incline_chest_press', name: 'Incline Chest Press Machine (Convergente)', muscle: 'pettorali', equip: 'Macchinario', target: 'Petto alto su traiettoria convergente', sets: '3x10-12', svgType: 'incline_chest_press' },
+      { id: 'peck_deck', name: 'Pectoral Machine (Peck Deck)', muscle: 'pettorali', equip: 'Macchinario', target: 'Isolamento e adduzione fibre pettorali', sets: '3x12-15', svgType: 'peck_deck' },
+      { id: 'croci_panca_man', name: 'Croci su Panca Piana / Inclinata con Manubri', muscle: 'pettorali', equip: 'Manubri', target: 'Allungamento profondo fibre del gran pettorale', sets: '3x10-12', svgType: 'fly_dumbbell' },
+      { id: 'croci_cavi', name: 'Croci ai Cavi Alti (Cable Crossover)', muscle: 'pettorali', equip: 'Cavi', target: 'Fasci sternali e inferiori in tensione continua', sets: '3x12-15', svgType: 'cable_crossover_high' },
+      { id: 'croci_cavi_bassi', name: 'Croci ai Cavi Bassi (Dal basso verso l\'alto)', muscle: 'pettorali', equip: 'Cavi', target: 'Isolamento Petto Alto (Fascio clavicolare)', sets: '3x12-15', svgType: 'cable_crossover_low' },
+      { id: 'dips_petto', name: 'Dip alle Parallele (Busto Inclinato Avanti)', muscle: 'pettorali', equip: 'Corpo Libero', target: 'Petto basso e fasci esterni + tricipiti', sets: '3x8-12', svgType: 'dips_chest' },
+      { id: 'pullover_man', name: 'Pullover su Panca con Manubrio', muscle: 'pettorali', equip: 'Manubri', target: 'Espansione toracica, gran pettorale e gran dentato', sets: '3x10-12', svgType: 'pullover_dumbbell' },
+      { id: 'push_up', name: 'Push-Up (Piegamenti sulle Braccia)', muscle: 'pettorali', equip: 'Corpo Libero', target: 'Pettorali, deltoidi anteriori e core', sets: '3xMax', svgType: 'push_up' },
+
+      // ================= DORSALI & SCHIENA (14 Esercizi — 14 Schemi Distinti) =================
+      { id: 'lat_machine', name: 'Lat Machine Avanti Presa Larga Prona', muscle: 'dorsali', equip: 'Macchinario', target: 'Ampiezza Gran Dorsale (V-Shape)', sets: '4x8-10', svgType: 'lat_pulldown_wide' },
+      { id: 'lat_presa_stretta', name: 'Lat Machine Presa Stretta / Triangolo (Trazybar)', muscle: 'dorsali', equip: 'Macchinario', target: 'Fasci inferiori del Gran Dorsale', sets: '3x10-12', svgType: 'lat_pulldown_close' },
+      { id: 'lat_inversa', name: 'Lat Machine Presa Inversa (Supina)', muscle: 'dorsali', equip: 'Macchinario', target: 'Gran dorsale in allungamento + bicipiti', sets: '3x10', svgType: 'lat_pulldown_reverse' },
+      { id: 'trazioni_sbarra', name: 'Trazioni alla Sbarra (Pull-Up / Chin-Up)', muscle: 'dorsali', equip: 'Corpo Libero', target: 'Forza e ampiezza globale schiena', sets: '4xMax', svgType: 'pullup_bar' },
+      { id: 'trazioni_assistite', name: 'Trazioni alla Easy Power Station (Contropzi)', muscle: 'dorsali', equip: 'Macchinario', target: 'Trazioni guidate con scarico del peso corporeo', sets: '3x8-10', svgType: 'assisted_pullup' },
+      { id: 'rematore_bil', name: 'Rematore con Bilanciere a Busto Flesso', muscle: 'dorsali', equip: 'Bilanciere', target: 'Spessore totale centro-schiena, dorsali e trapezi', sets: '4x8', svgType: 'barbell_row' },
+      { id: 'rematore_man', name: 'Rematore con Manubrio su Panca (One-Arm Row)', muscle: 'dorsali', equip: 'Manubri', target: 'Gran dorsale monolaterale e centro schiena', sets: '3x10/lato', svgType: 'dumbbell_row' },
+      { id: 'pulley_basso', name: 'Pulley Basso con Triangolo (Seated Cable Row)', muscle: 'dorsali', equip: 'Cavi', target: 'Spessore centro-schiena, romboidi e dorsali', sets: '4x10-12', svgType: 'seated_cable_row' },
+      { id: 'low_row_machine', name: 'Low Row Machine (Rematore Seduto Convergente)', muscle: 'dorsali', equip: 'Macchinario', target: 'Dorsali medi e inferiori guidati', sets: '3x10-12', svgType: 'low_row_machine' },
+      { id: 'vertical_traction', name: 'Vertical Traction Machine (Technogym)', muscle: 'dorsali', equip: 'Macchinario', target: 'Tirata verticale guidata per il gran dorsale', sets: '3x10-12', svgType: 'vertical_traction' },
+      { id: 't_bar_row', name: 'T-Bar Row (Rematore con Barra a T / Chest Supported)', muscle: 'dorsali', equip: 'Macchinario', target: 'Spessore estremo centro-schiena senza carico lombare', sets: '3x8-10', svgType: 't_bar_row' },
+      { id: 'seal_row', name: 'Seal Row (Rematore Sdraiato su Panca Alta)', muscle: 'dorsali', equip: 'Bilanciere', target: 'Isolamento puro schiena zero cheating lombare', sets: '3x10', svgType: 'seal_row' },
+      { id: 'pullover_cavo', name: 'Pull-Down a Braccia Tese al Cavo Alto (Straight-Arm)', muscle: 'dorsali', equip: 'Cavi', target: 'Isolamento puro gran dorsale', sets: '3x12-15', svgType: 'straight_pulldown' },
+      { id: 'hyperextension', name: 'Hyperextension su Panca Romana (Lombari)', muscle: 'dorsali', equip: 'Corpo Libero', target: 'Erettori spinali (Lombari), glutei e femorali', sets: '3x15', svgType: 'hyperext' },
+
+      // ================= GAMBE & GLUTEI (19 Esercizi — 19 Schemi Distinti) =================
+      { id: 'squat_bil', name: 'Squat Libero con Bilanciere (Back Squat)', muscle: 'gambe', equip: 'Bilanciere', target: 'Quadricipiti, Glutei e Core (Fondamentale)', sets: '4x6-8', svgType: 'squat_barbell' },
+      { id: 'front_squat', name: 'Front Squat con Bilanciere / Multipower', muscle: 'gambe', equip: 'Bilanciere', target: 'Focus massimo sui Quadricipiti e catena anteriore', sets: '3x8', svgType: 'front_squat' },
+      { id: 'squat_multipower', name: 'Squat Guidato al Multipower (Smith Machine)', muscle: 'gambe', equip: 'Macchinario', target: 'Quadricipiti e glutei su binario guidato', sets: '4x8-10', svgType: 'smith_squat' },
+      { id: 'leg_press_45', name: 'Leg Press 45° (Pressa Inclinata)', muscle: 'gambe', equip: 'Macchinario', target: 'Spinta pesante Quadricipiti e Glutei', sets: '4x8-10', svgType: 'leg_press_45' },
+      { id: 'leg_press_orizz', name: 'Leg Press Orizzontale Machine', muscle: 'gambe', equip: 'Macchinario', target: 'Quadricipiti e glutei con schiena scarica', sets: '3x10-12', svgType: 'leg_press_horiz' },
+      { id: 'hack_squat', name: 'Hack Squat Machine', muscle: 'gambe', equip: 'Macchinario', target: 'Sviluppo vasto esterno e quadricipite', sets: '3x8-10', svgType: 'hack_squat' },
+      { id: 'pendulum_squat', name: 'Belt Squat / Pendulum Squat Machine', muscle: 'gambe', equip: 'Macchinario', target: 'Massima accosciata quadricipiti e glutei a schiena scarica', sets: '3x8-10', svgType: 'pendulum_squat' },
+      { id: 'leg_extension', name: 'Leg Extension Machine', muscle: 'gambe', equip: 'Macchinario', target: 'Isolamento puro Quadricipiti (Retto femorale e Vasto mediale)', sets: '4x12-15', svgType: 'leg_ext' },
+      { id: 'stacco_terra', name: 'Stacco da Terra Classico / Sumo con Bilanciere', muscle: 'gambe', equip: 'Bilanciere', target: 'Forza totale catena cinetica posteriore, femorali, glutei e schiena', sets: '4x5', svgType: 'deadlift_barbell' },
+      { id: 'stacco_rumeno', name: 'Stacco Rumeno con Bilanciere (RDL)', muscle: 'gambe', equip: 'Bilanciere', target: 'Allungamento e massa Femorali e Glutei', sets: '4x8-10', svgType: 'rdl_barbell' },
+      { id: 'stacco_rumeno_man', name: 'Stacco Rumeno con 2 Manubri', muscle: 'gambe', equip: 'Manubri', target: 'Femorali e glutei con maggior libertà articolare', sets: '3x10-12', svgType: 'rdl_dumbbell' },
+      { id: 'leg_curl', name: 'Leg Curl Sdraiato (Lying Leg Curl)', muscle: 'gambe', equip: 'Macchinario', target: 'Isolamento Bicipite Femorale', sets: '4x10-12', svgType: 'lying_leg_curl' },
+      { id: 'seated_leg_curl', name: 'Leg Curl Seduto (Seated Leg Curl)', muscle: 'gambe', equip: 'Macchinario', target: 'Femorali in massimo pre-allungamento', sets: '3x12', svgType: 'seated_leg_curl' },
+      { id: 'hip_thrust_bil', name: 'Hip Thrust con Bilanciere o Multipower / Machine', muscle: 'gambe', equip: 'Bilanciere', target: 'Costruzione massimale Grande Gluteo', sets: '4x8-10', svgType: 'hip_thrust' },
+      { id: 'affondi_man', name: 'Affondi in Camminata o Sul Posto con Manubri', muscle: 'gambe', equip: 'Manubri', target: 'Quadricipiti e glutei monolaterali', sets: '3x10/gamba', svgType: 'lunge_dumbbell' },
+      { id: 'squat_bulgaro', name: 'Squat Bulgaro con Manubri (Piedi su Panca)', muscle: 'gambe', equip: 'Manubri', target: 'Isolamento intenso quadricipite e gluteo su gamba singola', sets: '3x8-10/gamba', svgType: 'bulgarian_squat' },
+      { id: 'abductor_machine', name: 'Abductor Machine (Gluteo Medio / Esterno Coscia)', muscle: 'gambe', equip: 'Macchinario', target: 'Abduzione anca e gluteo medio/superiore', sets: '3x15', svgType: 'abductor_machine' },
+      { id: 'adductor_machine', name: 'Adductor Machine (Adduttori / Interno Coscia)', muscle: 'gambe', equip: 'Macchinario', target: 'Adduttori della coscia', sets: '3x15', svgType: 'adductor_machine' },
+      { id: 'calf_machine', name: 'Calf Raise Machine (Polpacci in Piedi o Seduto)', muscle: 'gambe', equip: 'Macchinario', target: 'Gastrocnemio e Soleo (Polpacci)', sets: '4x15-20', svgType: 'calf_raise' },
+
+      // ================= SPALLE / DELTOIDI (13 Esercizi — 13 Schemi Distinti) =================
+      { id: 'military_press', name: 'Military Press in Piedi con Bilanciere (OHP)', muscle: 'spalle', equip: 'Bilanciere', target: 'Deltoide Anteriore, Laterale e Trapezi (Fondamentale)', sets: '4x6-8', svgType: 'ohp_barbell' },
+      { id: 'lento_manubri', name: 'Spinte con Manubri da Seduto (Lento Avanti)', muscle: 'spalle', equip: 'Manubri', target: 'Massa Deltoide Anteriore e Medio', sets: '4x8-10', svgType: 'ohp_dumbbell' },
+      { id: 'arnold_press', name: 'Arnold Press da Seduto con Manubri', muscle: 'spalle', equip: 'Manubri', target: 'Tutti i 3 capi del deltoide con rotazione', sets: '3x10', svgType: 'arnold_press' },
+      { id: 'shoulder_press', name: 'Shoulder Press Machine', muscle: 'spalle', equip: 'Macchinario', target: 'Spinta verticale guidata per le spalle', sets: '3x10-12', svgType: 'shoulder_press_machine' },
+      { id: 'lento_multipower', name: 'Lento Avanti Seduto al Multipower', muscle: 'spalle', equip: 'Macchinario', target: 'Sovraccarico guidato sui deltoidi', sets: '3x8-10', svgType: 'smith_ohp' },
+      { id: 'alzate_laterali', name: 'Alzate Laterali in Piedi con 2 Manubri', muscle: 'spalle', equip: 'Manubri', target: 'Capo Laterale del Deltoide (Larghezza Spalle)', sets: '4x12-15', svgType: 'lat_raise_dumbbell' },
+      { id: 'alzate_lat_cavo', name: 'Alzate Laterali Singole al Cavo Basso', muscle: 'spalle', equip: 'Cavi', target: 'Deltoide laterale in tensione costante fin dal basso', sets: '3x12-15', svgType: 'lat_raise_cable' },
+      { id: 'delts_machine', name: 'Lateral Raise Machine (Macchinario Alzate Laterali)', muscle: 'spalle', equip: 'Macchinario', target: 'Isolamento guidato deltoide laterale', sets: '3x12-15', svgType: 'lat_raise_machine' },
+      { id: 'alzate_frontali', name: 'Alzate Frontali con Manubri / Disco / Cavo', muscle: 'spalle', equip: 'Manubri', target: 'Isolamento Deltoide Anteriore', sets: '3x12', svgType: 'front_raise' },
+      { id: 'alzate_90', name: 'Alzate a 90° con Manubri / Rear Delt Machine (Peck Inversa)', muscle: 'spalle', equip: 'Macchinario', target: 'Deltoide Posteriore e centro schiena', sets: '4x12-15', svgType: 'rear_delt_fly' },
+      { id: 'face_pull', name: 'Face Pull al Cavo Alto con Corda', muscle: 'spalle', equip: 'Cavi', target: 'Deltoide Posteriore, extrarotatori e postura', sets: '3x15', svgType: 'face_pull' },
+      { id: 'tirate_mento', name: 'Tirate al Mento con Bilanciere EZ o Cavo (Presa Media)', muscle: 'spalle', equip: 'Bilanciere', target: 'Deltoidi laterali e Trapezi superiori', sets: '3x10-12', svgType: 'upright_row' },
+      { id: 'scrollate_man', name: 'Scrollate (Shrugs) con Manubri o Bilanciere', muscle: 'spalle', equip: 'Manubri', target: 'Isolamento Trapezio Superiore', sets: '3x12-15', svgType: 'shrugs' },
+
+      // ================= BICIPITI (10 Esercizi — 10 Schemi Distinti) =================
+      { id: 'curl_bil_ez', name: 'Curl in Piedi con Bilanciere Dritto o EZ (Sagomato)', muscle: 'bicipiti', equip: 'Bilanciere', target: 'Massa globale Bicipite Brachiale', sets: '4x8-10', svgType: 'curl_barbell' },
+      { id: 'curl_man_alt', name: 'Curl in Piedi o Seduto con 2 Manubri (Supinazione)', muscle: 'bicipiti', equip: 'Manubri', target: 'Capo corto e lungo del bicipite', sets: '3x10-12', svgType: 'curl_dumbbell' },
+      { id: 'hammer_curl', name: 'Hammer Curl con Manubri (Presa a Martello)', muscle: 'bicipiti', equip: 'Manubri', target: 'Brachiale e Brachioradiale (Spessore braccio e avambraccio)', sets: '3x10-12', svgType: 'hammer_curl' },
+      { id: 'curl_panca_incl', name: 'Curl con Manubri su Panca Inclinata 45°', muscle: 'bicipiti', equip: 'Manubri', target: 'Massimo allungamento sul Capo Lungo del bicipite', sets: '3x10-12', svgType: 'incline_curl' },
+      { id: 'panca_scott', name: 'Curl su Panca Scott con Bilanciere EZ o Manubrio', muscle: 'bicipiti', equip: 'Bilanciere', target: 'Isolamento picco bicipite (Capo Breve) senza slancio', sets: '3x10-12', svgType: 'preacher_curl' },
+      { id: 'bicep_machine', name: 'Arm Curl Machine (Macchinario Bicipiti)', muscle: 'bicipiti', equip: 'Macchinario', target: 'Isolamento guidato bicipiti', sets: '3x12', svgType: 'bicep_machine' },
+      { id: 'curl_concentrato', name: 'Curl di Concentrazione Seduto con Manubrio', muscle: 'bicipiti', equip: 'Manubri', target: 'Contrazione di picco monolaterale del bicipite', sets: '3x12/braccio', svgType: 'concentration_curl' },
+      { id: 'spider_curl', name: 'Spider Curl (Pancia su Panca Inclinata con Bilanciere/Manubri)', muscle: 'bicipiti', equip: 'Manubri', target: 'Massima contrazione di picco del bicipite', sets: '3x12', svgType: 'spider_curl' },
+      { id: 'curl_cavo_basso', name: 'Curl al Cavo Basso con Barra o Corda', muscle: 'bicipiti', equip: 'Cavi', target: 'Tensione continua su tutto l\'arco di movimento', sets: '3x12-15', svgType: 'cable_curl_low' },
+      { id: 'curl_cavi_alti', name: 'Curl Doppio Bicipite ai Cavi Alti (Crucifix Curl)', muscle: 'bicipiti', equip: 'Cavi', target: 'Picco del bicipite in accorciamento', sets: '3x12-15', svgType: 'crucifix_curl' },
+
+      // ================= TRICIPITI (10 Esercizi — 10 Schemi Distinti) =================
+      { id: 'pushdown_corda', name: 'Pushdown al Cavo Alto con Corda', muscle: 'tricipiti', equip: 'Cavi', target: 'Capo Laterale e Mediale del Tricipite con extrarotazione finale', sets: '4x10-12', svgType: 'pushdown_rope' },
+      { id: 'pushdown_barra', name: 'Pushdown al Cavo Alto con Barra Dritta o V-Bar', muscle: 'tricipiti', equip: 'Cavi', target: 'Sovraccarico pesante su Capo Laterale del tricipite', sets: '4x8-10', svgType: 'pushdown_bar' },
+      { id: 'french_press', name: 'French Press Sdraiato su Panca con Bilanciere EZ (Skullcrusher)', muscle: 'tricipiti', equip: 'Bilanciere', target: 'Massa globale e Capo Lungo del tricipite', sets: '4x8-10', svgType: 'french_press_ez' },
+      { id: 'french_press_man', name: 'French Press su Panca con 2 Manubri (Presa Neutra)', muscle: 'tricipiti', equip: 'Manubri', target: 'Tricipiti con minor stress sui gomiti', sets: '3x10-12', svgType: 'french_press_dumbbell' },
+      { id: 'estensioni_dietro_nuca', name: 'Estensioni Dietro la Nuca al Cavo (Overhead Rope Extension)', muscle: 'tricipiti', equip: 'Cavi', target: 'Massimo allungamento del Capo Lungo del tricipite', sets: '3x10-12', svgType: 'overhead_tricep_cable' },
+      { id: 'estensioni_man_nuca', name: 'Estensioni Dietro la Nuca con Manubrio a 1 o 2 Mani', muscle: 'tricipiti', equip: 'Manubri', target: 'Capo lungo del tricipite in allungamento verticale', sets: '3x10-12', svgType: 'overhead_tricep_db' },
+      { id: 'panca_stretta', name: 'Panca Piana a Presa Stretta con Bilanciere', muscle: 'tricipiti', equip: 'Bilanciere', target: 'Forza multiarticolare pesante Tricipiti e Petto', sets: '4x6-8', svgType: 'close_grip_bench' },
+      { id: 'dip_tricipiti', name: 'Dip alle Parallele o Dip Machine (Busto Dritto)', muscle: 'tricipiti', equip: 'Macchinario', target: 'Spinta verticale multiarticolare per tutti i 3 capi del tricipite', sets: '3x8-10', svgType: 'dips_tricep' },
+      { id: 'kickback_man', name: 'Kickback per Tricipiti con Manubrio o Cavo Basso', muscle: 'tricipiti', equip: 'Manubri', target: 'Massimo accorciamento del tricipite', sets: '3x12-15', svgType: 'tricep_kickback' },
+      { id: 'pushdown_inverso', name: 'Pushdown Singolo al Cavo Alto Presa Supina', muscle: 'tricipiti', equip: 'Cavi', target: 'Rifinitura capo mediale tricipite', sets: '3x12-15', svgType: 'reverse_pushdown' },
+
+      // ================= ADDOMINALI & CORE (8 Esercizi — 8 Schemi Distinti) =================
+      { id: 'crunch_machine', name: 'Abdominal Crunch Machine', muscle: 'addominali', equip: 'Macchinario', target: 'Retto dell\'addome con sovraccarico progressivo', sets: '4x12-15', svgType: 'crunch_machine' },
+      { id: 'crunch_cavo', name: 'Crunch in Ginocchio al Cavo Alto con Corda', muscle: 'addominali', equip: 'Cavi', target: 'Ipertrofia retto addominale sotto carico', sets: '4x12-15', svgType: 'cable_crunch' },
+      { id: 'leg_raise', name: 'Leg Raise alle Parallele o Sbarra (Sollevamento Gambe)', muscle: 'addominali', equip: 'Corpo Libero', target: 'Porzione inferiore retto dell\'addome e flessori anca', sets: '3x12-15', svgType: 'hanging_leg_raise' },
+      { id: 'crunch_terra', name: 'Crunch Classico a Terra / su Panca Declinata', muscle: 'addominali', equip: 'Corpo Libero', target: 'Porzione superiore retto addominale', sets: '3x20', svgType: 'floor_crunch' },
+      { id: 'ab_wheel', name: 'Ab Wheel Rollout (Ruota Addominale)', muscle: 'addominali', equip: 'Corpo Libero', target: 'Anti-estensione intensa di tutto il Core', sets: '3x10-12', svgType: 'ab_wheel' },
+      { id: 'plank', name: 'Plank Isometrico sugli Avambracci', muscle: 'addominali', equip: 'Corpo Libero', target: 'Trasverso dell\'addome e stabilità lombare', sets: '3x60 sec', svgType: 'plank' },
+      { id: 'russian_twist', name: 'Russian Twist con Disco / Palla Medica o Torso Rotation Machine', muscle: 'addominali', equip: 'Macchinario', target: 'Obliqui interni ed esterni dell\'addome', sets: '3x20', svgType: 'russian_twist' },
+      { id: 'woodchopper', name: 'Woodchopper al Cavo (Taglialegna per Obliqui)', muscle: 'addominali', equip: 'Cavi', target: 'Forza rotazionale del core e obliqui', sets: '3x12/lato', svgType: 'woodchopper' }
+    ];
+
+    // =========================================================================
+    // 2. ATLANTE BIOMECCANICO HD — 88 ILLUSTRAZIONI DISTINTE E RICONOSCIBILI
+    // =========================================================================
+    function getExerciseSVG(svgType) {
+      // Mappatura compatibilità per eventuali esercizi salvati con vecchi nomi
+      const aliasMap = {
+        cable_crossover: 'cable_crossover_high',
+        lat_pulldown: 'lat_pulldown_wide',
+        seated_row: 'seated_cable_row',
+        leg_press: 'leg_press_45',
+        leg_curl: 'lying_leg_curl',
+        deadlift_dumbbell: 'rdl_dumbbell',
+        lat_raise: 'lat_raise_dumbbell',
+        pushdown_cable: 'pushdown_rope',
+        overhead_tricep: 'overhead_tricep_cable',
+        french_press: 'french_press_ez',
+        dips: 'dips_chest',
+        abs_crunch: 'crunch_machine'
+      };
+      const type = aliasMap[svgType] || svgType;
+
+      const tag = (txt) => `
+        <g>
+          <rect x="4" y="4" width="${Math.max(32, txt.length * 4.7 + 8)}" height="13" rx="3.5" fill="#0f172a" fill-opacity="0.88" stroke="var(--accent)" stroke-width="0.8" stroke-opacity="0.6"/>
+          <text x="8" y="13" fill="var(--accent)" font-family="JetBrains Mono, monospace" font-size="7.2" font-weight="800" letter-spacing="0.3">${txt}</text>
+        </g>`;
+
+      const glow = (cx, cy, rx, ry, rot = 0) => `
+        <ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" transform="rotate(${rot} ${cx} ${cy})" fill="var(--accent)" fill-opacity="0.28"/>
+        <ellipse cx="${cx}" cy="${cy}" rx="${rx * 0.6}" ry="${ry * 0.6}" transform="rotate(${rot} ${cx} ${cy})" fill="var(--accent)" fill-opacity="0.65"/>`;
+
+      const barbH = (cx, cy, span = 76, ph = 20) => {
+        const x1 = cx - span / 2;
+        const x2 = cx + span / 2;
+        return `
+          <line x1="${x1 - 5}" y1="${cy}" x2="${x2 + 5}" y2="${cy}" stroke="#f8fafc" stroke-width="2.8" stroke-linecap="round"/>
+          <rect x="${x1}" y="${cy - ph / 2}" width="4.5" height="${ph}" rx="1.3" fill="var(--accent)"/>
+          <rect x="${x1 + 5.5}" y="${cy - ph * 0.36}" width="3.2" height="${ph * 0.72}" rx="1" fill="#94a3b8"/>
+          <rect x="${x2 - 8.7}" y="${cy - ph * 0.36}" width="3.2" height="${ph * 0.72}" rx="1" fill="#94a3b8"/>
+          <rect x="${x2 - 4.5}" y="${cy - ph / 2}" width="4.5" height="${ph}" rx="1.3" fill="var(--accent)"/>`;
+      };
+
+      const ezBar = (cx, cy, span = 68) => {
+        const l = cx - span / 2;
+        const r = cx + span / 2;
+        return `
+          <path d="M${l - 4} ${cy} L${cx - 16} ${cy} L${cx - 10} ${cy + 3.5} L${cx - 3} ${cy - 2.5} L${cx + 3} ${cy - 2.5} L${cx + 10} ${cy + 3.5} L${cx + 16} ${cy} L${r + 4} ${cy}" stroke="#f8fafc" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="${l}" y="${cy - 8}" width="4" height="16" rx="1.2" fill="var(--accent)"/>
+          <rect x="${l + 4.8}" y="${cy - 5.5}" width="2.8" height="11" rx="0.8" fill="#94a3b8"/>
+          <rect x="${r - 7.6}" y="${cy - 5.5}" width="2.8" height="11" rx="0.8" fill="#94a3b8"/>
+          <rect x="${r - 4}" y="${cy - 8}" width="4" height="16" rx="1.2" fill="var(--accent)"/>`;
+      };
+
+      const dbH = (cx, cy, w = 18) => `
+        <line x1="${cx - w / 2}" y1="${cy}" x2="${cx + w / 2}" y2="${cy}" stroke="#f8fafc" stroke-width="2.4" stroke-linecap="round"/>
+        <rect x="${cx - w / 2}" y="${cy - 5.5}" width="4.2" height="11" rx="1.2" fill="var(--accent)"/>
+        <rect x="${cx + w / 2 - 4.2}" y="${cy - 5.5}" width="4.2" height="11" rx="1.2" fill="var(--accent)"/>`;
+
+      const dbV = (cx, cy, h = 16) => `
+        <line x1="${cx}" y1="${cy - h / 2}" x2="${cx}" y2="${cy + h / 2}" stroke="#f8fafc" stroke-width="2.4" stroke-linecap="round"/>
+        <rect x="${cx - 5}" y="${cy - h / 2}" width="10" height="4" rx="1.2" fill="var(--accent)"/>
+        <rect x="${cx - 5}" y="${cy + h / 2 - 4}" width="10" height="4" rx="1.2" fill="var(--accent)"/>`;
+
+      const upArr = (x, y1, y2) => `
+        <path d="M${x} ${y1} L${x} ${y2} M${x - 4} ${y2 + 5} L${x} ${y2} L${x + 4} ${y2 + 5}" stroke="#22c55e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>`;
+
+      const downArr = (x, y1, y2) => `
+        <path d="M${x} ${y1} L${x} ${y2} M${x - 4} ${y2 - 5} L${x} ${y2} L${x + 4} ${y2 - 5}" stroke="#22c55e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>`;
+
+      let inner = '';
+      switch (type) {
+        // ==================== PETTORALI (15) ====================
+        case 'bench_barbell':
+          inner = `
+            ${tag('BILANCIERE 0°')}
+            <line x1="42" y1="20" x2="42" y2="86" stroke="#334155" stroke-width="3"/>
+            <rect x="22" y="64" width="76" height="6" rx="3" fill="#475569"/>
+            <line x1="32" y1="70" x2="32" y2="88" stroke="#475569" stroke-width="4" stroke-linecap="round"/>
+            <line x1="88" y1="70" x2="88" y2="88" stroke="#475569" stroke-width="4" stroke-linecap="round"/>
+            ${glow(56, 54, 12, 6)}
+            <circle cx="34" cy="55" r="5.5" fill="#e2e8f0"/>
+            <path d="M41 57 L80 57" stroke="#e2e8f0" stroke-width="7" stroke-linecap="round"/>
+            <polyline points="80,57 96,59 102,84" stroke="#94a3b8" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <line x1="54" y1="55" x2="54" y2="30" stroke="var(--accent)" stroke-width="5" stroke-linecap="round"/>
+            ${barbH(54, 27, 74, 20)}
+            ${upArr(116, 54, 24)}`;
+          break;
+
+        case 'bench_dumbbell':
+          inner = `
+            ${tag('2 MANUBRI 0°')}
+            <rect x="52" y="65" width="36" height="7" rx="2.5" fill="#475569"/>
+            <line x1="70" y1="72" x2="70" y2="89" stroke="#475569" stroke-width="5" stroke-linecap="round"/>
+            ${glow(70, 54, 15, 7)}
+            <circle cx="70" cy="42" r="5.5" fill="#e2e8f0"/>
+            <rect x="55" y="49" width="30" height="12" rx="5" fill="#e2e8f0"/>
+            <polyline points="55,54 36,48 38,30" stroke="var(--accent)" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <polyline points="85,54 104,48 102,30" stroke="var(--accent)" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round"/>
+            ${dbH(38, 27, 20)}
+            ${dbH(102, 27, 20)}
+            <path d="M40 20 Q70 8 100 20" stroke="#22c55e" stroke-width="2" stroke-dasharray="3 2" fill="none"/>
+            ${upArr(70, 34, 15)}`;
+          break;
+
+        case 'incline_barbell':
+          inner = `
+            ${tag('BILANCIERE 30°')}
+            <line x1="24" y1="84" x2="104" y2="84" stroke="#334155" stroke-width="3"/>
+            <line x1="34" y1="42" x2="70" y2="74" stroke="#475569" stroke-width="6.5" stroke-linecap="round"/>
+            <line x1="70" y1="74" x2="88" y2="68" stroke="#475569" stroke-width="6" stroke-linecap="round"/>
+            <path d="M48 74 A22 22 0 0 0 55 61" stroke="var(--accent)" stroke-width="1.5" fill="none"/>
+            <text x="33" y="79" fill="var(--accent)" font-family="JetBrains Mono" font-size="7.5" font-weight="800">+30°</text>
+            ${glow(52, 47, 10, 6, 38)}
+            <circle cx="40" cy="34" r="5.5" fill="#e2e8f0"/>
+            <line x1="45" y1="40" x2="68" y2="65" stroke="#e2e8f0" stroke-width="6.5" stroke-linecap="round"/>
+            <polyline points="68,65 86,60 94,82" stroke="#94a3b8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+            <line x1="53" y1="48" x2="53" y2="25" stroke="var(--accent)" stroke-width="4.8" stroke-linecap="round"/>
+            ${barbH(53, 23, 70, 18)}
+            ${upArr(114, 52, 22)}`;
+          break;
+
+        case 'incline_dumbbell':
+          inner = `
+            ${tag('2 MANUBRI 30°')}
+            <line x1="24" y1="84" x2="104" y2="84" stroke="#334155" stroke-width="3"/>
+            <line x1="34" y1="42" x2="70" y2="74" stroke="#475569" stroke-width="6.5" stroke-linecap="round"/>
+            <line x1="70" y1="74" x2="88" y2="68" stroke="#475569" stroke-width="6" stroke-linecap="round"/>
+            <text x="33" y="79" fill="var(--accent)" font-family="JetBrains Mono" font-size="7.5" font-weight="800">+30°</text>
+            ${glow(52, 47, 10, 6, 38)}
+            <circle cx="40" cy="34" r="5.5" fill="#e2e8f0"/>
+            <line x1="45" y1="40" x2="68" y2="65" stroke="#e2e8f0" stroke-width="6.5" stroke-linecap="round"/>
+            <polyline points="68,65 86,60 94,82" stroke="#94a3b8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+            <line x1="50" y1="46" x2="40" y2="25" stroke="var(--accent)" stroke-width="4.2" stroke-linecap="round"/>
+            <line x1="56" y1="51" x2="66" y2="25" stroke="var(--accent)" stroke-width="4.2" stroke-linecap="round"/>
+            ${dbH(40, 23, 18)}
+            ${dbH(66, 23, 18)}
+            ${upArr(110, 52, 22)}`;
+          break;
+
+        case 'decline_barbell':
+          inner = `
+            ${tag('DECLINATA -15°')}
+            <line x1="22" y1="84" x2="112" y2="84" stroke="#334155" stroke-width="3"/>
+            <line x1="28" y1="72" x2="78" y2="56" stroke="#475569" stroke-width="6.5" stroke-linecap="round"/>
+            <line x1="78" y1="56" x2="96" y2="70" stroke="#475569" stroke-width="5.5" stroke-linecap="round"/>
+            <circle cx="96" cy="70" r="4" fill="#64748b"/>
+            ${glow(56, 56, 11, 5, -15)}
+            <circle cx="32" cy="61" r="5.2" fill="#e2e8f0"/>
+            <line x1="39" y1="61" x2="76" y2="49" stroke="#e2e8f0" stroke-width="6.5" stroke-linecap="round"/>
+            <polyline points="76,49 90,52 96,68" stroke="#94a3b8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+            <line x1="52" y1="57" x2="52" y2="28" stroke="var(--accent)" stroke-width="4.8" stroke-linecap="round"/>
+            ${barbH(52, 26, 70, 18)}
+            ${upArr(114, 54, 24)}`;
+          break;
+
+        case 'smith_bench':
+          inner = `
+            ${tag('MULTIPOWER')}
+            <line x1="52" y1="12" x2="52" y2="88" stroke="#94a3b8" stroke-width="3"/>
+            <line x1="56" y1="12" x2="56" y2="88" stroke="#64748b" stroke-width="1.5" stroke-dasharray="3 3"/>
+            <rect x="24" y="66" width="72" height="6" rx="3" fill="#475569"/>
+            ${glow(56, 56, 11, 6)}
+            <circle cx="36" cy="56" r="5.2" fill="#e2e8f0"/>
+            <line x1="43" y1="59" x2="78" y2="59" stroke="#e2e8f0" stroke-width="6.5" stroke-linecap="round"/>
+            <polyline points="78,59 92,62 98,84" stroke="#94a3b8" stroke-width="5" stroke-linecap="round"/>
+            <line x1="52" y1="57" x2="52" y2="30" stroke="var(--accent)" stroke-width="5" stroke-linecap="round"/>
+            ${barbH(52, 28, 68, 18)}
+            ${upArr(112, 54, 24)}`;
+          break;
+
+        case 'chest_press':
+          inner = `
+            ${tag('CHEST PRESS')}
+            <rect x="20" y="22" width="12" height="64" rx="2" fill="#334155" stroke="#64748b" stroke-width="1"/>
+            <line x1="44" y1="24" x2="44" y2="84" stroke="#475569" stroke-width="6" stroke-linecap="round"/>
+            <line x1="44" y1="64" x2="66" y2="64" stroke="#475569" stroke-width="5.5" stroke-linecap="round"/>
+            ${glow(58, 45, 7, 9)}
+            <circle cx="56" cy="30" r="5.5" fill="#e2e8f0"/>
+            <line x1="56" y1="38" x2="56" y2="60" stroke="#e2e8f0" stroke-width="6.5" stroke-linecap="round"/>
+            <polyline points="56,60 74,62 78,84" stroke="#94a3b8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+            <line x1="56" y1="43" x2="88" y2="43" stroke="var(--accent)" stroke-width="5" stroke-linecap="round"/>
+            <line x1="76" y1="16" x2="90" y2="48" stroke="#cbd5e1" stroke-width="3.5" stroke-linecap="round"/>
+            <circle cx="76" cy="16" r="3.5" fill="var(--accent)"/>
+            <path d="M96 43 L122 43 M116 38 L122 43 L116 48" stroke="#22c55e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>`;
+          break;
+
+        case 'incline_chest_press':
+          inner = `
+            ${tag('INCLINE MACH')}
+            <line x1="36" y1="28" x2="54" y2="76" stroke="#475569" stroke-width="6" stroke-linecap="round"/>
+            <line x1="50" y1="66" x2="70" y2="62" stroke="#475569" stroke-width="5.5" stroke-linecap="round"/>
+            ${glow(58, 44, 7, 8, -20)}
+            <circle cx="48" cy="31" r="5.5" fill="#e2e8f0"/>
+            <line x1="51" y1="38" x2="60" y2="60" stroke="#e2e8f0" stroke-width="6.5" stroke-linecap="round"/>
+            <polyline points="60,60 78,60 84,84" stroke="#94a3b8" stroke-width="5" stroke-linecap="round"/>
+            <line x1="55" y1="45" x2="86" y2="30" stroke="var(--accent)" stroke-width="5" stroke-linecap="round"/>
+            <line x1="68" y1="14" x2="88" y2="34" stroke="#cbd5e1" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M94 28 L118 16 M111 15 L118 16 L115 23" stroke="#22c55e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>`;
+          break;
+
+        case 'peck_deck':
+          inner = `
+            ${tag('PECK DECK')}
+            <rect x="52" y="16" width="36" height="7" rx="2" fill="#475569"/>
+            <line x1="34" y1="20" x2="34" y2="58" stroke="#94a3b8" stroke-width="3"/>
+            <line x1="106" y1="20" x2="106" y2="58" stroke="#94a3b8" stroke-width="3"/>
+            ${glow(70, 54, 16, 9)}
+            <circle cx="70" cy="35" r="6" fill="#e2e8f0"/>
+            <rect x="56" y="43" width="28" height="24" rx="6" fill="#e2e8f0"/>
+            <polyline points="56,48 34,48 34,34" stroke="var(--accent)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+            <polyline points="84,48 106,48 106,34" stroke="var(--accent)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect x="29" y="30" width="7" height="22" rx="2.5" fill="var(--accent)"/>
+            <rect x="104" y="30" width="7" height="22" rx="2.5" fill="var(--accent)"/>
+            <path d="M38 74 Q70 58 102 74" stroke="#22c55e" stroke-width="2.4" stroke-dasharray="3 2" fill="none"/>
+            <path d="M52 67 L62 67 M58 63 L63 67 L58 71" stroke="#22c55e" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M88 67 L78 67 M82 63 L77 67 L82 71" stroke="#22c55e" stroke-width="2.2" stroke-linecap="round"/>`;
+          break;
+
+        case 'fly_dumbbell':
+          inner = `
+            ${tag('CROCI MANUBRI')}
+            <rect x="54" y="64" width="32" height="7" rx="2" fill="#475569"/>
+            <line x1="70" y1="71" x2="70" y2="88" stroke="#475569" stroke-width="5"/>
+            ${glow(70, 54, 16, 7)}
+            <circle cx="70" cy="40" r="5.5" fill="#e2e8f0"/>
+            <rect x="55" y="48" width="30" height="12" rx="5" fill="#e2e8f0"/>
+            <path d="M55 53 Q34 54 22 38" stroke="var(--accent)" stroke-width="5" fill="none" stroke-linecap="round"/>
+            <path d="M85 53 Q106 54 118 38" stroke="var(--accent)" stroke-width="5" fill="none" stroke-linecap="round"/>
+            ${dbH(22, 35, 16)}
+            ${dbH(118, 35, 16)}
+            <path d="M30 26 Q70 6 110 26" stroke="#22c55e" stroke-width="2.4" stroke-dasharray="3 3" fill="none"/>
+            <path d="M62 15 L68 15 M98 20 L74 15" stroke="none"/>`;
+          break;
+
+        case 'cable_crossover_high':
+          inner = `
+            ${tag('CAVI ALTI ↘↙')}
+            <line x1="16" y1="16" x2="16" y2="88" stroke="#475569" stroke-width="4.5"/>
+            <line x1="124" y1="16" x2="124" y2="88" stroke="#475569" stroke-width="4.5"/>
+            <circle cx="16" cy="20" r="4" fill="var(--accent)"/>
+            <circle cx="124" cy="20" r="4" fill="var(--accent)"/>
+            <line x1="16" y1="20" x2="48" y2="54" stroke="#94a3b8" stroke-width="2" stroke-dasharray="3 2"/>
+            <line x1="124" y1="20" x2="92" y2="54" stroke="#94a3b8" stroke-width="2" stroke-dasharray="3 2"/>
+            ${glow(70, 48, 12, 8)}
+            <circle cx="70" cy="28" r="6" fill="#e2e8f0"/>
+            <line x1="70" y1="36" x2="70" y2="66" stroke="#e2e8f0" stroke-width="7" stroke-linecap="round"/>
+            <line x1="70" y1="66" x2="62" y2="88" stroke="#94a3b8" stroke-width="4.5" stroke-linecap="round"/>
+            <line x1="70" y1="66" x2="78" y2="88" stroke="#94a3b8" stroke-width="4.5" stroke-linecap="round"/>
+            <polyline points="64,41 48,54 58,62" stroke="var(--accent)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <polyline points="76,41 92,54 82,62" stroke="var(--accent)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M44 58 L62 68 M57 69 L63 68 L60 63" stroke="#22c55e" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M96 58 L78 68 M83 69 L77 68 L80 63" stroke="#22c55e" stroke-width="2.2" stroke-linecap="round"/>`;
+          break;
+
+        case 'cable_crossover_low':
+          inner = `
+            ${tag('CAVI BASSI ↗↖')}
+            <line x1="16" y1="16" x2="16" y2="88" stroke="#475569" stroke-width="4.5"/>
+            <line x1="124" y1="16" x2="124" y2="88" stroke="#475569" stroke-width="4.5"/>
+            <circle cx="16" cy="82" r="4" fill="var(--accent)"/>
+            <circle cx="124" cy="82" r="4" fill="var(--accent)"/>
+            <line x1="16" y1="82" x2="48" y2="44" stroke="#94a3b8" stroke-width="2" stroke-dasharray="3 2"/>
+            <line x1="124" y1="82" x2="92" y2="44" stroke="#94a3b8" stroke-width="2" stroke-dasharray="3 2"/>
+            ${glow(70, 40, 12, 7)}
+            <circle cx="70" cy="26" r="6" fill="#e2e8f0"/>
+            <line x1="70" y1="34" x2="70" y2="64" stroke="#e2e8f0" stroke-width="7" stroke-linecap="round"/>
+            <line x1="70" y1="64" x2="62" y2="88" stroke="#94a3b8" stroke-width="4.5" stroke-linecap="round"/>
+            <line x1="70" y1="64" x2="78" y2="88" stroke="#94a3b8" stroke-width="4.5" stroke-linecap="round"/>
+            <polyline points="64,39 48,44 58,34" stroke="var(--accent)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <polyline points="76,39 92,44 82,34" stroke="var(--accent)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M42 54 L58 34 M52 35 L58 33 L58 39" stroke="#22c55e" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M98 54 L82 34 M88 35 L82 33 L82 39" stroke="#22c55e" stroke-width="2.2" stroke-linecap="round"/>`;
+          break;
+
+        case 'dips_chest':
+          inner = `
+            ${tag('DIP PETTO 35°')}
+            <line x1="36" y1="52" x2="100" y2="52" stroke="#475569" stroke-width="5" stroke-linecap="round"/>
+            <line x1="42" y1="52" x2="42" y2="88" stroke="#475569" stroke-width="4"/>
+            <line x1="94" y1="52" x2="94" y2="88" stroke="#475569" stroke-width="4"/>
+            ${glow(66, 38, 9, 7, 30)}
+            <circle cx="80" cy="22" r="5.5" fill="#e2e8f0"/>
+            <line x1="75" y1="28" x2="54" y2="54" stroke="#e2e8f0" stroke-width="7" stroke-linecap="round"/>
+            <polyline points="54,54 44,72 36,82" stroke="#94a3b8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+            <polyline points="70,34 56,38 62,52" stroke="var(--accent)" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round"/>
+            ${upArr(112, 56, 24)}`;
+          break;
+
+        case 'pullover_dumbbell':
+          inner = `
+            ${tag('PULLOVER')}
+            <rect x="34" y="64" width="66" height="6" rx="3" fill="#475569"/>
+            <line x1="44" y1="70" x2="44" y2="88" stroke="#475569" stroke-width="4"/>
+            <line x1="88" y1="70" x2="88" y2="88" stroke="#475569" stroke-width="4"/>
+            ${glow(62, 54, 13, 6)}
+            <circle cx="42" cy="54" r="5.5" fill="#e2e8f0"/>
+            <line x1="49" y1="57" x2="84" y2="57" stroke="#e2e8f0" stroke-width="6.5" stroke-linecap="round"/>
+            <polyline points="84,57 98,60 104,84" stroke="#94a3b8" stroke-width="5" stroke-linecap="round"/>
+            <polyline points="50,54 32,38 22,32" stroke="var(--accent)" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round"/>
+            ${dbV(20, 30, 16)}
+            <path d="M24 20 Q48 12 64 32" stroke="#22c55e" stroke-width="2.5" stroke-dasharray="3 2" fill="none"/>
+            <path d="M58 31 L65 33 L63 26" stroke="#22c55e" stroke-width="2.2" stroke-linecap="round"/>`;
+          break;
+
+        case 'push_up':
+          inner = `
+            ${tag('PUSH-UP')}
+            <line x1="16" y1="80" x2="124" y2="80" stroke="#475569" stroke-width="3.5" stroke-linecap="round"/>
+            ${glow(84, 52, 11, 6, -15)}
+            <circle cx="106" cy="44" r="5.5" fill="#e2e8f0"/>
+            <line x1="99" y1="48" x2="58" y2="62" stroke="#e2e8f0" stroke-width="6.5" stroke-linecap="round"/>
+            <line x1="58" y1="62" x2="26" y2="76" stroke="#94a3b8" stroke-width="5.5" stroke-linecap="round"/>
+            <polyline points="92,50 82,64 92,79" stroke="var(--accent)" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round"/>
+            ${upArr(118, 68, 38)}`;
+          break;
+
+        // ==================== DORSALI & SCHIENA (14) ====================
+        case 'lat_pulldown_wide':
+          inner = `
+            ${tag('PRESA LARGA')}
+            <line x1="70" y1="6" x2="70" y2="24" stroke="#94a3b8" stroke-width="2.5" stroke-dasharray="3 2"/>
+            <path d="M26 32 L42 24 L98 24 L114 32" stroke="#f8fafc" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+            ${glow(70, 58, 16, 11)}
+            <circle cx="70" cy="42" r="5.8" fill="#e2e8f0"/>
+            <polygon points="56,50 84,50 77,78 63,78" fill="#e2e8f0"/>
+            <polyline points="34,28 44,48 58,54" stroke="var(--accent)" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <polyline points="106,28 96,48 82,54" stroke="var(--accent)" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round"/>
+            ${downArr(120, 34, 62)}`;
+          break;
+
+        case 'lat_pulldown_close':
+          inner = `
+            ${tag('TRIANGOLO V')}
+            <line x1="70" y1="6" x2="70" y2="24" stroke="#94a3b8" stroke-width="2.5" stroke-dasharray="3 2"/>
+            <polygon points="70,22 61,33 79,33" stroke="var(--accent)" stroke-width="2.8" fill="none" stroke-linejoin="round"/>
+            ${glow(70, 60, 14, 12)}
+            <circle cx="70" cy="44" r="5.8" fill="#e2e8f0"/>
+            <polygon points="58,52 82,52 76,80 64,80" fill="#e2e8f0"/>
+            <polyline points="63,33 52,52 60,58" stroke="var(--accent)" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <polyline points="77,33 88,52 80,58" stroke="var(--accent)" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round"/>
+            ${downArr(114, 30, 60)}`;
+          break;
+
+        case 'lat_pulldown_reverse':
+          inner = `
+            ${tag('SUPINA INV.')}
+            <line x1="70" y1="6" x2="70" y2="25" stroke="#94a3b8" stroke-width="2.5" stroke-dasharray="3 2"/>
+            <line x1="42" y1="25" x2="98" y2="25" stroke="#f8fafc" stroke-width="3.5" stroke-linecap="round"/>
+            ${glow(70, 58, 15, 11)}
+            <circle cx="70" cy="43" r="5.8" fill="#e2e8f0"/>
+            <polygon points="58,51 82,51 76,79 64,79" fill="#e2e8f0"/>
+            <polyline points="52,25 48,46 60,54" stroke="var(--accent)" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <polyline points="88,25 92,46 80,54" stroke="var(--accent)" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="52" cy="25" r="3" fill="var(--accent)"/>
+            <circle cx="88" cy="25" r="3" fill="var(--accent)"/>
+            ${downArr(116, 30, 60)}`;
+          break;
+
+        case 'pullup_bar':
+          inner = `
+            ${tag('SBARRA LIBERA')}
+            <line x1="22" y1="20" x2="118" y2="20" stroke="#cbd5e1" stroke-width="4" stroke-linecap="round"/>
+            ${glow(70, 50, 16, 11)}
+            <circle cx="70" cy="33" r="5.8" fill="#e2e8f0"/>
+            <polygon points="57,41 83,41 76,68 64,68" fill="#e2e8f0"/>
+            <line x1="66" y1="68" x2="64" y2="88" stroke="#94a3b8" stroke-width="4.5" stroke-linecap="round"/>
+            <line x1="74" y1="68" x2="76" y2="88" stroke="#94a3b8" stroke-width="4.5" stroke-linecap="round"/>
+            <polyline points="42,20 48,38 59,44" stroke="var(--accent)" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <polyline points="98,20 92,38 81,44" stroke="var(--accent)" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round"/>
+            ${upArr(114, 56, 28)}`;
+          break;
+
+        case 'assisted_pullup':
+          inner = `
+            ${tag('EASY POWER')}
+            <line x1="30" y1="16" x2="30" y2="88" stroke="#475569" stroke-width="5"/>
+            <line x1="30" y1="18" x2="96" y2="18" stroke="#cbd5e1" stroke-width="4" stroke-linecap="round"/>
+            <rect x="48" y="74" width="36" height="6" rx="2" fill="var(--accent)"/>
+            ${glow(70, 46, 14, 10)}
+            <circle cx="70" cy="30" r="5.5" fill="#e2e8f0"/>
+            <polygon points="59,38 81,38 75,60 65,60" fill="#e2e8f0"/>
+            <polyline points="68,60 68,74 56,74" stroke="#94a3b8" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <polyline points="48,18 52,35 61,40" stroke="var(--accent)" stroke-width="4.5" stroke-linecap="round"/>
+            <polyline points="92,18 88,35 79,40" stroke="var(--accent)" stroke-width="4.5" stroke-linecap="round"/>
+            ${upArr(110, 66, 32)}`;
+          break;
+
+        case 'barbell_row':
+          inner = `
+            ${tag('REMATORE BIL')}
+            ${glow(64, 38, 13, 7, -25)}
+            <circle cx="88" cy="28" r="5.8" fill="#e2e8f0"/>
+            <line x1="81" y1="33" x2="48" y2="48" stroke="#e2e8f0" stroke-width="7.5" stroke-linecap="round"/>
+            <polyline points="48,48 40,66 42,86" stroke="#94a3b8" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <polyline points="72,38 66,52 72,66" stroke="var(--accent)" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round"/>
+            ${barbH(74, 68, 52, 20)}
+            ${upArr(114, 70, 40)}`;
+          break;
+
+        case 'dumbbell_row':
+          inner = `
+            ${tag('1 MANUBRIO')}
+            <rect x="28" y="62" width="54" height="6" rx="2" fill="#475569"/>
+            <line x1="36" y1="68" x2="36" y2="86" stroke="#475569" stroke-width="4"/>
+            <line x1="74" y1="68" x2="74" y2="86" stroke="#475569" stroke-width="4"/>
+            ${glow(64, 40, 12, 6, -10)}
+            <circle cx="88" cy="34" r="5.5" fill="#e2e8f0"/>
+            <line x1="80" y1="37" x2="46" y2="43" stroke="#e2e8f0" stroke-width="7" stroke-linecap="round"/>
+            <line x1="74" y1="39" x2="74" y2="62" stroke="#94a3b8" stroke-width="4" stroke-linecap="round"/>
+            <polyline points="46,43 46,62 34,62" stroke="#94a3b8" stroke-width="4.5" stroke-linecap="round"/>
+            <polyline points="66,40 58,54 64,68" stroke="var(--accent)" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round"/>
+            ${dbH(64, 70, 18)}
+            ${upArr(108, 72, 42)}`;
+          break;
+
+        case 'seated_cable_row':
+          inner = `
+            ${tag('PULLEY CAVO')}
+            <rect x="16" y="20" width="12" height="64" rx="2" fill="#334155"/>
+            <line x1="28" y1="54" x2="74" y2="54" stroke="#94a3b8" stroke-width="2.2" stroke-dasharray="3 2"/>
+            <rect x="34" y="64" width="6" height="16" rx="1" fill="#64748b"/>
+            ${glow(88, 48, 8, 11)}
+            <circle cx="86" cy="30" r="5.8" fill="#e2e8f0"/>
+            <line x1="86" y1="38" x2="86" y2="68" stroke="#e2e8f0" stroke-width="7" stroke-linecap="round"/>
+            <line x1="86" y1="68" x2="42" y2="70" stroke="#94a3b8" stroke-width="5.5" stroke-linecap="round"/>
+            <polyline points="86,44 96,52 74,54" stroke="var(--accent)" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M52 40 L74 40 M68 35 L74 40 L68 45" stroke="#22c55e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>`;
+          break;
+
+        case 'low_row_machine':
+          inner = `
+            ${tag('LOW ROW MACH')}
+            <rect x="64" y="38" width="6" height="24" rx="2" fill="var(--accent)"/>
+            <line x1="67" y1="62" x2="67" y2="86" stroke="#475569" stroke-width="4"/>
+            <line x1="40" y1="18" x2="60" y2="54" stroke="#cbd5e1" stroke-width="3.5" stroke-linecap="round"/>
+            ${glow(84, 48, 8, 11)}
+            <circle cx="82" cy="28" r="5.8" fill="#e2e8f0"/>
+            <line x1="82" y1="36" x2="82" y2="66" stroke="#e2e8f0" stroke-width="7" stroke-linecap="round"/>
+            <polyline points="82,66 96,72 96,88" stroke="#94a3b8" stroke-width="5" stroke-linecap="round"/>
+            <polyline points="80,44 60,52" stroke="var(--accent)" stroke-width="5" stroke-linecap="round"/>
+            <path d="M44 64 L62 64 M56 59 L62 64 L56 69" stroke="#22c55e" stroke-width="2.4" stroke-linecap="round"/>`;
+          break;
+
+        case 'vertical_traction':
+          inner = `
+            ${tag('VERT. TRACTION')}
+            <line x1="40" y1="20" x2="40" y2="86" stroke="#475569" stroke-width="5"/>
+            <path d="M40 22 Q70 16 92 28" stroke="#cbd5e1" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+            ${glow(66, 52, 9, 11)}
+            <circle cx="64" cy="34" r="5.5" fill="#e2e8f0"/>
+            <line x1="64" y1="42" x2="64" y2="68" stroke="#e2e8f0" stroke-width="7" stroke-linecap="round"/>
+            <polyline points="64,68 82,70 84,86" stroke="#94a3b8" stroke-width="5" stroke-linecap="round"/>
+            <polyline points="88,28 78,48 64,46" stroke="var(--accent)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+            ${downArr(110, 28, 60)}`;
+          break;
+
+        case 't_bar_row':
+          inner = `
+            ${tag('T-BAR ROW')}
+            <circle cx="20" cy="82" r="4" fill="#64748b"/>
+            <line x1="20" y1="82" x2="88" y2="54" stroke="#cbd5e1" stroke-width="3.5" stroke-linecap="round"/>
+            <rect x="74" y="46" width="6" height="22" rx="1.5" transform="rotate(-22 77 57)" fill="var(--accent)"/>
+            <rect x="81" y="45" width="4.5" height="18" rx="1" transform="rotate(-22 83 54)" fill="#94a3b8"/>
+            ${glow(64, 36, 12, 7, -25)}
+            <circle cx="88" cy="24" r="5.5" fill="#e2e8f0"/>
+            <line x1="80" y1="29" x2="48" y2="44" stroke="#e2e8f0" stroke-width="7" stroke-linecap="round"/>
+            <polyline points="48,44 40,64 42,84" stroke="#94a3b8" stroke-width="5.5" stroke-linecap="round"/>
+            <line x1="72" y1="34" x2="72" y2="58" stroke="var(--accent)" stroke-width="4.8" stroke-linecap="round"/>
+            ${upArr(112, 68, 38)}`;
+          break;
+
+        case 'seal_row':
+          inner = `
+            ${tag('SEAL ROW')}
+            <rect x="26" y="46" width="84" height="6" rx="3" fill="#475569"/>
+            <line x1="36" y1="52" x2="36" y2="86" stroke="#475569" stroke-width="4"/>
+            <line x1="100" y1="52" x2="100" y2="86" stroke="#475569" stroke-width="4"/>
+            ${glow(68, 38, 14, 6)}
+            <circle cx="96" cy="38" r="5.5" fill="#e2e8f0"/>
+            <line x1="88" y1="40" x2="40" y2="40" stroke="#e2e8f0" stroke-width="6.5" stroke-linecap="round"/>
+            <line x1="76" y1="42" x2="76" y2="68" stroke="var(--accent)" stroke-width="4.8" stroke-linecap="round"/>
+            ${barbH(76, 70, 50, 18)}
+            ${upArr(116, 76, 50)}`;
+          break;
+
+        case 'straight_pulldown':
+          inner = `
+            ${tag('PULLDOWN CAVO')}
+            <line x1="28" y1="14" x2="28" y2="86" stroke="#475569" stroke-width="4.5"/>
+            <circle cx="28" cy="18" r="4" fill="var(--accent)"/>
+            <line x1="28" y1="18" x2="62" y2="52" stroke="#94a3b8" stroke-width="2.2" stroke-dasharray="3 2"/>
+            ${glow(84, 44, 8, 11)}
+            <circle cx="88" cy="24" r="5.8" fill="#e2e8f0"/>
+            <line x1="86" y1="32" x2="80" y2="62" stroke="#e2e8f0" stroke-width="7" stroke-linecap="round"/>
+            <line x1="80" y1="62" x2="80" y2="86" stroke="#94a3b8" stroke-width="5.5" stroke-linecap="round"/>
+            <line x1="84" y1="36" x2="62" y2="52" stroke="var(--accent)" stroke-width="4.8" stroke-linecap="round"/>
+            <path d="M52 38 Q48 58 68 68" stroke="#22c55e" stroke-width="2.5" stroke-dasharray="3 2" fill="none"/>
+            <path d="M62 68 L69 68 L66 62" stroke="#22c55e" stroke-width="2.2" stroke-linecap="round"/>`;
+          break;
+
+        case 'hyperext':
+          inner = `
+            ${tag('PANCA ROMANA')}
+            <line x1="28" y1="82" x2="78" y2="52" stroke="#475569" stroke-width="5.5" stroke-linecap="round"/>
+            <rect x="64" y="44" width="14" height="8" rx="3" transform="rotate(-30 71 48)" fill="#64748b"/>
+            ${glow(76, 42, 10, 6, -32)}
+            <circle cx="98" cy="26" r="5.5" fill="#e2e8f0"/>
+            <line x1="92" y1="32" x2="66" y2="52" stroke="var(--accent)" stroke-width="7" stroke-linecap="round"/>
+            <line x1="66" y1="52" x2="36" y2="76" stroke="#94a3b8" stroke-width="6" stroke-linecap="round"/>
+            <path d="M108 48 Q112 28 96 16" stroke="#22c55e" stroke-width="2.4" fill="none" stroke-linecap="round"/>`;
+          break;
+
+        // ==================== SPALLE / DELTOIDI (13) ====================
+        case 'ohp_barbell':
+          inner = `
+            ${tag('MILITARY BIL')}
+            ${barbH(70, 22, 82, 20)}
+            ${glow(56, 48, 7, 6)}
+            ${glow(84, 48, 7, 6)}
+            <circle cx="70" cy="40" r="6" fill="#e2e8f0"/>
+            <polygon points="58,48 82,48 77,78 63,78" fill="#e2e8f0"/>
+            <polyline points="46,22 50,44 60,48" stroke="var(--accent)" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <polyline points="94,22 90,44 80,48" stroke="var(--accent)" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round"/>
+            ${upArr(122, 52, 20)}`;
+          break;
+
+        case 'ohp_dumbbell':
+          inner = `
+            ${tag('LENTO 2 MAN.')}
+            <line x1="70" y1="46" x2="70" y2="86" stroke="#475569" stroke-width="8" stroke-linecap="round"/>
+            ${glow(55, 50, 7, 6)}
+            ${glow(85, 50, 7, 6)}
+            <circle cx="70" cy="42" r="6" fill="#e2e8f0"/>
+            <rect x="58" y="49" width="24" height="28" rx="5" fill="#e2e8f0"/>
+            <polyline points="40,24 44,46 58,52" stroke="var(--accent)" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <polyline points="100,24 96,46 82,52" stroke="var(--accent)" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round"/>
+            ${dbH(40, 22, 20)}
+            ${dbH(100, 22, 20)}
+            ${upArr(122, 52, 20)}`;
+          break;
+
+        case 'arnold_press':
+          inner = `
+            ${tag('ARNOLD ↻↺')}
+            ${glow(55, 52, 8, 6)}
+            ${glow(85, 52, 8, 6)}
+            <circle cx="70" cy="42" r="6" fill="#e2e8f0"/>
+            <rect x="58" y="49" width="24" height="28" rx="5" fill="#e2e8f0"/>
+            <polyline points="42,26 48,48 58,52" stroke="var(--accent)" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <polyline points="98,26 92,48 82,52" stroke="var(--accent)" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round"/>
+            ${dbH(42, 24, 18)}
+            ${dbH(98, 24, 18)}
+            <path d="M52 44 C32 42 32 28 48 28" stroke="#22c55e" stroke-width="2.2" fill="none"/>
+            <path d="M88 44 C108 42 108 28 92 28" stroke="#22c55e" stroke-width="2.2" fill="none"/>`;
+          break;
+
+        case 'shoulder_press_machine':
+          inner = `
+            ${tag('SHOULDER MACH')}
+            <rect x="26" y="18" width="88" height="6" rx="2" fill="#475569"/>
+            <line x1="34" y1="24" x2="34" y2="86" stroke="#475569" stroke-width="4"/>
+            <line x1="106" y1="24" x2="106" y2="86" stroke="#475569" stroke-width="4"/>
+            ${glow(56, 50, 7, 6)}
+            ${glow(84, 50, 7, 6)}
+            <circle cx="70" cy="42" r="5.8" fill="#e2e8f0"/>
+            <rect x="58" y="49" width="24" height="28" rx="5" fill="#e2e8f0"/>
+            <polyline points="46,28 48,48 58,52" stroke="var(--accent)" stroke-width="4.8" stroke-linecap="round"/>
+            <polyline points="94,28 92,48 82,52" stroke="var(--accent)" stroke-width="4.8" stroke-linecap="round"/>
+            <line x1="34" y1="28" x2="54" y2="28" stroke="#f8fafc" stroke-width="3"/>
+            <line x1="86" y1="28" x2="106" y2="28" stroke="#f8fafc" stroke-width="3"/>
+            ${upArr(120, 56, 26)}`;
+          break;
+
+        case 'smith_ohp':
+          inner = `
+            ${tag('MULTIPOWER OHP')}
+            <line x1="36" y1="12" x2="36" y2="88" stroke="#94a3b8" stroke-width="3"/>
+            <line x1="104" y1="12" x2="104" y2="88" stroke="#94a3b8" stroke-width="3"/>
+            ${barbH(70, 24, 72, 18)}
+            ${glow(56, 50, 7, 6)}
+            ${glow(84, 50, 7, 6)}
+            <circle cx="70" cy="42" r="5.8" fill="#e2e8f0"/>
+            <rect x="58" y="49" width="24" height="28" rx="5" fill="#e2e8f0"/>
+            <polyline points="48,24 50,46 58,52" stroke="var(--accent)" stroke-width="4.5" stroke-linecap="round"/>
+            <polyline points="92,24 90,46 82,52" stroke="var(--accent)" stroke-width="4.5" stroke-linecap="round"/>`;
+          break;
+
+        case 'lat_raise_dumbbell':
+          inner = `
+            ${tag('ALZATE LAT.')}
+            ${glow(54, 42, 8, 6)}
+            ${glow(86, 42, 8, 6)}
+            <circle cx="70" cy="26" r="6" fill="#e2e8f0"/>
+            <polygon points="58,35 82,35 77,78 63,78" fill="#e2e8f0"/>
+            <line x1="58" y1="39" x2="26" y2="35" stroke="var(--accent)" stroke-width="5" stroke-linecap="round"/>
+            <line x1="82" y1="39" x2="114" y2="35" stroke="var(--accent)" stroke-width="5" stroke-linecap="round"/>
+            ${dbH(22, 35, 14)}
+            ${dbH(118, 35, 14)}
+            <path d="M44 66 Q26 54 24 42" stroke="#22c55e" stroke-width="2.2" stroke-dasharray="3 2" fill="none"/>
+            <path d="M96 66 Q114 54 116 42" stroke="#22c55e" stroke-width="2.2" stroke-dasharray="3 2" fill="none"/>`;
+          break;
+
+        case 'lat_raise_cable':
+          inner = `
+            ${tag('CAVO BASSO')}
+            <line x1="22" y1="18" x2="22" y2="86" stroke="#475569" stroke-width="4.5"/>
+            <circle cx="22" cy="80" r="4" fill="var(--accent)"/>
+            <line x1="22" y1="80" x2="108" y2="38" stroke="#94a3b8" stroke-width="2.2" stroke-dasharray="3 2"/>
+            ${glow(82, 42, 8, 6)}
+            <circle cx="66" cy="26" r="6" fill="#e2e8f0"/>
+            <polygon points="55,35 77,35 73,80 59,80" fill="#e2e8f0"/>
+            <line x1="55" y1="39" x2="36" y2="54" stroke="#94a3b8" stroke-width="4.5" stroke-linecap="round"/>
+            <line x1="77" y1="39" x2="108" y2="38" stroke="var(--accent)" stroke-width="5" stroke-linecap="round"/>
+            <path d="M88 66 Q108 56 108 42" stroke="#22c55e" stroke-width="2.4" fill="none"/>`;
+          break;
+
+        case 'lat_raise_machine':
+          inner = `
+            ${tag('DELTS MACHINE')}
+            <rect x="54" y="16" width="32" height="6" rx="2" fill="#475569"/>
+            ${glow(54, 42, 8, 6)}
+            ${glow(86, 42, 8, 6)}
+            <circle cx="70" cy="28" r="6" fill="#e2e8f0"/>
+            <rect x="58" y="36" width="24" height="34" rx="5" fill="#e2e8f0"/>
+            <polyline points="58,40 36,38 36,52" stroke="var(--accent)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+            <polyline points="82,40 104,38 104,52" stroke="var(--accent)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect x="30" y="34" width="14" height="5" rx="2" fill="#cbd5e1"/>
+            <rect x="96" y="34" width="14" height="5" rx="2" fill="#cbd5e1"/>`;
+          break;
+
+        case 'front_raise':
+          inner = `
+            ${tag('ALZ. FRONTALI')}
+            ${glow(58, 38, 7, 6)}
+            <circle cx="52" cy="24" r="6" fill="#e2e8f0"/>
+            <line x1="52" y1="32" x2="52" y2="82" stroke="#e2e8f0" stroke-width="7.5" stroke-linecap="round"/>
+            <line x1="54" y1="38" x2="94" y2="36" stroke="var(--accent)" stroke-width="5" stroke-linecap="round"/>
+            ${dbV(96, 36, 15)}
+            <path d="M68 68 Q92 60 96 44" stroke="#22c55e" stroke-width="2.4" stroke-dasharray="3 2" fill="none"/>
+            <path d="M92 48 L96 43 L100 48" stroke="#22c55e" stroke-width="2.2" stroke-linecap="round"/>`;
+          break;
+
+        case 'rear_delt_fly':
+          inner = `
+            ${tag('REAR DELT 90°')}
+            ${glow(54, 42, 8, 6)}
+            ${glow(86, 42, 8, 6)}
+            <circle cx="70" cy="28" r="6" fill="#e2e8f0"/>
+            <polygon points="56,36 84,36 78,74 62,74" fill="#e2e8f0"/>
+            <line x1="65" y1="38" x2="65" y2="70" stroke="#0f172a" stroke-width="1.5"/>
+            <line x1="56" y1="42" x2="24" y2="42" stroke="var(--accent)" stroke-width="5" stroke-linecap="round"/>
+            <line x1="84" y1="42" x2="116" y2="42" stroke="var(--accent)" stroke-width="5" stroke-linecap="round"/>
+            <path d="M44 28 L22 28 M28 24 L22 28 L28 32" stroke="#22c55e" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M96 28 L118 28 M112 24 L118 28 L112 32" stroke="#22c55e" stroke-width="2.4" stroke-linecap="round"/>`;
+          break;
+
+        case 'face_pull':
+          inner = `
+            ${tag('FACE PULL')}
+            <line x1="22" y1="14" x2="22" y2="86" stroke="#475569" stroke-width="4.5"/>
+            <circle cx="22" cy="26" r="4" fill="var(--accent)"/>
+            <line x1="22" y1="26" x2="68" y2="30" stroke="#94a3b8" stroke-width="2.2" stroke-dasharray="3 2"/>
+            ${glow(92, 38, 8, 6)}
+            <circle cx="90" cy="26" r="5.8" fill="#e2e8f0"/>
+            <line x1="90" y1="34" x2="94" y2="82" stroke="#e2e8f0" stroke-width="7" stroke-linecap="round"/>
+            <polyline points="90,38 104,34 74,28" stroke="var(--accent)" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M48 40 L72 40 M66 35 L72 40 L66 45" stroke="#22c55e" stroke-width="2.4" stroke-linecap="round"/>`;
+          break;
+
+        case 'upright_row':
+          inner = `
+            ${tag('TIRATE MENTO')}
+            ${glow(56, 36, 9, 5)}
+            ${glow(84, 36, 9, 5)}
+            <circle cx="70" cy="24" r="6" fill="#e2e8f0"/>
+            <polygon points="58,34 82,34 77,80 63,80" fill="#e2e8f0"/>
+            <polyline points="58,36 40,28 58,42" stroke="var(--accent)" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <polyline points="82,36 100,28 82,42" stroke="var(--accent)" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round"/>
+            ${ezBar(70, 42, 62)}
+            ${upArr(118, 62, 30)}`;
+          break;
+
+        case 'shrugs':
+          inner = `
+            ${tag('SCROLLATE ↑')}
+            ${glow(58, 34, 9, 5, -20)}
+            ${glow(82, 34, 9, 5, 20)}
+            <circle cx="70" cy="24" r="6" fill="#e2e8f0"/>
+            <polygon points="56,33 84,33 78,78 62,78" fill="#e2e8f0"/>
+            <line x1="56" y1="36" x2="46" y2="64" stroke="var(--accent)" stroke-width="4.8" stroke-linecap="round"/>
+            <line x1="84" y1="36" x2="94" y2="64" stroke="var(--accent)" stroke-width="4.8" stroke-linecap="round"/>
+            ${dbH(46, 66, 16)}
+            ${dbH(94, 66, 16)}
+            ${upArr(48, 32, 16)}
+            ${upArr(92, 32, 16)}`;
+          break;
+
+        // ==================== GAMBE & GLUTEI (19) ====================
+        case 'squat_barbell':
+          inner = `
+            ${tag('BACK SQUAT')}
+            ${barbH(66, 30, 82, 20)}
+            ${glow(66, 56, 12, 7, 15)}
+            <circle cx="68" cy="21" r="5.5" fill="#e2e8f0"/>
+            <line x1="66" y1="30" x2="50" y2="54" stroke="#e2e8f0" stroke-width="7.5" stroke-linecap="round"/>
+            <polyline points="50,54 78,56 70,84" stroke="var(--accent)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+            <line x1="66" y1="84" x2="78" y2="84" stroke="#f8fafc" stroke-width="4" stroke-linecap="round"/>
+            ${upArr(118, 66, 36)}`;
+          break;
+
+        case 'front_squat':
+          inner = `
+            ${tag('FRONT SQUAT')}
+            ${barbH(76, 32, 72, 18)}
+            ${glow(72, 58, 12, 6, 10)}
+            <circle cx="66" cy="21" r="5.5" fill="#e2e8f0"/>
+            <line x1="64" y1="29" x2="58" y2="54" stroke="#e2e8f0" stroke-width="7.5" stroke-linecap="round"/>
+            <polyline points="64,32 88,32 76,32" stroke="var(--accent)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <polyline points="58,54 84,56 76,84" stroke="var(--accent)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+            ${upArr(118, 66, 36)}`;
+          break;
+
+        case 'smith_squat':
+          inner = `
+            ${tag('MULTIPOWER')}
+            <line x1="66" y1="12" x2="66" y2="88" stroke="#94a3b8" stroke-width="3"/>
+            <line x1="70" y1="12" x2="70" y2="88" stroke="#64748b" stroke-width="1.5" stroke-dasharray="3 3"/>
+            ${barbH(66, 32, 76, 18)}
+            ${glow(66, 58, 12, 6, 12)}
+            <circle cx="68" cy="22" r="5.5" fill="#e2e8f0"/>
+            <line x1="66" y1="32" x2="52" y2="54" stroke="#e2e8f0" stroke-width="7" stroke-linecap="round"/>
+            <polyline points="52,54 78,56 72,84" stroke="var(--accent)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>`;
+          break;
+
+        case 'leg_press_45':
+          inner = `
+            ${tag('PRESSA 45°')}
+            <line x1="22" y1="24" x2="76" y2="68" stroke="#475569" stroke-width="3.5" stroke-dasharray="4 2"/>
+            <line x1="28" y1="18" x2="54" y2="48" stroke="var(--accent)" stroke-width="7" stroke-linecap="round"/>
+            <rect x="34" y="16" width="6" height="18" rx="1.5" transform="rotate(-40 37 25)" fill="#f8fafc"/>
+            ${glow(68, 56, 11, 6, 30)}
+            <polyline points="44,38 66,58 84,72" stroke="#e2e8f0" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+            <line x1="84" y1="72" x2="104" y2="48" stroke="#e2e8f0" stroke-width="7" stroke-linecap="round"/>
+            <line x1="82" y1="76" x2="108" y2="50" stroke="#475569" stroke-width="5" stroke-linecap="round"/>
+            <circle cx="106" cy="40" r="5.5" fill="#e2e8f0"/>
+            <path d="M62 28 L42 12 M43 19 L41 11 L49 12" stroke="#22c55e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>`;
+          break;
+
+        case 'leg_press_horiz':
+          inner = `
+            ${tag('ORIZZONTALE')}
+            <rect x="20" y="22" width="12" height="62" rx="2" fill="#334155"/>
+            <line x1="42" y1="36" x2="42" y2="70" stroke="var(--accent)" stroke-width="6.5" stroke-linecap="round"/>
+            ${glow(68, 56, 11, 6, -15)}
+            <polyline points="44,52 64,62 86,62" stroke="var(--accent)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+            <line x1="86" y1="62" x2="92" y2="36" stroke="#e2e8f0" stroke-width="7" stroke-linecap="round"/>
+            <line x1="98" y1="34" x2="90" y2="68" stroke="#475569" stroke-width="5" stroke-linecap="round"/>
+            <circle cx="92" cy="27" r="5.5" fill="#e2e8f0"/>
+            <path d="M64 34 L42 34 M48 29 L42 34 L48 39" stroke="#22c55e" stroke-width="2.5" stroke-linecap="round"/>`;
+          break;
+
+        case 'hack_squat':
+          inner = `
+            ${tag('HACK SQUAT')}
+            <line x1="32" y1="78" x2="98" y2="20" stroke="#475569" stroke-width="4"/>
+            <line x1="22" y1="64" x2="46" y2="84" stroke="#64748b" stroke-width="6" stroke-linecap="round"/>
+            ${glow(56, 56, 11, 6, -20)}
+            <circle cx="88" cy="24" r="5.5" fill="#e2e8f0"/>
+            <line x1="82" y1="30" x2="58" y2="52" stroke="#e2e8f0" stroke-width="7.5" stroke-linecap="round"/>
+            <rect x="74" y="26" width="12" height="6" rx="2" transform="rotate(-40 80 29)" fill="var(--accent)"/>
+            <polyline points="58,52 46,48 36,72" stroke="var(--accent)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M92 54 L110 36 M103 36 L110 35 L109 42" stroke="#22c55e" stroke-width="2.5" stroke-linecap="round"/>`;
+          break;
+
+        case 'pendulum_squat':
+          inner = `
+            ${tag('PENDULUM ARC')}
+            <circle cx="28" cy="22" r="5" fill="#64748b"/>
+            <path d="M28 22 Q54 32 76 42" stroke="#94a3b8" stroke-width="4" fill="none" stroke-linecap="round"/>
+            <line x1="24" y1="70" x2="52" y2="84" stroke="#475569" stroke-width="6" stroke-linecap="round"/>
+            ${glow(62, 60, 11, 6)}
+            <circle cx="84" cy="30" r="5.5" fill="#e2e8f0"/>
+            <line x1="80" y1="38" x2="68" y2="60" stroke="#e2e8f0" stroke-width="7" stroke-linecap="round"/>
+            <polyline points="68,60 48,56 40,76" stroke="var(--accent)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M98 64 A36 36 0 0 0 98 30" stroke="#22c55e" stroke-width="2.4" stroke-dasharray="3 2" fill="none"/>`;
+          break;
+
+        case 'leg_ext':
+          inner = `
+            ${tag('LEG EXTENSION')}
+            <line x1="42" y1="28" x2="42" y2="84" stroke="#475569" stroke-width="5.5" stroke-linecap="round"/>
+            <line x1="42" y1="60" x2="72" y2="60" stroke="#475569" stroke-width="5.5" stroke-linecap="round"/>
+            ${glow(62, 52, 11, 5)}
+            <circle cx="48" cy="26" r="5.8" fill="#e2e8f0"/>
+            <line x1="48" y1="34" x2="48" y2="56" stroke="#e2e8f0" stroke-width="7" stroke-linecap="round"/>
+            <line x1="48" y1="56" x2="74" y2="56" stroke="var(--accent)" stroke-width="6.5" stroke-linecap="round"/>
+            <line x1="74" y1="56" x2="104" y2="42" stroke="var(--accent)" stroke-width="5.5" stroke-linecap="round"/>
+            <circle cx="102" cy="40" r="4.5" fill="#22c55e"/>
+            <path d="M84 78 Q106 66 108 46" stroke="#22c55e" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            <path d="M104 51 L108 45 L112 51" stroke="#22c55e" stroke-width="2.2" stroke-linecap="round"/>`;
+          break;
+
+        case 'deadlift_barbell':
+          inner = `
+            ${tag('STACCO TERRA')}
+            ${glow(54, 46, 12, 7, -30)}
+            <circle cx="84" cy="24" r="5.8" fill="#e2e8f0"/>
+            <line x1="78" y1="30" x2="48" y2="48" stroke="#e2e8f0" stroke-width="7.5" stroke-linecap="round"/>
+            <polyline points="48,48 64,62 56,84" stroke="var(--accent)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+            <line x1="72" y1="34" x2="72" y2="72" stroke="var(--accent)" stroke-width="4.5" stroke-linecap="round"/>
+            ${barbH(72, 74, 56, 22)}
+            ${upArr(116, 72, 34)}`;
+          break;
+
+        case 'rdl_barbell':
+          inner = `
+            ${tag('RUMENO BIL.')}
+            ${glow(44, 58, 7, 13, 10)}
+            <circle cx="92" cy="30" r="5.8" fill="#e2e8f0"/>
+            <line x1="84" y1="33" x2="46" y2="44" stroke="#e2e8f0" stroke-width="7.5" stroke-linecap="round"/>
+            <polyline points="46,44 42,64 44,84" stroke="var(--accent)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+            <line x1="74" y1="36" x2="70" y2="66" stroke="var(--accent)" stroke-width="4.5" stroke-linecap="round"/>
+            ${barbH(70, 68, 52, 20)}
+            ${upArr(116, 68, 34)}`;
+          break;
+
+        case 'rdl_dumbbell':
+          inner = `
+            ${tag('RUMENO 2 MAN')}
+            ${glow(46, 58, 7, 13, 10)}
+            <circle cx="90" cy="30" r="5.8" fill="#e2e8f0"/>
+            <line x1="82" y1="33" x2="48" y2="44" stroke="#e2e8f0" stroke-width="7.5" stroke-linecap="round"/>
+            <polyline points="48,44 44,64 46,84" stroke="var(--accent)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+            <line x1="72" y1="36" x2="64" y2="64" stroke="var(--accent)" stroke-width="4.5" stroke-linecap="round"/>
+            <line x1="76" y1="38" x2="74" y2="64" stroke="var(--accent)" stroke-width="4.5" stroke-linecap="round"/>
+            ${dbH(62, 66, 16)}
+            ${dbH(78, 66, 16)}
+            ${upArr(114, 68, 34)}`;
+          break;
+
+        case 'lying_leg_curl':
+          inner = `
+            ${tag('CURL SDRAIATO')}
+            <polyline points="24,62 64,54 96,62" stroke="#475569" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+            ${glow(74, 52, 11, 5)}
+            <circle cx="30" cy="48" r="5.5" fill="#e2e8f0"/>
+            <polyline points="38,50 64,46 86,52" stroke="#e2e8f0" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <line x1="86" y1="52" x2="100" y2="26" stroke="var(--accent)" stroke-width="5.5" stroke-linecap="round"/>
+            <circle cx="98" cy="26" r="4.5" fill="#22c55e"/>
+            <path d="M114 52 Q112 30 96 20" stroke="#22c55e" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            <path d="M102 20 L95 20 L98 26" stroke="#22c55e" stroke-width="2.2" stroke-linecap="round"/>`;
+          break;
+
+        case 'seated_leg_curl':
+          inner = `
+            ${tag('CURL SEDUTO')}
+            <line x1="40" y1="26" x2="40" y2="84" stroke="#475569" stroke-width="5.5" stroke-linecap="round"/>
+            <line x1="40" y1="58" x2="74" y2="58" stroke="#475569" stroke-width="5.5" stroke-linecap="round"/>
+            <rect x="64" y="45" width="12" height="5" rx="2" fill="#64748b"/>
+            ${glow(62, 57, 11, 5)}
+            <circle cx="48" cy="26" r="5.8" fill="#e2e8f0"/>
+            <line x1="48" y1="34" x2="48" y2="54" stroke="#e2e8f0" stroke-width="7" stroke-linecap="round"/>
+            <line x1="48" y1="54" x2="80" y2="54" stroke="#e2e8f0" stroke-width="6.5" stroke-linecap="round"/>
+            <line x1="80" y1="54" x2="72" y2="82" stroke="var(--accent)" stroke-width="5.5" stroke-linecap="round"/>
+            <circle cx="70" cy="80" r="4.5" fill="#22c55e"/>
+            <path d="M104 54 Q98 76 78 82" stroke="#22c55e" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            <path d="M83 78 L77 82 L84 85" stroke="#22c55e" stroke-width="2.2" stroke-linecap="round"/>`;
+          break;
+
+        case 'hip_thrust':
+          inner = `
+            ${tag('HIP THRUST')}
+            <rect x="18" y="52" width="24" height="32" rx="3" fill="#475569"/>
+            ${glow(68, 52, 11, 7)}
+            <circle cx="32" cy="40" r="5.5" fill="#e2e8f0"/>
+            <line x1="39" y1="48" x2="74" y2="48" stroke="#e2e8f0" stroke-width="7" stroke-linecap="round"/>
+            <polyline points="74,48 96,48 96,82" stroke="var(--accent)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="68" cy="42" r="7.5" fill="var(--accent)" stroke="#f8fafc" stroke-width="2"/>
+            ${upArr(68, 30, 12)}`;
+          break;
+
+        case 'lunge_dumbbell':
+          inner = `
+            ${tag('AFFONDI 2 MAN')}
+            <line x1="16" y1="84" x2="124" y2="84" stroke="#334155" stroke-width="2.5"/>
+            ${glow(76, 58, 10, 6)}
+            <circle cx="66" cy="22" r="5.8" fill="#e2e8f0"/>
+            <line x1="66" y1="30" x2="66" y2="56" stroke="#e2e8f0" stroke-width="7" stroke-linecap="round"/>
+            <polyline points="66,56 90,58 90,82" stroke="var(--accent)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+            <polyline points="66,56 44,76 26,76" stroke="#94a3b8" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <line x1="66" y1="36" x2="66" y2="62" stroke="var(--accent)" stroke-width="4.5" stroke-linecap="round"/>
+            ${dbH(66, 64, 18)}`;
+          break;
+
+        case 'bulgarian_squat':
+          inner = `
+            ${tag('BULGARO PANCA')}
+            <rect x="16" y="60" width="24" height="24" rx="3" fill="#475569"/>
+            ${glow(80, 58, 10, 6)}
+            <circle cx="72" cy="22" r="5.8" fill="#e2e8f0"/>
+            <line x1="72" y1="30" x2="72" y2="56" stroke="#e2e8f0" stroke-width="7" stroke-linecap="round"/>
+            <polyline points="72,56 94,58 94,82" stroke="var(--accent)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+            <polyline points="72,56 50,72 28,60" stroke="#94a3b8" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+            ${dbH(72, 64, 18)}
+            ${upArr(116, 68, 36)}`;
+          break;
+
+        case 'abductor_machine':
+          inner = `
+            ${tag('ABDUCTOR ←→')}
+            <rect x="52" y="20" width="36" height="24" rx="4" fill="#475569"/>
+            ${glow(46, 42, 7, 9)}
+            ${glow(94, 42, 7, 9)}
+            <circle cx="70" cy="30" r="6" fill="#e2e8f0"/>
+            <line x1="60" y1="42" x2="36" y2="74" stroke="var(--accent)" stroke-width="6.5" stroke-linecap="round"/>
+            <line x1="80" y1="42" x2="104" y2="74" stroke="var(--accent)" stroke-width="6.5" stroke-linecap="round"/>
+            <rect x="28" y="54" width="6" height="16" rx="2" transform="rotate(35 31 62)" fill="#f8fafc"/>
+            <rect x="106" y="54" width="6" height="16" rx="2" transform="rotate(-35 109 62)" fill="#f8fafc"/>
+            <path d="M40 80 L18 80 M24 75 L18 80 L24 85" stroke="#22c55e" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M100 80 L122 80 M116 75 L122 80 L116 85" stroke="#22c55e" stroke-width="2.5" stroke-linecap="round"/>`;
+          break;
+
+        case 'adductor_machine':
+          inner = `
+            ${tag('ADDUCTOR →←')}
+            <rect x="52" y="20" width="36" height="24" rx="4" fill="#475569"/>
+            ${glow(62, 54, 6, 11, 20)}
+            ${glow(78, 54, 6, 11, -20)}
+            <circle cx="70" cy="30" r="6" fill="#e2e8f0"/>
+            <line x1="58" y1="42" x2="38" y2="74" stroke="var(--accent)" stroke-width="6.5" stroke-linecap="round"/>
+            <line x1="82" y1="42" x2="102" y2="74" stroke="var(--accent)" stroke-width="6.5" stroke-linecap="round"/>
+            <rect x="44" y="54" width="6" height="16" rx="2" transform="rotate(30 47 62)" fill="#f8fafc"/>
+            <rect x="90" y="54" width="6" height="16" rx="2" transform="rotate(-30 93 62)" fill="#f8fafc"/>
+            <path d="M22 80 L54 80 M48 75 L54 80 L48 85" stroke="#22c55e" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M118 80 L86 80 M92 75 L86 80 L92 85" stroke="#22c55e" stroke-width="2.5" stroke-linecap="round"/>`;
+          break;
+
+        case 'calf_raise':
+          inner = `
+            ${tag('POLPACCI CALF')}
+            <rect x="44" y="78" width="52" height="8" rx="2" fill="#475569"/>
+            ${glow(66, 58, 6, 10)}
+            <circle cx="70" cy="20" r="5.5" fill="#e2e8f0"/>
+            <line x1="70" y1="28" x2="70" y2="68" stroke="#e2e8f0" stroke-width="7" stroke-linecap="round"/>
+            <line x1="70" y1="68" x2="58" y2="78" stroke="var(--accent)" stroke-width="5.5" stroke-linecap="round"/>
+            ${upArr(98, 72, 42)}`;
+          break;
+
+        // ==================== BICIPITI (10) ====================
+        case 'curl_barbell':
+          inner = `
+            ${tag('CURL BIL / EZ')}
+            ${glow(56, 46, 6, 7)}
+            ${glow(84, 46, 6, 7)}
+            <circle cx="70" cy="24" r="6" fill="#e2e8f0"/>
+            <polygon points="58,33 82,33 77,80 63,80" fill="#e2e8f0"/>
+            <polyline points="58,36 52,52 46,48" stroke="var(--accent)" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <polyline points="82,36 88,52 94,48" stroke="var(--accent)" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round"/>
+            ${ezBar(70, 50, 72)}
+            <path d="M116 68 Q122 48 112 32" stroke="#22c55e" stroke-width="2.5" fill="none" stroke-linecap="round"/>`;
+          break;
+
+        case 'curl_dumbbell':
+          inner = `
+            ${tag('CURL 2 MAN.')}
+            ${glow(66, 44, 7, 7)}
+            <circle cx="58" cy="24" r="6" fill="#e2e8f0"/>
+            <line x1="58" y1="32" x2="58" y2="82" stroke="#e2e8f0" stroke-width="7.5" stroke-linecap="round"/>
+            <polyline points="58,38 62,56 84,38" stroke="var(--accent)" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+            ${dbH(86, 35, 18)}
+            <path d="M98 62 Q106 44 94 28" stroke="#22c55e" stroke-width="2.5" fill="none" stroke-linecap="round"/>`;
+          break;
+
+        case 'hammer_curl':
+          inner = `
+            ${tag('HAMMER ↕')}
+            ${glow(72, 48, 8, 6, -30)}
+            <circle cx="56" cy="24" r="6" fill="#e2e8f0"/>
+            <line x1="56" y1="32" x2="56" y2="82" stroke="#e2e8f0" stroke-width="7.5" stroke-linecap="round"/>
+            <polyline points="56,38 60,56 84,42" stroke="var(--accent)" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+            ${dbV(86, 40, 18)}
+            <path d="M102 64 Q108 46 98 30" stroke="#22c55e" stroke-width="2.5" fill="none" stroke-linecap="round"/>`;
+          break;
+
+        case 'incline_curl':
+          inner = `
+            ${tag('PANCA 45° CURL')}
+            <line x1="34" y1="36" x2="72" y2="74" stroke="#475569" stroke-width="6.5" stroke-linecap="round"/>
+            <line x1="72" y1="74" x2="90" y2="68" stroke="#475569" stroke-width="6" stroke-linecap="round"/>
+            ${glow(44, 56, 6, 8)}
+            <circle cx="44" cy="28" r="5.5" fill="#e2e8f0"/>
+            <line x1="48" y1="36" x2="70" y2="64" stroke="#e2e8f0" stroke-width="6.5" stroke-linecap="round"/>
+            <polyline points="50,40 44,64 62,52" stroke="var(--accent)" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round"/>
+            ${dbH(64, 50, 16)}
+            <path d="M54 78 Q74 68 72 48" stroke="#22c55e" stroke-width="2.4" fill="none"/>`;
+          break;
+
+        case 'preacher_curl':
+          inner = `
+            ${tag('PANCA SCOTT')}
+            <polygon points="56,44 86,44 74,82 56,82" fill="#334155" stroke="#64748b" stroke-width="1"/>
+            ${glow(64, 42, 8, 6, 25)}
+            <circle cx="44" cy="28" r="6" fill="#e2e8f0"/>
+            <line x1="44" y1="36" x2="44" y2="80" stroke="#e2e8f0" stroke-width="7" stroke-linecap="round"/>
+            <polyline points="46,40 68,50 88,32" stroke="var(--accent)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="90" cy="30" r="5.5" fill="var(--accent)"/>
+            <path d="M100 56 Q106 38 94 24" stroke="#22c55e" stroke-width="2.4" fill="none"/>`;
+          break;
+
+        case 'bicep_machine':
+          inner = `
+            ${tag('CURL MACHINE')}
+            <polygon points="54,46 82,46 72,82 54,82" fill="#334155"/>
+            <circle cx="68" cy="50" r="4" fill="#94a3b8"/>
+            <line x1="68" y1="50" x2="92" y2="30" stroke="#cbd5e1" stroke-width="3.5"/>
+            ${glow(62, 42, 8, 6, 20)}
+            <circle cx="42" cy="28" r="6" fill="#e2e8f0"/>
+            <line x1="42" y1="36" x2="42" y2="80" stroke="#e2e8f0" stroke-width="7" stroke-linecap="round"/>
+            <polyline points="44,40 68,50 88,32" stroke="var(--accent)" stroke-width="5" stroke-linecap="round"/>
+            <path d="M102 54 Q106 36 94 24" stroke="#22c55e" stroke-width="2.4" fill="none"/>`;
+          break;
+
+        case 'concentration_curl':
+          inner = `
+            ${tag('CONCENTRATO')}
+            <rect x="28" y="60" width="34" height="6" rx="2" fill="#475569"/>
+            ${glow(68, 48, 7, 6)}
+            <circle cx="68" cy="26" r="5.8" fill="#e2e8f0"/>
+            <line x1="64" y1="33" x2="44" y2="56" stroke="#e2e8f0" stroke-width="7" stroke-linecap="round"/>
+            <polyline points="44,56 72,58 76,84" stroke="#94a3b8" stroke-width="5.5" stroke-linecap="round"/>
+            <polyline points="62,38 66,56 86,42" stroke="var(--accent)" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round"/>
+            ${dbH(88, 40, 16)}`;
+          break;
+
+        case 'spider_curl':
+          inner = `
+            ${tag('SPIDER CURL')}
+            <line x1="28" y1="74" x2="78" y2="36" stroke="#475569" stroke-width="6.5" stroke-linecap="round"/>
+            <line x1="78" y1="36" x2="78" y2="84" stroke="#475569" stroke-width="4"/>
+            ${glow(84, 52, 6, 8)}
+            <circle cx="84" cy="26" r="5.5" fill="#e2e8f0"/>
+            <line x1="76" y1="32" x2="36" y2="64" stroke="#e2e8f0" stroke-width="6.5" stroke-linecap="round"/>
+            <polyline points="78,36 80,58 98,46" stroke="var(--accent)" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round"/>
+            ${dbH(100, 44, 16)}`;
+          break;
+
+        case 'cable_curl_low':
+          inner = `
+            ${tag('CAVO BASSO ↑')}
+            <line x1="104" y1="14" x2="104" y2="86" stroke="#475569" stroke-width="4.5"/>
+            <circle cx="104" cy="80" r="4" fill="var(--accent)"/>
+            <line x1="104" y1="80" x2="80" y2="42" stroke="#94a3b8" stroke-width="2.2" stroke-dasharray="3 2"/>
+            ${glow(62, 44, 7, 7)}
+            <circle cx="52" cy="24" r="6" fill="#e2e8f0"/>
+            <line x1="52" y1="32" x2="52" y2="82" stroke="#e2e8f0" stroke-width="7.5" stroke-linecap="round"/>
+            <polyline points="54,38 58,56 78,42" stroke="var(--accent)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+            ${upArr(84, 68, 36)}`;
+          break;
+
+        case 'crucifix_curl':
+          inner = `
+            ${tag('CRUCIFIX CAVI')}
+            <line x1="14" y1="16" x2="14" y2="86" stroke="#475569" stroke-width="4"/>
+            <line x1="126" y1="16" x2="126" y2="86" stroke="#475569" stroke-width="4"/>
+            <line x1="14" y1="22" x2="50" y2="26" stroke="#94a3b8" stroke-width="2" stroke-dasharray="3 2"/>
+            <line x1="126" y1="22" x2="90" y2="26" stroke="#94a3b8" stroke-width="2" stroke-dasharray="3 2"/>
+            ${glow(50, 38, 7, 5)}
+            ${glow(90, 38, 7, 5)}
+            <circle cx="70" cy="28" r="6" fill="#e2e8f0"/>
+            <polygon points="58,37 82,37 77,80 63,80" fill="#e2e8f0"/>
+            <polyline points="58,40 40,40 50,26" stroke="var(--accent)" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <polyline points="82,40 100,40 90,26" stroke="var(--accent)" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round"/>`;
+          break;
+
+        // ==================== TRICIPITI (10) ====================
+        case 'pushdown_rope':
+          inner = `
+            ${tag('CORDA CAVO ↙↘')}
+            <line x1="88" y1="8" x2="88" y2="54" stroke="#94a3b8" stroke-width="2.5" stroke-dasharray="3 2"/>
+            <path d="M88 52 L78 66 M88 52 L98 66" stroke="var(--accent)" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="78" cy="67" r="2.5" fill="#f8fafc"/>
+            <circle cx="98" cy="67" r="2.5" fill="#f8fafc"/>
+            ${glow(54, 44, 6, 8)}
+            <circle cx="52" cy="24" r="6" fill="#e2e8f0"/>
+            <line x1="52" y1="32" x2="52" y2="82" stroke="#e2e8f0" stroke-width="7.5" stroke-linecap="round"/>
+            <polyline points="54,38 60,52 80,62" stroke="var(--accent)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+            ${downArr(114, 36, 68)}`;
+          break;
+
+        case 'pushdown_bar':
+          inner = `
+            ${tag('BARRA / V-BAR ↓')}
+            <line x1="86" y1="8" x2="86" y2="58" stroke="#94a3b8" stroke-width="2.5" stroke-dasharray="3 2"/>
+            <line x1="74" y1="58" x2="98" y2="58" stroke="#f8fafc" stroke-width="3.5" stroke-linecap="round"/>
+            ${glow(54, 44, 6, 8)}
+            <circle cx="52" cy="24" r="6" fill="#e2e8f0"/>
+            <line x1="52" y1="32" x2="52" y2="82" stroke="#e2e8f0" stroke-width="7.5" stroke-linecap="round"/>
+            <polyline points="54,38 60,52 84,58" stroke="var(--accent)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+            ${downArr(114, 36, 68)}`;
+          break;
+
+        case 'french_press_ez':
+          inner = `
+            ${tag('FRENCH BIL EZ')}
+            <rect x="24" y="64" width="76" height="6" rx="3" fill="#475569"/>
+            <line x1="34" y1="70" x2="34" y2="86" stroke="#475569" stroke-width="4"/>
+            <line x1="90" y1="70" x2="90" y2="86" stroke="#475569" stroke-width="4"/>
+            ${glow(52, 42, 5, 9)}
+            <circle cx="38" cy="54" r="5.5" fill="#e2e8f0"/>
+            <line x1="46" y1="57" x2="84" y2="57" stroke="#e2e8f0" stroke-width="6.5" stroke-linecap="round"/>
+            <polyline points="52,55 52,32 34,26" stroke="var(--accent)" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="32" cy="26" r="6" fill="var(--accent)" stroke="#f8fafc" stroke-width="1.5"/>
+            <path d="M36 16 Q56 12 66 28" stroke="#22c55e" stroke-width="2.4" fill="none" stroke-linecap="round"/>`;
+          break;
+
+        case 'french_press_dumbbell':
+          inner = `
+            ${tag('FRENCH 2 MAN.')}
+            <rect x="24" y="64" width="76" height="6" rx="3" fill="#475569"/>
+            ${glow(52, 42, 5, 9)}
+            <circle cx="38" cy="54" r="5.5" fill="#e2e8f0"/>
+            <line x1="46" y1="57" x2="84" y2="57" stroke="#e2e8f0" stroke-width="6.5" stroke-linecap="round"/>
+            <polyline points="52,55 52,32 36,28" stroke="var(--accent)" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round"/>
+            ${dbH(34, 26, 16)}
+            <path d="M38 16 Q56 12 66 28" stroke="#22c55e" stroke-width="2.4" fill="none"/>`;
+          break;
+
+        case 'overhead_tricep_cable':
+          inner = `
+            ${tag('CAVO DIETRO NUCA')}
+            <line x1="22" y1="16" x2="22" y2="86" stroke="#475569" stroke-width="4.5"/>
+            <line x1="22" y1="36" x2="54" y2="28" stroke="#94a3b8" stroke-width="2.2" stroke-dasharray="3 2"/>
+            ${glow(64, 32, 6, 8, -25)}
+            <circle cx="72" cy="36" r="5.8" fill="#e2e8f0"/>
+            <line x1="72" y1="44" x2="76" y2="84" stroke="#e2e8f0" stroke-width="7" stroke-linecap="round"/>
+            <polyline points="70,44 56,28 74,16" stroke="var(--accent)" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M84 26 L102 14 M95 13 L102 14 L99 20" stroke="#22c55e" stroke-width="2.4" stroke-linecap="round"/>`;
+          break;
+
+        case 'overhead_tricep_db':
+          inner = `
+            ${tag('MANUBRIO NUCA')}
+            ${glow(56, 30, 6, 8)}
+            ${glow(84, 30, 6, 8)}
+            <circle cx="70" cy="36" r="6" fill="#e2e8f0"/>
+            <polygon points="58,45 82,45 77,84 63,84" fill="#e2e8f0"/>
+            <polyline points="60,45 50,24 68,18" stroke="var(--accent)" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <polyline points="80,45 90,24 72,18" stroke="var(--accent)" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round"/>
+            ${dbV(70, 20, 16)}
+            ${upArr(110, 44, 16)}`;
+          break;
+
+        case 'close_grip_bench':
+          inner = `
+            ${tag('PRESA STRETTA')}
+            <rect x="24" y="64" width="76" height="6" rx="3" fill="#475569"/>
+            ${glow(58, 42, 6, 9)}
+            <circle cx="36" cy="54" r="5.5" fill="#e2e8f0"/>
+            <line x1="43" y1="57" x2="82" y2="57" stroke="#e2e8f0" stroke-width="6.5" stroke-linecap="round"/>
+            <polyline points="52,55 60,44 54,28" stroke="var(--accent)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+            ${barbH(54, 26, 68, 18)}
+            ${upArr(112, 54, 24)}`;
+          break;
+
+        case 'dips_tricep':
+          inner = `
+            ${tag('DIP DRITTO 90°')}
+            <line x1="36" y1="50" x2="104" y2="50" stroke="#475569" stroke-width="5" stroke-linecap="round"/>
+            <line x1="42" y1="50" x2="42" y2="86" stroke="#475569" stroke-width="4"/>
+            <line x1="98" y1="50" x2="98" y2="86" stroke="#475569" stroke-width="4"/>
+            ${glow(58, 38, 6, 8)}
+            <circle cx="70" cy="20" r="5.8" fill="#e2e8f0"/>
+            <line x1="70" y1="28" x2="70" y2="76" stroke="#e2e8f0" stroke-width="7" stroke-linecap="round"/>
+            <polyline points="68,34 54,40 58,50" stroke="var(--accent)" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round"/>
+            ${upArr(114, 56, 24)}`;
+          break;
+
+        case 'tricep_kickback':
+          inner = `
+            ${tag('KICKBACK →')}
+            <rect x="24" y="62" width="48" height="6" rx="2" fill="#475569"/>
+            ${glow(76, 38, 9, 5)}
+            <circle cx="42" cy="34" r="5.5" fill="#e2e8f0"/>
+            <line x1="49" y1="38" x2="84" y2="42" stroke="#e2e8f0" stroke-width="7" stroke-linecap="round"/>
+            <line x1="54" y1="40" x2="54" y2="62" stroke="#94a3b8" stroke-width="4"/>
+            <polyline points="68,40 84,40 108,38" stroke="var(--accent)" stroke-width="4.8" stroke-linecap="round"/>
+            ${dbV(110, 38, 14)}
+            <path d="M88 58 Q106 54 112 44" stroke="#22c55e" stroke-width="2.4" fill="none"/>`;
+          break;
+
+        case 'reverse_pushdown':
+          inner = `
+            ${tag('SUPINA SINGOLA')}
+            <line x1="86" y1="8" x2="86" y2="58" stroke="#94a3b8" stroke-width="2.2" stroke-dasharray="3 2"/>
+            <circle cx="86" cy="58" r="4" fill="var(--accent)"/>
+            ${glow(54, 44, 6, 8)}
+            <circle cx="52" cy="24" r="6" fill="#e2e8f0"/>
+            <line x1="52" y1="32" x2="52" y2="82" stroke="#e2e8f0" stroke-width="7.5" stroke-linecap="round"/>
+            <polyline points="54,38 60,52 84,58" stroke="var(--accent)" stroke-width="5" stroke-linecap="round"/>
+            ${downArr(112, 36, 68)}`;
+          break;
+
+        // ==================== ADDOMINALI & CORE (8) ====================
+        case 'crunch_machine':
+          inner = `
+            ${tag('AB MACHINE')}
+            <line x1="44" y1="24" x2="44" y2="84" stroke="#475569" stroke-width="5"/>
+            <line x1="44" y1="62" x2="72" y2="62" stroke="#475569" stroke-width="5"/>
+            ${glow(66, 48, 7, 10, 20)}
+            <circle cx="66" cy="28" r="5.8" fill="#e2e8f0"/>
+            <path d="M62 36 Q74 48 60 60" stroke="var(--accent)" stroke-width="7" fill="none" stroke-linecap="round"/>
+            <polyline points="60,60 80,62 82,84" stroke="#94a3b8" stroke-width="5" stroke-linecap="round"/>
+            <path d="M86 28 Q96 44 84 56" stroke="#22c55e" stroke-width="2.5" fill="none" stroke-linecap="round"/>`;
+          break;
+
+        case 'cable_crunch':
+          inner = `
+            ${tag('CAVO GINOCCHIO')}
+            <line x1="98" y1="12" x2="98" y2="86" stroke="#475569" stroke-width="4.5"/>
+            <line x1="98" y1="18" x2="74" y2="38" stroke="#94a3b8" stroke-width="2.2" stroke-dasharray="3 2"/>
+            ${glow(62, 54, 8, 9, -20)}
+            <circle cx="72" cy="40" r="5.5" fill="#e2e8f0"/>
+            <path d="M66 44 Q52 52 52,68" stroke="var(--accent)" stroke-width="7" fill="none" stroke-linecap="round"/>
+            <polyline points="52,68 58,82 36,82" stroke="#94a3b8" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M82 48 Q84 64 72 72" stroke="#22c55e" stroke-width="2.4" fill="none"/>`;
+          break;
+
+        case 'hanging_leg_raise':
+          inner = `
+            ${tag('LEG RAISE 90°')}
+            <line x1="30" y1="16" x2="90" y2="16" stroke="#cbd5e1" stroke-width="4" stroke-linecap="round"/>
+            ${glow(58, 52, 7, 10)}
+            <circle cx="56" cy="30" r="5.5" fill="#e2e8f0"/>
+            <line x1="56" y1="16" x2="56" y2="60" stroke="#e2e8f0" stroke-width="7" stroke-linecap="round"/>
+            <line x1="56" y1="58" x2="98" y2="54" stroke="var(--accent)" stroke-width="6" stroke-linecap="round"/>
+            <path d="M86 80 Q106 70 104 48" stroke="#22c55e" stroke-width="2.5" fill="none" stroke-linecap="round"/>`;
+          break;
+
+        case 'floor_crunch':
+          inner = `
+            ${tag('CRUNCH TERRA')}
+            <line x1="16" y1="78" x2="124" y2="78" stroke="#475569" stroke-width="3"/>
+            ${glow(58, 66, 11, 6, -15)}
+            <circle cx="34" cy="52" r="5.5" fill="#e2e8f0"/>
+            <path d="M40 56 Q56 72 74 72" stroke="var(--accent)" stroke-width="7" fill="none" stroke-linecap="round"/>
+            <polyline points="74,72 92,52 108,76" stroke="#94a3b8" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M40 40 Q56 32 68 44" stroke="#22c55e" stroke-width="2.4" fill="none"/>`;
+          break;
+
+        case 'ab_wheel':
+          inner = `
+            ${tag('AB WHEEL ↔')}
+            <line x1="16" y1="80" x2="124" y2="80" stroke="#475569" stroke-width="3"/>
+            <circle cx="104" cy="72" r="7" stroke="var(--accent)" stroke-width="3" fill="#0f172a"/>
+            <circle cx="104" cy="72" r="2.5" fill="#f8fafc"/>
+            ${glow(66, 54, 12, 6, -15)}
+            <circle cx="86" cy="44" r="5.5" fill="#e2e8f0"/>
+            <line x1="80" y1="48" x2="48" y2="60" stroke="var(--accent)" stroke-width="7" stroke-linecap="round"/>
+            <polyline points="48,60 40,78 24,78" stroke="#94a3b8" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <line x1="80" y1="50" x2="104" y2="72" stroke="#f8fafc" stroke-width="4" stroke-linecap="round"/>`;
+          break;
+
+        case 'plank':
+          inner = `
+            ${tag('PLANK ISOMETR.')}
+            <line x1="16" y1="80" x2="124" y2="80" stroke="#475569" stroke-width="3"/>
+            ${glow(68, 60, 16, 6, -10)}
+            <circle cx="102" cy="52" r="5.5" fill="#e2e8f0"/>
+            <line x1="94" y1="56" x2="32" y2="70" stroke="var(--accent)" stroke-width="7" stroke-linecap="round"/>
+            <polyline points="90,58 90,78 102,78" stroke="#e2e8f0" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <line x1="32" y1="70" x2="28" y2="78" stroke="#94a3b8" stroke-width="5" stroke-linecap="round"/>`;
+          break;
+
+        case 'russian_twist':
+          inner = `
+            ${tag('RUSSIAN TWIST ⟲')}
+            <line x1="20" y1="80" x2="120" y2="80" stroke="#475569" stroke-width="3"/>
+            ${glow(64, 58, 9, 8)}
+            <circle cx="52" cy="34" r="5.8" fill="#e2e8f0"/>
+            <line x1="56" y1="42" x2="68" y2="74" stroke="var(--accent)" stroke-width="7" stroke-linecap="round"/>
+            <polyline points="68,74 90,56 108,68" stroke="#94a3b8" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="74" cy="48" r="6.5" fill="var(--accent)" stroke="#f8fafc" stroke-width="1.5"/>
+            <path d="M42 52 Q68 38 92 52" stroke="#22c55e" stroke-width="2.4" fill="none"/>`;
+          break;
+
+        case 'woodchopper':
+          inner = `
+            ${tag('WOODCHOPPER ↘')}
+            <line x1="22" y1="14" x2="22" y2="86" stroke="#475569" stroke-width="4.5"/>
+            <circle cx="22" cy="20" r="4" fill="var(--accent)"/>
+            <line x1="22" y1="20" x2="88" y2="58" stroke="#94a3b8" stroke-width="2.2" stroke-dasharray="3 2"/>
+            ${glow(72, 54, 10, 8, 25)}
+            <circle cx="72" cy="26" r="6" fill="#e2e8f0"/>
+            <polygon points="60,35 84,35 79,80 65,80" fill="#e2e8f0"/>
+            <line x1="64" y1="40" x2="88" y2="58" stroke="var(--accent)" stroke-width="5" stroke-linecap="round"/>
+            <path d="M52 30 L98 66 M91 66 L98 66 L96 59" stroke="#22c55e" stroke-width="2.4" stroke-linecap="round"/>`;
+          break;
+
+        default:
+          inner = `
+            ${tag('FITNESS PRO')}
+            ${barbH(70, 50, 76, 22)}`;
+      }
+
+      return `<svg viewBox="0 0 140 94" class="w-full h-full select-none" fill="none" xmlns="http://www.w3.org/2000/svg">${inner}</svg>`;
+    }
+
+    // =========================================================================
+    // 3. SCHEDE DI ALLENAMENTO PREDEFINITE (SPLIT 3GG & FULL BODY 3GG)
+    // =========================================================================
+    const WORKOUT_PLANS = {
+      split3: {
+        title: 'Split 3 Giorni (Il Tuo Default)',
+        days: [
+          {
+            dayTitle: 'Giorno 1 — Pettorali & Bicipiti',
+            focus: 'Spinta Orizzontale/Inclinata + Flessione Gomito + Core',
+            exercises: ['panca_piana_bil', 'panca_incl_man', 'peck_deck', 'croci_cavi', 'curl_bil_ez', 'curl_panca_incl', 'hammer_curl', 'crunch_machine']
+          },
+          {
+            dayTitle: 'Giorno 2 — Gambe & Spalle',
+            focus: 'Accosciata & Catena Posteriore + Spinta Verticale & Deltoidi',
+            exercises: ['squat_bil', 'leg_press_45', 'stacco_rumeno', 'leg_extension', 'leg_curl', 'military_press', 'alzate_laterali', 'alzate_90']
+          },
+          {
+            dayTitle: 'Giorno 3 — Dorsali & Tricipiti',
+            focus: 'Tirata Verticale/Orizzontale + Estensione Gomito + Core',
+            exercises: ['lat_machine', 'rematore_bil', 'pulley_basso', 'low_row_machine', 'french_press', 'pushdown_corda', 'estensioni_dietro_nuca', 'leg_raise']
+          }
+        ]
+      },
+      fullbody3: {
+        title: 'Full Body 3 Giorni (Variazioni A / B / C)',
+        days: [
+          {
+            dayTitle: 'Full Body A — Focus Fondamentali',
+            focus: 'Carichi pesanti multiarticolari su tutto il corpo',
+            exercises: ['squat_bil', 'panca_piana_bil', 'lat_machine', 'military_press', 'leg_curl', 'curl_bil_ez', 'pushdown_corda']
+          },
+          {
+            dayTitle: 'Full Body B — Focus Manubri & Catena Posteriore',
+            focus: 'Angoli complementari, femorali, petto alto e spessore schiena',
+            exercises: ['stacco_rumeno', 'panca_incl_man', 'rematore_bil', 'alzate_laterali', 'leg_press_45', 'hammer_curl', 'french_press']
+          },
+          {
+            dayTitle: 'Full Body C — Focus Macchinari & Ipertrofia',
+            focus: 'Tensione continua, isolamento guidato e pompaggio muscolare',
+            exercises: ['chest_press', 'pulley_basso', 'leg_extension', 'shoulder_press', 'peck_deck', 'panca_scott', 'estensioni_dietro_nuca', 'crunch_machine']
+          }
+        ]
+      }
+    };
+
+    // =========================================================================
+    // 4. STATO DELL'APPLICAZIONE, 4 TEMI & LOCALSTORAGE
+    // =========================================================================
+    const STORAGE_KEY = 'ironlog_pro_state_v3';
+    const THEME_UPGRADE_FLAG = 'ironlog_apex_theme_init_v4';
+    let state = {
+      theme: 'apex',
+      activeTab: 'catalog',
+      selectedMuscle: 'tutti',
+      selectedEquip: 'Tutti',
+      onlyRecorded: false,
+      activePlan: 'split3',
+      customSelectedMuscles: ['pettorali', 'bicipiti'],
+      records: {},
+      customExercises: [],
+      planOverrides: {}
+    };
+
+    let currentSwapContext = null;
+
+    function loadLocalState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state = { ...state, ...parsed };
+        }
+        // Attiva automaticamente il nuovo tema Black & Lime (Apex) al primo avvio del nuovo design
+        if (!localStorage.getItem(THEME_UPGRADE_FLAG)) {
+          state.theme = 'apex';
+          localStorage.setItem(THEME_UPGRADE_FLAG, '1');
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        }
+      } catch (e) {
+        console.warn('Errore lettura localStorage:', e);
+      }
+      applyThemeToDOM(state.theme || 'apex');
+    }
+
+    function saveLocalState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.warn('Errore salvataggio localStorage:', e);
+      }
+      updateTopStats();
+      if (window.syncStateToCloud) {
+        window.syncStateToCloud();
+      }
+    }
+
+    // Gestione Selettore 4 Temi
+    const THEME_META = {
+      apex: { icon: '🟢', name: 'Apex Lime', metaColor: '#050607' },
+      iron: { icon: '🔥', name: 'Iron', metaColor: '#090b10' },
+      cyber: { icon: '⚡', name: 'Cyber OLED', metaColor: '#000000' },
+      light: { icon: '☀️', name: 'Daylight', metaColor: '#f1f5f9' }
+    };
+
+    function toggleThemePopover(e) {
+      e.stopPropagation();
+      const pop = document.getElementById('themePopover');
+      pop.classList.toggle('hidden');
+    }
+
+    document.addEventListener('click', () => {
+      const pop = document.getElementById('themePopover');
+      if (pop && !pop.classList.contains('hidden')) pop.classList.add('hidden');
+    });
+
+    function applyThemeToDOM(themeKey) {
+      const valid = ['apex', 'iron', 'cyber', 'light'].includes(themeKey) ? themeKey : 'apex';
+      document.documentElement.setAttribute('data-theme', valid);
+      const meta = THEME_META[valid];
+      const iconEl = document.getElementById('activeThemeIcon');
+      const nameEl = document.getElementById('activeThemeName');
+      const themeColorMeta = document.querySelector('meta[name="theme-color"]');
+      if (iconEl) iconEl.textContent = meta.icon;
+      if (nameEl) nameEl.textContent = meta.name;
+      if (themeColorMeta) themeColorMeta.setAttribute('content', meta.metaColor);
+
+      ['apex', 'iron', 'cyber', 'light'].forEach(k => {
+        const btn = document.getElementById(`themeOpt_${k}`);
+        if (!btn) return;
+        if (k === valid) {
+          btn.className = 'w-full flex items-center justify-between p-2.5 rounded-xl text-left transition t-accent-soft border t-accent-border';
+        } else {
+          btn.className = 'w-full flex items-center justify-between p-2.5 rounded-xl text-left transition hover:opacity-90 border border-transparent';
+        }
+      });
+    }
+
+    function setAppTheme(themeKey) {
+      state.theme = themeKey;
+      applyThemeToDOM(themeKey);
+      document.getElementById('themePopover')?.classList.add('hidden');
+      saveLocalState();
+    }
+
+    function getAllExercises() {
+      const custom = Array.isArray(state.customExercises) ? state.customExercises : [];
+      const defaultIds = new Set(DEFAULT_EXERCISES.map(d => d.id));
+      const uniqueCustom = custom.filter(c => c && c.id && !defaultIds.has(c.id));
+      return [...DEFAULT_EXERCISES, ...uniqueCustom];
+    }
+
+    function calculate1RM(weight, reps) {
+      const w = parseFloat(weight);
+      const r = parseInt(reps, 10);
+      if (!w || w <= 0 || !r || r <= 0) return 0;
+      if (r === 1) return Math.round(w);
+      return Math.round(w * (1 + r / 30));
+    }
+
+    // =========================================================================
+    // 5. RENDERING INTERFACCIA, FILTRI & BENTO CARDS
+    // =========================================================================
+    function switchMainTab(tab) {
+      state.activeTab = tab;
+      const catView = document.getElementById('viewCatalog');
+      const planView = document.getElementById('viewPlanner');
+      const catBtn = document.getElementById('tabCatalogBtn');
+      const planBtn = document.getElementById('tabPlannerBtn');
+      const mobCat = document.getElementById('mobNavCatalog');
+      const mobPlan = document.getElementById('mobNavPlanner');
+
+      if (tab === 'catalog') {
+        catView.classList.remove('hidden');
+        planView.classList.add('hidden');
+        if (catBtn) catBtn.className = 'px-4 py-2 rounded-xl text-xs font-bold transition-all t-accent-bg shadow flex items-center gap-1.5';
+        if (planBtn) planBtn.className = 'px-4 py-2 rounded-xl text-xs font-bold transition-all t-text-muted hover:t-text-main flex items-center gap-1.5';
+        if (mobCat) mobCat.className = 'flex flex-col items-center justify-center py-1.5 rounded-xl t-accent-soft font-bold';
+        if (mobPlan) mobPlan.className = 'flex flex-col items-center justify-center py-1.5 rounded-xl t-text-muted font-semibold';
+        renderCatalog();
+      } else {
+        catView.classList.add('hidden');
+        planView.classList.remove('hidden');
+        if (planBtn) planBtn.className = 'px-4 py-2 rounded-xl text-xs font-bold transition-all t-accent-bg shadow flex items-center gap-1.5';
+        if (catBtn) catBtn.className = 'px-4 py-2 rounded-xl text-xs font-bold transition-all t-text-muted hover:t-text-main flex items-center gap-1.5';
+        if (mobPlan) mobPlan.className = 'flex flex-col items-center justify-center py-1.5 rounded-xl t-accent-soft font-bold';
+        if (mobCat) mobCat.className = 'flex flex-col items-center justify-center py-1.5 rounded-xl t-text-muted font-semibold';
+        renderPlanner();
+      }
+    }
+
+    function toggleOnlyRecordedFilter() {
+      state.onlyRecorded = !state.onlyRecorded;
+      const btn = document.getElementById('onlyRecordedBtn');
+      if (btn) {
+        btn.className = state.onlyRecorded
+          ? 'shrink-0 px-3.5 py-2.5 rounded-xl text-xs font-bold border t-accent-border t-accent-soft transition flex items-center gap-1.5'
+          : 'shrink-0 px-3.5 py-2.5 rounded-xl text-xs font-bold border t-input-border t-bg-base t-text-muted hover:t-text-main transition flex items-center gap-1.5';
+      }
+      if (state.activeTab !== 'catalog') switchMainTab('catalog');
+      else renderCatalog();
+    }
+
+    function clearSearch() {
+      const inp = document.getElementById('searchInput');
+      if (inp) inp.value = '';
+      renderCatalog();
+    }
+
+    function renderFilters() {
+      const all = getAllExercises();
+      const mBar = document.getElementById('muscleFilterBar');
+      mBar.innerHTML = MUSCLE_GROUPS.map(m => {
+        const active = state.selectedMuscle === m.id;
+        const count = m.id === 'tutti' ? all.length : all.filter(x => x.muscle === m.id).length;
+        return `<button onclick="setMuscleFilter('${m.id}')" class="shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 border ${
+          active
+            ? 't-accent-bg t-accent-border shadow-md'
+            : 't-bg-card t-text-sub t-border hover:t-border-strong'
+        }">
+          <span>${m.icon}</span>
+          <span class="font-display uppercase tracking-wide">${m.label}</span>
+          <span class="text-[10px] px-1.5 py-0.2 rounded-full font-mono-num ${active ? 'bg-black/25' : 't-bg-elevated t-text-muted'}">${count}</span>
+        </button>`;
+      }).join('');
+
+      const eBar = document.getElementById('equipFilterBar');
+      eBar.innerHTML = EQUIP_TYPES.map(eq => {
+        const active = state.selectedEquip === eq;
+        return `<button onclick="setEquipFilter('${eq}')" class="shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold transition border ${
+          active ? 't-accent-soft t-accent-border' : 't-bg-base t-text-muted t-border hover:t-text-main'
+        }">${eq}</button>`;
+      }).join('');
+    }
+
+    function setMuscleFilter(mId) {
+      state.selectedMuscle = mId;
+      renderFilters();
+      renderCatalog();
+    }
+
+    function setEquipFilter(eq) {
+      state.selectedEquip = eq;
+      renderFilters();
+      renderCatalog();
+    }
+
+    function renderCatalog() {
+      const searchEl = document.getElementById('searchInput');
+      const query = (searchEl?.value || '').toLowerCase().trim();
+      const clearBtn = document.getElementById('clearSearchBtn');
+      if (clearBtn) {
+        if (query.length > 0) clearBtn.classList.remove('hidden');
+        else clearBtn.classList.add('hidden');
+      }
+
+      const all = getAllExercises();
+
+      const filtered = all.filter(ex => {
+        if (state.selectedMuscle !== 'tutti' && ex.muscle !== state.selectedMuscle) return false;
+        if (state.selectedEquip !== 'Tutti' && ex.equip !== state.selectedEquip) return false;
+        if (state.onlyRecorded) {
+          const w = parseFloat(state.records[ex.id]?.weight);
+          if (!w || w <= 0) return false;
+        }
+        if (query && !ex.name.toLowerCase().includes(query) && !ex.target.toLowerCase().includes(query) && !ex.equip.toLowerCase().includes(query)) return false;
+        return true;
+      });
+
+      const grid = document.getElementById('catalogGrid');
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="col-span-full t-bg-card border t-border rounded-2xl p-8 text-center t-text-muted text-sm">
+          Nessun esercizio trovato con questi filtri. Clicca su <b>+ Esercizio</b> per crearne uno personalizzato!
+        </div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(ex => {
+        const rec = state.records[ex.id] || { weight: '', reps: '', note: '' };
+        const hasLoad = parseFloat(rec.weight) > 0;
+        const oneRm = calculate1RM(rec.weight, rec.reps);
+
+        return `
+        <div id="card_${ex.id}" class="exercise-card t-bg-card border ${hasLoad ? 't-accent-border has-pr' : 't-border'} hover:t-border-strong rounded-2xl p-3.5 sm:p-4 flex flex-col justify-between group min-w-0">
+          <div class="min-w-0">
+            <!-- Header con Miniatura Biomeccanica HD Ingrandita e PR Badge -->
+            <div class="flex items-start gap-3 sm:gap-3.5 mb-3.5 min-w-0">
+              <button onclick="openSvgModal('${ex.id}')" title="Clicca per ingrandire lo schema biomeccanico" class="w-20 h-[60px] sm:w-24 sm:h-[68px] shrink-0 rounded-xl t-svg-box border t-border group-hover:t-accent-border p-1 flex items-center justify-center transition relative overflow-hidden shadow-inner">
+                ${getExerciseSVG(ex.svgType)}
+                <span class="absolute bottom-1 right-1 w-4 h-4 rounded bg-black/65 text-[9px] text-white/80 flex items-center justify-center opacity-0 group-hover:opacity-100 transition">🔍</span>
+              </button>
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center gap-1.5 flex-wrap mb-1">
+                  <span class="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded t-accent-soft">${ex.muscle}</span>
+                  <span class="text-[10px] font-semibold px-2 py-0.5 rounded t-bg-elevated t-text-sub border t-border">${ex.equip}</span>
+                  ${hasLoad ? `<span class="ml-auto text-[10px] font-extrabold px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-400 border border-amber-500/30">🏆 PR</span>` : ''}
+                </div>
+                <h3 class="text-sm font-bold t-text-main leading-snug font-display break-words">${ex.name}</h3>
+                <p class="text-[11px] t-text-muted mt-0.5 line-clamp-1">${ex.target}</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Controlli Ergonomici Sala Pesi: Peso Max & Ripetizioni -->
+          <div class="t-bg-base border t-border rounded-xl p-2.5 sm:p-3 space-y-2.5 min-w-0">
+            <div class="grid grid-cols-2 gap-2 sm:gap-2.5">
+              <!-- Peso Max -->
+              <div class="min-w-0">
+                <label class="text-[10px] uppercase tracking-wider t-text-muted font-bold block mb-1 truncate">Peso Max (kg)</label>
+                <div class="flex items-center min-w-0">
+                  <button onclick="stepRecord('${ex.id}', 'weight', -2.5)" class="w-7 sm:w-8 h-9 shrink-0 t-bg-elevated hover:t-accent-bg border-y border-l t-input-border rounded-l-lg text-sm font-extrabold transition">-</button>
+                  <input
+                    type="number"
+                    step="0.5"
+                    placeholder="0"
+                    value="${rec.weight !== undefined ? rec.weight : ''}"
+                    oninput="updateRecord('${ex.id}', 'weight', this.value)"
+                    class="w-full min-w-0 h-9 t-bg-card border-y t-input-border text-center text-base font-extrabold t-accent-text font-mono-num focus:outline-none"
+                  />
+                  <button onclick="stepRecord('${ex.id}', 'weight', 2.5)" class="w-7 sm:w-8 h-9 shrink-0 t-bg-elevated hover:t-accent-bg border-y border-r t-input-border rounded-r-lg text-sm font-extrabold transition">+</button>
+                </div>
+              </div>
+
+              <!-- Ripetizioni -->
+              <div class="min-w-0">
+                <label class="text-[10px] uppercase tracking-wider t-text-muted font-bold block mb-1 truncate">Ripetizioni</label>
+                <div class="flex items-center min-w-0">
+                  <button onclick="stepRecord('${ex.id}', 'reps', -1)" class="w-7 sm:w-8 h-9 shrink-0 t-bg-elevated hover:t-accent-bg border-y border-l t-input-border rounded-l-lg text-sm font-extrabold transition">-</button>
+                  <input
+                    type="number"
+                    step="1"
+                    placeholder="0"
+                    value="${rec.reps !== undefined ? rec.reps : ''}"
+                    oninput="updateRecord('${ex.id}', 'reps', this.value)"
+                    class="w-full min-w-0 h-9 t-bg-card border-y t-input-border text-center text-base font-extrabold t-text-main font-mono-num focus:outline-none"
+                  />
+                  <button onclick="stepRecord('${ex.id}', 'reps', 1)" class="w-7 sm:w-8 h-9 shrink-0 t-bg-elevated hover:t-accent-bg border-y border-r t-input-border rounded-r-lg text-sm font-extrabold transition">+</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Note & 1RM Stimato -->
+            <div class="flex items-center justify-between gap-2 pt-1.5 border-t t-border min-w-0">
+              <input
+                type="text"
+                placeholder="Note (es. sedile 4, presa larga...)"
+                value="${(rec.note || '').replace(/"/g, '&quot;')}"
+                oninput="updateRecord('${ex.id}', 'note', this.value)"
+                class="flex-1 min-w-0 bg-transparent text-[11px] t-text-sub placeholder-slate-500 focus:outline-none"
+              />
+              <span id="onerm_${ex.id}" class="shrink-0 text-[11px] font-mono-num font-extrabold ${oneRm > 0 ? 'text-emerald-400' : 't-text-muted'}">
+                1RM: ${oneRm > 0 ? oneRm + ' kg' : '—'}
+              </span>
+            </div>
+          </div>
+        </div>`;
+      }).join('');
+    }
+
+    function updateRecord(exId, field, value) {
+      const prevWeight = parseFloat(state.records[exId]?.weight) || 0;
+      if (!state.records[exId]) {
+        state.records[exId] = { weight: '', reps: '', note: '' };
+      }
+      state.records[exId][field] = value;
+      state.records[exId].updatedAt = new Date().toISOString();
+
+      if (field === 'weight' && parseFloat(value) > prevWeight) {
+        const card = document.getElementById(`card_${exId}`);
+        if (card) {
+          card.classList.remove('pr-animate');
+          void card.offsetWidth;
+          card.classList.add('pr-animate');
+        }
+      }
+
+      const badge = document.getElementById(`onerm_${exId}`);
+      if (badge) {
+        const oneRm = calculate1RM(state.records[exId].weight, state.records[exId].reps);
+        badge.textContent = `1RM: ${oneRm > 0 ? oneRm + ' kg' : '—'}`;
+        badge.className = `text-[11px] font-mono-num font-extrabold ${oneRm > 0 ? 'text-emerald-400' : 't-text-muted'}`;
+      }
+      saveLocalState();
+    }
+
+    function stepRecord(exId, field, delta) {
+      const current = parseFloat(state.records[exId]?.[field]) || 0;
+      const next = Math.max(0, Number((current + delta).toFixed(1)));
+      updateRecord(exId, field, next);
+      if (state.activeTab === 'catalog') renderCatalog();
+      else renderPlanner();
+    }
+
+    // =========================================================================
+    // 6. PIANIFICATORE SCHEDE & SOSTITUZIONE VARIANTI
+    // =========================================================================
+    function selectWorkoutPlan(planKey) {
+      state.activePlan = planKey;
+      ['split3', 'fullbody3', 'custom'].forEach(k => {
+        const btn = document.getElementById(`planBtn_${k}`);
+        if (!btn) return;
+        if (k === planKey) {
+          btn.className = 'text-left p-4 rounded-2xl border-2 transition-all t-accent-border t-accent-soft';
+        } else {
+          btn.className = 'text-left p-4 rounded-2xl border-2 transition-all t-border t-bg-base';
+        }
+      });
+
+      const customPanel = document.getElementById('customGeneratorPanel');
+      if (planKey === 'custom') {
+        customPanel.classList.remove('hidden');
+        renderCustomCheckboxes();
+      } else {
+        customPanel.classList.add('hidden');
+      }
+
+      saveLocalState();
+      renderPlanner();
+    }
+
+    function renderCustomCheckboxes() {
+      const box = document.getElementById('customMuscleCheckboxes');
+      const muscles = MUSCLE_GROUPS.filter(m => m.id !== 'tutti');
+      box.innerHTML = muscles.map(m => {
+        const checked = state.customSelectedMuscles.includes(m.id);
+        return `<button onclick="toggleCustomMuscle('${m.id}')" class="px-3.5 py-2 rounded-xl text-xs font-bold border transition flex items-center gap-1.5 ${
+          checked ? 't-accent-bg t-accent-border shadow' : 't-bg-base t-text-muted t-border'
+        }">
+          <span>${m.icon}</span><span class="font-display uppercase">${m.label}</span>
+        </button>`;
+      }).join('');
+    }
+
+    function toggleCustomMuscle(mId) {
+      if (state.customSelectedMuscles.includes(mId)) {
+        if (state.customSelectedMuscles.length > 1) {
+          state.customSelectedMuscles = state.customSelectedMuscles.filter(x => x !== mId);
+        }
+      } else {
+        state.customSelectedMuscles.push(mId);
+      }
+      saveLocalState();
+      renderCustomCheckboxes();
+      renderPlanner();
+    }
+
+    function openSwapModal(planKey, dayIdx, exSlotIdx, currentExId) {
+      const all = getAllExercises();
+      const currentEx = all.find(e => e.id === currentExId);
+      if (!currentEx) return;
+
+      currentSwapContext = { planKey, dayIdx, exSlotIdx };
+      document.getElementById('swapModalTitle').textContent = `Cambia "${currentEx.name}" con:`;
+
+      const alternatives = all.filter(e => e.muscle === currentEx.muscle);
+      const list = document.getElementById('swapModalList');
+      list.innerHTML = alternatives.map(alt => {
+        const isCurrent = alt.id === currentExId;
+        const rec = state.records[alt.id] || {};
+        return `
+          <button onclick="applySwapExercise('${alt.id}')" class="w-full text-left p-2.5 rounded-xl border transition flex items-center gap-3 ${
+            isCurrent ? 't-accent-soft t-accent-border' : 't-bg-base t-border hover:t-border-strong'
+          }">
+            <div class="w-16 h-12 shrink-0 rounded-lg t-svg-box border t-border p-1 flex items-center justify-center">
+              ${getExerciseSVG(alt.svgType)}
+            </div>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center gap-1.5">
+                <span class="text-[10px] font-bold px-1.5 py-0.5 rounded t-bg-elevated t-text-sub">${alt.equip}</span>
+                ${rec.weight ? `<span class="text-[10px] font-mono-num t-accent-text font-bold">Max: ${rec.weight}kg × ${rec.reps || 0}</span>` : ''}
+              </div>
+              <div class="text-xs font-bold t-text-main truncate mt-0.5">${alt.name}</div>
+              <div class="text-[10px] t-text-muted truncate">${alt.target}</div>
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      const m = document.getElementById('swapExModal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closeSwapModal() {
+      const m = document.getElementById('swapExModal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function applySwapExercise(newExId) {
+      if (!currentSwapContext) return;
+      const { planKey, dayIdx, exSlotIdx } = currentSwapContext;
+      if (!state.planOverrides) state.planOverrides = {};
+      state.planOverrides[`${planKey}_${dayIdx}_${exSlotIdx}`] = newExId;
+      saveLocalState();
+      closeSwapModal();
+      renderPlanner();
+    }
+
+    function renderPlanner() {
+      const container = document.getElementById('plannerDaysContainer');
+      const allMap = {};
+      getAllExercises().forEach(e => { allMap[e.id] = e; });
+
+      let days = [];
+      if (state.activePlan === 'split3' || state.activePlan === 'fullbody3') {
+        days = WORKOUT_PLANS[state.activePlan].days;
+      } else {
+        const picked = [];
+        state.customSelectedMuscles.forEach(m => {
+          const matching = getAllExercises().filter(e => e.muscle === m);
+          picked.push(...matching.slice(0, m === 'pettorali' || m === 'dorsali' || m === 'gambe' ? 4 : 3).map(e => e.id));
+        });
+        days = [{
+          dayTitle: 'Scheda Consigliata Su Misura',
+          focus: 'Selezione bilanciata su tutti i fasci muscolari scelti',
+          exercises: picked
+        }];
+      }
+
+      container.className = days.length === 1
+        ? 'grid grid-cols-1 max-w-3xl mx-auto gap-5 min-w-0'
+        : 'grid grid-cols-1 lg:grid-cols-3 gap-5 min-w-0';
+
+      container.innerHTML = days.map((day, dIdx) => {
+        const itemsHtml = day.exercises.map((defaultExId, slotIdx) => {
+          const overrideKey = `${state.activePlan}_${dIdx}_${slotIdx}`;
+          const exId = (state.planOverrides && state.planOverrides[overrideKey]) || defaultExId;
+          const ex = allMap[exId] || allMap[defaultExId];
+          if (!ex) return '';
+          const rec = state.records[ex.id] || { weight: '', reps: '' };
+          return `
+            <div class="t-bg-base border t-border rounded-xl p-2.5 flex items-center gap-2 sm:gap-2.5 min-w-0">
+              <button onclick="openSvgModal('${ex.id}')" class="w-12 h-10 sm:w-16 sm:h-12 shrink-0 rounded-lg t-svg-box border t-border p-1 flex items-center justify-center">
+                ${getExerciseSVG(ex.svgType)}
+              </button>
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center gap-1 sm:gap-1.5 min-w-0">
+                  <span class="text-[10px] font-extrabold uppercase t-accent-text truncate">${ex.muscle}</span>
+                  <span class="text-[10px] t-text-muted font-mono-num shrink-0">• ${ex.sets || '3x10'}</span>
+                  <button onclick="openSwapModal('${state.activePlan}', ${dIdx}, ${slotIdx}, '${ex.id}')" title="Sostituisci variante" class="ml-auto shrink-0 text-[10px] px-1.5 py-0.5 rounded t-bg-elevated t-text-sub hover:t-accent-bg transition font-bold">
+                    🔄 Cambia
+                  </button>
+                </div>
+                <div class="text-xs font-bold t-text-main truncate font-display">${ex.name}</div>
+                <div class="text-[10px] t-text-muted truncate">${ex.target}</div>
+              </div>
+              <div class="flex items-center gap-1 sm:gap-1.5 shrink-0">
+                <div class="text-center">
+                  <span class="text-[9px] t-text-muted font-bold block">KG</span>
+                  <input
+                    type="number"
+                    step="0.5"
+                    placeholder="0"
+                    value="${rec.weight !== undefined ? rec.weight : ''}"
+                    oninput="updateRecord('${ex.id}', 'weight', this.value)"
+                    class="w-11 sm:w-12 t-bg-card border t-input-border rounded-lg py-1 text-center text-xs font-extrabold t-accent-text font-mono-num"
+                  />
+                </div>
+                <div class="text-center">
+                  <span class="text-[9px] t-text-muted font-bold block">REPS</span>
+                  <input
+                    type="number"
+                    step="1"
+                    placeholder="0"
+                    value="${rec.reps !== undefined ? rec.reps : ''}"
+                    oninput="updateRecord('${ex.id}', 'reps', this.value)"
+                    class="w-10 sm:w-11 t-bg-card border t-input-border rounded-lg py-1 text-center text-xs font-extrabold t-text-main font-mono-num"
+                  />
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        return `
+          <div class="t-bg-card border t-border rounded-2xl p-3.5 sm:p-4 flex flex-col min-w-0">
+            <div class="mb-3 pb-3 border-b t-border flex items-start justify-between gap-2 min-w-0">
+              <div class="min-w-0">
+                <span class="text-[10px] font-extrabold uppercase tracking-wider t-accent-text">Seduta ${dIdx + 1}</span>
+                <h3 class="text-base font-extrabold t-text-main mt-0.5 font-display uppercase break-words">${day.dayTitle}</h3>
+                <p class="text-xs t-text-muted mt-0.5">${day.focus}</p>
+              </div>
+              <span class="shrink-0 text-[11px] font-mono-num font-bold px-2 py-1 rounded-lg t-bg-elevated t-text-sub">${day.exercises.length} es.</span>
+            </div>
+            <div class="space-y-2.5 flex-1 min-w-0">
+              ${itemsHtml}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 7. TIMER DI RECUPERO INTEGRATO (CON AUDIO BEEP FINE SERIE)
+    // =========================================================================
+    let timerSeconds = 90;
+    let timerInitial = 90;
+    let timerInterval = null;
+
+    function formatTimer(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, '0');
+      const s = String(sec % 60).padStart(2, '0');
+      return `${m}:${s}`;
+    }
+
+    function updateTimerUI() {
+      const formatted = formatTimer(timerSeconds);
+      const big = document.getElementById('timerBigDisplay');
+      const nav = document.getElementById('navTimerDisplay');
+      const mob = document.getElementById('mobTimerLabel');
+      const btn = document.getElementById('timerPlayPauseBtn');
+
+      if (big) big.textContent = formatted;
+      if (nav) nav.textContent = timerInterval ? formatted : 'Timer';
+      if (mob) mob.textContent = timerInterval ? formatted : 'Recupero';
+      if (btn) btn.textContent = timerInterval ? 'Pausa' : 'Avvia';
+    }
+
+    function playTimerBeep() {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        [0, 0.22, 0.44].forEach(delay => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.value = 880;
+          gain.gain.setValueAtTime(0.25, ctx.currentTime + delay);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + delay + 0.18);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(ctx.currentTime + delay);
+          osc.stop(ctx.currentTime + delay + 0.18);
+        });
+      } catch (e) {}
+    }
+
+    function toggleTimerDrawer() {
+      const d = document.getElementById('timerDrawer');
+      d.classList.toggle('hidden');
+    }
+
+    function startRestTimer(seconds) {
+      clearInterval(timerInterval);
+      timerInitial = seconds;
+      timerSeconds = seconds;
+      document.getElementById('timerDrawer').classList.remove('hidden');
+      timerInterval = setInterval(() => {
+        if (timerSeconds > 0) {
+          timerSeconds--;
+          updateTimerUI();
+        } else {
+          clearInterval(timerInterval);
+          timerInterval = null;
+          playTimerBeep();
+          updateTimerUI();
+        }
+      }, 1000);
+      updateTimerUI();
+    }
+
+    function pauseResumeTimer() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        updateTimerUI();
+      } else {
+        if (timerSeconds <= 0) timerSeconds = timerInitial;
+        startRestTimer(timerSeconds);
+      }
+    }
+
+    function resetRestTimer() {
+      clearInterval(timerInterval);
+      timerInterval = null;
+      timerSeconds = timerInitial;
+      updateTimerUI();
+    }
+
+    // =========================================================================
+    // 8. STATISTICHE & MODAL
+    // =========================================================================
+    function updateTopStats() {
+      const all = getAllExercises();
+      document.getElementById('statTotalExercises').textContent = all.length;
+
+      let recordedCount = 0;
+      let best1RM = 0;
+      let bestName = '—';
+
+      all.forEach(ex => {
+        const r = state.records[ex.id];
+        if (r && parseFloat(r.weight) > 0) {
+          recordedCount++;
+          const orm = calculate1RM(r.weight, r.reps || 1);
+          if (orm > best1RM) {
+            best1RM = orm;
+            bestName = `${orm} kg (${ex.name.split(' ')[0]})`;
+          }
+        }
+      });
+
+      document.getElementById('statRecorded').textContent = recordedCount;
+      document.getElementById('statBest1RM').textContent = bestName;
+
+      const planNames = {
+        split3: 'Split 3 Giorni (Default)',
+        fullbody3: 'Full Body 3 Giorni (A/B/C)',
+        custom: 'Scheda Personalizzata'
+      };
+      document.getElementById('statActivePlan').textContent = planNames[state.activePlan] || 'Split 3 Giorni';
+    }
+
+    function openSvgModal(exId) {
+      const ex = getAllExercises().find(e => e.id === exId);
+      if (!ex) return;
+      document.getElementById('zoomMuscleBadge').textContent = `${ex.muscle} • ${ex.equip}`;
+      document.getElementById('zoomTitle').textContent = ex.name;
+      document.getElementById('zoomSvgContainer').innerHTML = getExerciseSVG(ex.svgType);
+      document.getElementById('zoomSubtarget').textContent = `Focus biomeccanico: ${ex.target}. Serie consigliate: ${ex.sets || '3x10-12'}.`;
+      const m = document.getElementById('svgZoomModal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closeSvgModal() {
+      const m = document.getElementById('svgZoomModal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function openAddExerciseModal() {
+      const m = document.getElementById('addExModal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closeAddExerciseModal() {
+      const m = document.getElementById('addExModal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function saveCustomExercise() {
+      const name = document.getElementById('newExName').value.trim();
+      const muscle = document.getElementById('newExMuscle').value;
+      const equip = document.getElementById('newExEquip').value;
+      const svgPick = document.getElementById('newExSvg').value;
+      const target = document.getElementById('newExTarget').value.trim() || 'Esercizio personalizzato';
+      if (!name) return;
+
+      let chosenSvg = svgPick;
+      if (svgPick === 'auto') {
+        if (muscle === 'pettorali') chosenSvg = equip === 'Bilanciere' ? 'bench_barbell' : (equip === 'Manubri' ? 'bench_dumbbell' : 'chest_press');
+        else if (muscle === 'dorsali') chosenSvg = equip === 'Bilanciere' ? 'barbell_row' : (equip === 'Manubri' ? 'dumbbell_row' : 'lat_pulldown_wide');
+        else if (muscle === 'gambe') chosenSvg = equip === 'Bilanciere' ? 'squat_barbell' : 'leg_press_45';
+        else if (muscle === 'spalle') chosenSvg = equip === 'Bilanciere' ? 'ohp_barbell' : 'ohp_dumbbell';
+        else if (muscle === 'bicipiti') chosenSvg = equip === 'Bilanciere' ? 'curl_barbell' : 'curl_dumbbell';
+        else if (muscle === 'tricipiti') chosenSvg = equip === 'Bilanciere' ? 'french_press_ez' : 'pushdown_rope';
+        else chosenSvg = 'crunch_machine';
+      }
+
+      const newEx = {
+        id: 'custom_' + Date.now(),
+        name,
+        muscle,
+        equip,
+        target,
+        sets: '3x10-12',
+        svgType: chosenSvg
+      };
+
+      state.customExercises.push(newEx);
+      saveLocalState();
+      closeAddExerciseModal();
+      document.getElementById('newExName').value = '';
+      document.getElementById('newExTarget').value = '';
+      renderFilters();
+      renderCatalog();
+    }
+
+    // Inizializzazione immediata UI
+    loadLocalState();
+    renderFilters();
+    renderCatalog();
+    updateTopStats();
+
+    // =========================================================================
+    // 8B. PWA SERVICE WORKER & INSTALLAZIONE APP
+    // =========================================================================
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/sw.js').catch((err) => {
+          console.warn('Registrazione Service Worker fallita:', err);
+        });
+      });
+    }
+
+    (function initPwaInstall() {
+      const installBtn = document.getElementById('installAppBtn');
+      if (!installBtn) return;
+
+      const isStandalone = window.matchMedia?.('(display-mode: standalone)').matches || window.navigator?.standalone === true;
+      if (isStandalone) {
+        installBtn.hidden = true;
+        return;
+      }
+
+      const supportsWebInstall = typeof Navigator !== 'undefined' && typeof Navigator.prototype.install === 'function';
+      let deferredInstallPrompt = null;
+
+      if (supportsWebInstall) {
+        installBtn.hidden = false;
+      }
+
+      window.addEventListener('beforeinstallprompt', (event) => {
+        event.preventDefault();
+        deferredInstallPrompt = event;
+        if (!supportsWebInstall) {
+          installBtn.hidden = false;
+        }
+      });
+
+      window.addEventListener('appinstalled', () => {
+        deferredInstallPrompt = null;
+        installBtn.hidden = true;
+      });
+
+      installBtn.addEventListener('click', async () => {
+        if (installBtn.getAttribute('aria-disabled') === 'true') return;
+        installBtn.setAttribute('aria-disabled', 'true');
+        try {
+          if (supportsWebInstall) {
+            await navigator.install();
+            installBtn.hidden = true;
+          } else if (deferredInstallPrompt) {
+            const promptEvent = deferredInstallPrompt;
+            deferredInstallPrompt = null;
+            await promptEvent.prompt();
+            const { outcome } = await promptEvent.userChoice;
+            if (outcome === 'accepted' || !deferredInstallPrompt) {
+              installBtn.hidden = true;
+            }
+          }
+        } catch (err) {
+          if (err && err.name !== 'AbortError') {
+            console.warn('Errore installazione PWA:', err);
+          }
+        } finally {
+          installBtn.removeAttribute('aria-disabled');
+        }
+      });
+    })();
+  </script>
+
+  <!-- ======================================================================= -->
+  <!-- 9. FIREBASE AUTH (GOOGLE LOGIN) + CLOUD FIRESTORE (CONFIGURATO)         -->
+  <!-- ======================================================================= -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-app.js";
+    import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-auth.js";
+    import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyAdmUfl6Pr6r0veeQRCIMnq5QSZ2EyPsOI",
+      authDomain: "ironlog-palestra.firebaseapp.com",
+      projectId: "ironlog-palestra",
+      storageBucket: "ironlog-palestra.firebasestorage.app",
+      messagingSenderId: "983116212117",
+      appId: "1:983116212117:web:914b0e7ce97b1ebe27f89c",
+      measurementId: "G-DKP92Z12JE"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+    const provider = new GoogleAuthProvider();
+
+    let currentUser = null;
+    let unsubscribeSnapshot = null;
+    let isApplyingRemote = false;
+
+    function setSyncStatus(status, label) {
+      const dot = document.getElementById('syncDot');
+      const txt = document.getElementById('syncText');
+      if (!dot || !txt) return;
+      txt.textContent = label;
+      if (status === 'cloud') {
+        dot.className = 'w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse';
+      } else if (status === 'saving') {
+        dot.className = 'w-1.5 h-1.5 rounded-full bg-amber-400 animate-ping';
+      } else if (status === 'error') {
+        dot.className = 'w-1.5 h-1.5 rounded-full bg-red-500';
+      } else {
+        dot.className = 'w-1.5 h-1.5 rounded-full bg-slate-400';
+      }
+    }
+
+    window.loginWithGoogle = async () => {
+      try {
+        await signInWithPopup(auth, provider);
+      } catch (err) {
+        console.error("Errore Login Google:", err);
+        alert("Errore durante l'accesso con Google: " + err.message);
+      }
+    };
+
+    window.logoutGoogle = async () => {
+      if (unsubscribeSnapshot) unsubscribeSnapshot();
+      await signOut(auth);
+    };
+
+    let saveTimeout = null;
+    window.syncStateToCloud = () => {
+      if (!currentUser || isApplyingRemote) return;
+      setSyncStatus('saving', 'Salvataggio...');
+      clearTimeout(saveTimeout);
+      saveTimeout = setTimeout(async () => {
+        try {
+          const userDocRef = doc(db, 'users', currentUser.uid);
+          await setDoc(userDocRef, {
+            theme: state.theme || 'apex',
+            records: state.records || {},
+            customExercises: state.customExercises || [],
+            activePlan: state.activePlan || 'split3',
+            customSelectedMuscles: state.customSelectedMuscles || ['pettorali', 'bicipiti'],
+            planOverrides: state.planOverrides || {},
+            updatedAt: new Date().toISOString()
+          }, { merge: true });
+          setSyncStatus('cloud', 'Cloud Sincronizzato');
+        } catch (err) {
+          console.error("Errore salvataggio Firestore:", err);
+          setSyncStatus('error', 'Errore Cloud');
+        }
+      }, 400);
+    };
+
+    onAuthStateChanged(auth, (user) => {
+      currentUser = user;
+      const loginBtn = document.getElementById('googleLoginBtn');
+      const profileBox = document.getElementById('userProfileBox');
+      const avatar = document.getElementById('userAvatar');
+      const uName = document.getElementById('userName');
+
+      if (user) {
+        loginBtn.classList.add('hidden');
+        profileBox.classList.remove('hidden');
+        profileBox.classList.add('flex');
+        avatar.src = user.photoURL || 'https://ui-avatars.com/api/?name=' + encodeURIComponent(user.displayName || 'U');
+        uName.textContent = user.displayName || user.email;
+        setSyncStatus('cloud', 'Cloud Connesso');
+
+        const userDocRef = doc(db, 'users', user.uid);
+        if (unsubscribeSnapshot) unsubscribeSnapshot();
+
+        unsubscribeSnapshot = onSnapshot(userDocRef, (snap) => {
+          if (snap.exists()) {
+            const cloudData = snap.data();
+            isApplyingRemote = true;
+            if (cloudData.theme) {
+              state.theme = cloudData.theme;
+              applyThemeToDOM(state.theme);
+            }
+            state.records = { ...(state.records || {}), ...(cloudData.records || {}) };
+            if (Array.isArray(cloudData.customExercises) && cloudData.customExercises.length > 0) {
+              state.customExercises = cloudData.customExercises;
+            }
+            if (cloudData.activePlan) state.activePlan = cloudData.activePlan;
+            if (cloudData.customSelectedMuscles) state.customSelectedMuscles = cloudData.customSelectedMuscles;
+            if (cloudData.planOverrides) state.planOverrides = cloudData.planOverrides;
+
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+            updateTopStats();
+            renderFilters();
+            if (state.activeTab === 'catalog') renderCatalog();
+            else renderPlanner();
+            isApplyingRemote = false;
+            setSyncStatus('cloud', 'Cloud Sincronizzato');
+          } else {
+            window.syncStateToCloud();
+          }
+        }, (err) => {
+          console.error("Errore lettura Firestore:", err);
+          setSyncStatus('error', 'Controlla Regole DB');
+        });
+      } else {
+        loginBtn.classList.remove('hidden');
+        profileBox.classList.add('hidden');
+        profileBox.classList.remove('flex');
+        setSyncStatus('local', 'Locale');
+      }
+    });
+  </script>
+</body>
+</html>
