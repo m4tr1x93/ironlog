@@ -1,11 +1,38 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
-  <rect width="512" height="512" rx="112" fill="#050607"/>
-  <path d="M256 54L426 134V276C426 368 352 430 256 458C160 430 86 368 86 276V134L256 54Z" fill="#0b0e11" stroke="#b8ff01" stroke-width="18" stroke-linejoin="round"/>
-  <path d="M256 92L390 156V270C390 340 330 390 256 414C182 390 122 340 122 270V156L256 92Z" fill="#b8ff01" fill-opacity="0.14"/>
-  <line x1="106" y1="256" x2="406" y2="256" stroke="#f8fafc" stroke-width="26" stroke-linecap="round"/>
-  <rect x="130" y="172" width="32" height="168" rx="10" fill="#b8ff01"/>
-  <rect x="172" y="196" width="26" height="120" rx="8" fill="#f8fafc"/>
-  <rect x="350" y="172" width="32" height="168" rx="10" fill="#b8ff01"/>
-  <rect x="314" y="196" width="26" height="120" rx="8" fill="#f8fafc"/>
-  <path d="M276 136L208 258H262L236 376L316 244H258L276 136Z" fill="#b8ff01" stroke="#050607" stroke-width="10" stroke-linejoin="round"/>
+  <defs>
+    <radialGradient id="bgGlow" cx="50%" cy="30%" r="72%">
+      <stop offset="0%" stop-color="#111b33"/>
+      <stop offset="100%" stop-color="#060911"/>
+    </radialGradient>
+    <linearGradient id="neonGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00f5ff"/>
+      <stop offset="52%" stop-color="#6366f1"/>
+      <stop offset="100%" stop-color="#00ff9d"/>
+    </linearGradient>
+    <linearGradient id="innerGlow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00f5ff" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#00ff9d" stop-opacity="0.07"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bgGlow)"/>
+  <!-- Outer Cyberpunk Hex Frame -->
+  <polygon points="256,36 446,146 446,366 256,476 66,366 66,146" fill="#070b14" stroke="url(#neonGrad)" stroke-width="18" stroke-linejoin="miter"/>
+  <!-- Inner Glowing Chamber -->
+  <polygon points="256,78 408,166 408,346 256,434 104,346 104,166" fill="url(#innerGlow)" stroke="url(#neonGrad)" stroke-opacity="0.4" stroke-width="6"/>
+  <!-- Vertical Cyber Ticks -->
+  <line x1="256" y1="36" x2="256" y2="78" stroke="url(#neonGrad)" stroke-width="10"/>
+  <line x1="256" y1="434" x2="256" y2="476" stroke="url(#neonGrad)" stroke-width="10"/>
+  <!-- Barbell Shaft -->
+  <line x1="108" y1="256" x2="404" y2="256" stroke="#f8fafc" stroke-width="22" stroke-linecap="square"/>
+  <!-- Left Cyber Plates -->
+  <polygon points="134,174 166,174 166,338 134,338 122,324 122,188" fill="url(#neonGrad)"/>
+  <rect x="176" y="198" width="24" height="116" rx="4" fill="#e2e8f0"/>
+  <!-- Right Cyber Plates -->
+  <polygon points="346,174 378,174 390,188 390,324 378,338 346,338" fill="url(#neonGrad)"/>
+  <rect x="312" y="198" width="24" height="116" rx="4" fill="#e2e8f0"/>
+  <!-- Central Neon Volt Bolt -->
+  <path d="M274 138L208 260H262L236 374L306 246H252L274 138Z" fill="url(#neonGrad)" stroke="#060911" stroke-width="10" stroke-linejoin="round"/>
+  <!-- Circuit Accent Nodes -->
+  <circle cx="384" cy="134" r="14" fill="#00f5ff"/>
+  <circle cx="128" cy="378" r="12" fill="#00ff9d"/>
 </svg>

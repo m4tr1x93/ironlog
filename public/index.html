@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="it" data-theme="apex">
+<html lang="it" data-theme="obsidian">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>IronLog Pro — Gym Tracker & Biomechanical Atlas</title>
-  <meta name="theme-color" content="#050607" />
+  <meta name="theme-color" content="#060911" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -14,187 +14,249 @@
   <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,600;0,700;1,700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@600;700;800&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700;800&display=swap');
 
     /* =====================================================================
-       SISTEMA MULTI-TEMA DINAMICO (4 TEMI: APEX BLACK & LIME, IRON, CYBER, LIGHT)
+       IRONLOG PRO — CYBERPUNK NEON / 120Hz+ FLUID / Z FOLD8 ULTRA READY
+       3 Temi coordinati: Obsidian (Default), Aurora, OLED Black
        ===================================================================== */
     :root,
-    [data-theme="apex"] {
+    [data-theme="obsidian"] {
       color-scheme: dark;
-      --bg-950: #050607;
-      --bg-900: #0b0e11;
-      --bg-800: #12171c;
-      --bg-700: #1b232b;
-      --text-main: #f8fafc;
-      --text-sub: #d1fae5;
-      --text-muted: #8b9bb0;
-      --accent: #b8ff01;
-      --accent-secondary: #84cc16;
-      --accent-hover: #ccff33;
-      --accent-contrast: #050800;
-      --accent-soft: rgba(184, 255, 1, 0.13);
-      --accent-glow: rgba(184, 255, 1, 0.32);
-      --border-col: rgba(184, 255, 1, 0.18);
-      --border-strong: rgba(184, 255, 1, 0.48);
-      --input-border: rgba(184, 255, 1, 0.32);
-      --glass-nav: rgba(7, 9, 11, 0.88);
-      --card-shadow: 0 14px 32px -8px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(184, 255, 1, 0.06);
-      --svg-bg: #070a0d;
-      --svg-grid: rgba(184, 255, 1, 0.06);
-      --svg-equip: #475569;
-      --svg-equip-hi: #94a3b8;
-      --svg-body: #e2e8f0;
-      --svg-limb: #cbd5e1;
-      --svg-arrow: #22c55e;
-      --hero-glow: radial-gradient(circle at 18% 0%, rgba(184, 255, 1, 0.11), transparent 42%),
-                   radial-gradient(circle at 85% 5%, rgba(132, 204, 22, 0.07), transparent 38%);
-    }
+      --bg-950: #060911;
+      --bg-mesh:
+        radial-gradient(ellipse 62% 46% at 14% 0%, rgba(56, 189, 248, 0.16) 0%, transparent 65%),
+        radial-gradient(ellipse 52% 42% at 88% 8%, rgba(99, 102, 241, 0.16) 0%, transparent 65%),
+        radial-gradient(ellipse 55% 45% at 50% 100%, rgba(16, 185, 129, 0.11) 0%, transparent 65%),
+        #060911;
+      --grid-dot: rgba(255, 255, 255, 0.035);
 
-    [data-theme="iron"] {
-      color-scheme: dark;
-      --bg-950: #090b10;
-      --bg-900: #10141f;
-      --bg-800: #181f2e;
-      --bg-700: #252f45;
+      --bg-900: rgba(15, 21, 36, 0.72);
+      --bg-800: rgba(21, 30, 50, 0.86);
+      --bg-700: rgba(30, 41, 68, 0.92);
+      --surface-inner: rgba(8, 12, 22, 0.68);
+      --surface-hover: rgba(255, 255, 255, 0.065);
+
       --text-main: #f8fafc;
       --text-sub: #cbd5e1;
-      --text-muted: #94a3b8;
-      --accent: #f97316;
-      --accent-secondary: #fb923c;
-      --accent-hover: #ea580c;
+      --text-muted: #8b9bb4;
+
+      --accent: #38bdf8;
+      --accent-secondary: #10b981;
+      --accent-hover: #7dd3fc;
       --accent-contrast: #ffffff;
-      --accent-soft: rgba(249, 115, 22, 0.15);
-      --accent-glow: rgba(249, 115, 22, 0.30);
-      --border-col: rgba(255, 255, 255, 0.11);
-      --border-strong: rgba(249, 115, 22, 0.45);
-      --input-border: rgba(148, 163, 184, 0.35);
-      --glass-nav: rgba(12, 16, 25, 0.88);
-      --card-shadow: 0 12px 28px -6px rgba(0, 0, 0, 0.5);
-      --svg-bg: #090c14;
-      --svg-grid: rgba(255, 255, 255, 0.04);
-      --svg-equip: #475569;
-      --svg-equip-hi: #94a3b8;
-      --svg-body: #e2e8f0;
-      --svg-limb: #cbd5e1;
-      --svg-arrow: #22c55e;
-      --hero-glow: radial-gradient(circle at 20% 0%, rgba(249, 115, 22, 0.10), transparent 40%);
+      --accent-gradient: linear-gradient(135deg, #00f5ff 0%, #6366f1 52%, #10b981 100%);
+      --accent-pill-bg: linear-gradient(135deg, #0284c7 0%, #4f46e5 100%);
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --accent-glow: rgba(0, 245, 255, 0.28);
+
+      --logo-c1: #00f5ff;
+      --logo-c2: #6366f1;
+      --logo-c3: #00ff9d;
+      --logo-glow: rgba(0, 245, 255, 0.55);
+
+      --border-col: rgba(255, 255, 255, 0.09);
+      --border-bright: rgba(255, 255, 255, 0.16);
+      --border-strong: rgba(56, 189, 248, 0.48);
+      --input-border: rgba(148, 163, 184, 0.26);
+      --inner-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      --glass-nav: rgba(12, 18, 32, 0.78);
+      --card-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.62), 0 2px 6px -2px rgba(0, 0, 0, 0.35);
+
+      --svg-bg: #070b14;
+      --svg-grid: rgba(56, 189, 248, 0.06);
+      --target-size: 36px;
+      --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-fast: cubic-bezier(0.2, 0, 0, 1);
     }
 
-    [data-theme="cyber"] {
+    [data-theme="aurora"] {
+      color-scheme: dark;
+      --bg-950: #070510;
+      --bg-mesh:
+        radial-gradient(ellipse 60% 45% at 15% 0%, rgba(168, 85, 247, 0.22) 0%, transparent 65%),
+        radial-gradient(ellipse 50% 40% at 88% 10%, rgba(236, 72, 153, 0.16) 0%, transparent 65%),
+        radial-gradient(ellipse 55% 45% at 50% 100%, rgba(59, 130, 246, 0.14) 0%, transparent 65%),
+        #070510;
+      --grid-dot: rgba(233, 213, 255, 0.04);
+
+      --bg-900: rgba(20, 15, 38, 0.74);
+      --bg-800: rgba(28, 22, 52, 0.88);
+      --bg-700: rgba(42, 32, 74, 0.94);
+      --surface-inner: rgba(11, 8, 24, 0.70);
+      --surface-hover: rgba(255, 255, 255, 0.07);
+
+      --text-main: #faf5ff;
+      --text-sub: #d8c8eb;
+      --text-muted: #9b8cb3;
+
+      --accent: #c084fc;
+      --accent-secondary: #f472b6;
+      --accent-hover: #e9d5ff;
+      --accent-contrast: #ffffff;
+      --accent-gradient: linear-gradient(135deg, #c084fc 0%, #ff2e97 100%);
+      --accent-pill-bg: linear-gradient(135deg, #9333ea 0%, #db2777 100%);
+      --accent-soft: rgba(192, 132, 252, 0.16);
+      --accent-glow: rgba(236, 72, 153, 0.32);
+
+      --logo-c1: #ff2e97;
+      --logo-c2: #a855f7;
+      --logo-c3: #00f5ff;
+      --logo-glow: rgba(236, 72, 153, 0.62);
+
+      --border-col: rgba(192, 132, 252, 0.15);
+      --border-bright: rgba(233, 213, 255, 0.22);
+      --border-strong: rgba(192, 132, 252, 0.54);
+      --input-border: rgba(192, 132, 252, 0.28);
+      --glass-nav: rgba(18, 12, 34, 0.82);
+      --card-shadow: 0 12px 32px -10px rgba(10, 4, 24, 0.72), 0 2px 8px -2px rgba(0, 0, 0, 0.4);
+
+      --svg-bg: #0b0816;
+      --svg-grid: rgba(192, 132, 252, 0.07);
+    }
+
+    [data-theme="oled"] {
       color-scheme: dark;
       --bg-950: #000000;
-      --bg-900: #07080a;
-      --bg-800: #101318;
-      --bg-700: #1c212b;
+      --bg-mesh:
+        radial-gradient(ellipse 55% 36% at 50% 0%, rgba(244, 63, 94, 0.14) 0%, transparent 65%),
+        #000000;
+      --grid-dot: rgba(255, 255, 255, 0.04);
+
+      --bg-900: rgba(10, 10, 13, 0.94);
+      --bg-800: rgba(18, 18, 22, 0.98);
+      --bg-700: rgba(28, 28, 34, 0.98);
+      --surface-inner: rgba(5, 5, 7, 0.95);
+      --surface-hover: rgba(255, 255, 255, 0.065);
+
       --text-main: #ffffff;
-      --text-sub: #e2e8f0;
-      --text-muted: #8e96a4;
-      --accent: #a3e635;
-      --accent-secondary: #4ade80;
-      --accent-hover: #84cc16;
-      --accent-contrast: #040701;
-      --accent-soft: rgba(163, 230, 53, 0.14);
-      --accent-glow: rgba(163, 230, 53, 0.36);
-      --border-col: rgba(163, 230, 53, 0.22);
-      --border-strong: rgba(163, 230, 53, 0.52);
-      --input-border: rgba(163, 230, 53, 0.34);
-      --glass-nav: rgba(3, 4, 5, 0.92);
-      --card-shadow: 0 0 26px -6px rgba(163, 230, 53, 0.14);
-      --svg-bg: #030406;
-      --svg-grid: rgba(163, 230, 53, 0.06);
-      --svg-equip: #475569;
-      --svg-equip-hi: #94a3b8;
-      --svg-body: #f1f5f9;
-      --svg-limb: #cbd5e1;
-      --svg-arrow: #38bdf8;
-      --hero-glow: radial-gradient(circle at 50% 0%, rgba(163, 230, 53, 0.09), transparent 45%);
+      --text-sub: #d4d4d8;
+      --text-muted: #94a3b8;
+
+      --accent: #fb7185;
+      --accent-secondary: #34d399;
+      --accent-hover: #fda4af;
+      --accent-contrast: #ffffff;
+      --accent-gradient: linear-gradient(135deg, #ff2a5f 0%, #fb7185 100%);
+      --accent-pill-bg: linear-gradient(135deg, #e11d48 0%, #be123c 100%);
+      --accent-soft: rgba(244, 63, 94, 0.16);
+      --accent-glow: rgba(255, 42, 95, 0.34);
+
+      --logo-c1: #ff2a5f;
+      --logo-c2: #fb7185;
+      --logo-c3: #00f5ff;
+      --logo-glow: rgba(255, 42, 95, 0.62);
+
+      --border-col: rgba(255, 255, 255, 0.11);
+      --border-bright: rgba(255, 255, 255, 0.19);
+      --border-strong: rgba(244, 63, 94, 0.56);
+      --input-border: rgba(255, 255, 255, 0.22);
+      --glass-nav: rgba(6, 6, 8, 0.90);
+      --card-shadow: 0 10px 28px -8px rgba(0, 0, 0, 0.9), 0 0 22px -12px rgba(244, 63, 94, 0.22);
+
+      --svg-bg: #040406;
+      --svg-grid: rgba(244, 63, 94, 0.06);
     }
 
-    [data-theme="light"] {
-      color-scheme: light;
-      --bg-950: #f1f5f9;
-      --bg-900: #ffffff;
-      --bg-800: #f8fafc;
-      --bg-700: #e2e8f0;
-      --text-main: #0f172a;
-      --text-sub: #334155;
-      --text-muted: #52637a;
-      --accent: #2563eb;
-      --accent-secondary: #3b82f6;
-      --accent-hover: #1d4ed8;
-      --accent-contrast: #ffffff;
-      --accent-soft: rgba(37, 99, 235, 0.11);
-      --accent-glow: rgba(37, 99, 235, 0.24);
-      --border-col: #cbd5e1;
-      --border-strong: #64748b;
-      --input-border: #94a3b8;
-      --glass-nav: rgba(255, 255, 255, 0.92);
-      --card-shadow: 0 8px 24px -4px rgba(15, 23, 42, 0.07);
-      --svg-bg: #0f172a;
-      --svg-grid: rgba(255, 255, 255, 0.05);
-      --svg-equip: #475569;
-      --svg-equip-hi: #94a3b8;
-      --svg-body: #f1f5f9;
-      --svg-limb: #cbd5e1;
-      --svg-arrow: #22c55e;
-      --hero-glow: radial-gradient(circle at 20% 0%, rgba(37, 99, 235, 0.07), transparent 40%);
+    @media (pointer: coarse) {
+      :root { --target-size: 44px; }
+    }
+
+    /* =====================================================================
+       BASE, GPU COMPOSITING & SAFE-AREA / ZERO-OVERFLOW FOUNDATION
+       ===================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
     }
 
     html {
       accent-color: var(--accent);
-      scrollbar-color: var(--bg-700) var(--bg-950);
-      overflow-x: clip;
-      max-inline-size: 100%;
+      background-color: var(--bg-950);
+      scrollbar-color: rgba(148, 163, 184, 0.3) transparent;
+      -webkit-text-size-adjust: 100%;
+      scroll-padding-top: calc(5.5rem + env(safe-area-inset-top, 0px));
+      scroll-padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px));
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      html { scroll-behavior: smooth; }
     }
 
     ::selection {
       background-color: var(--accent);
-      color: var(--accent-contrast);
+      color: #04070d;
     }
 
     body {
-      font-family: 'Inter', sans-serif;
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
       background-color: var(--bg-950);
-      background-image: var(--hero-glow);
-      background-repeat: no-repeat;
       color: var(--text-main);
-      overflow-x: clip;
-      max-inline-size: 100%;
+      min-height: 100vh;
+      min-height: 100dvh;
+      overflow-wrap: break-word;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      padding-left: env(safe-area-inset-left, 0px);
+      padding-right: env(safe-area-inset-right, 0px);
+      position: relative;
+      transition: background-color 0.2s var(--ease-fast), color 0.2s var(--ease-fast);
+    }
+
+    /* GPU-promoted fixed ambient backdrop (locked 120Hz/144Hz scrolling without repaint) */
+    .bg-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background: var(--bg-mesh);
+      transform: translateZ(0);
+    }
+
+    .bg-canvas::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(var(--grid-dot) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+
+    button, a, input, select, label {
+      touch-action: manipulation;
       -webkit-tap-highlight-color: transparent;
-      transition: background-color 0.25s ease, color 0.25s ease;
-    }
-    @media (min-width: 768px) {
-      body {
-        background-attachment: fixed;
-      }
     }
 
-    /* PWA Standalone / Safe-Area Support */
-    header.pwa-safe-top {
-      padding-top: env(safe-area-inset-top);
-    }
-    nav.pwa-safe-bottom {
-      padding-bottom: calc(0.375rem + env(safe-area-inset-bottom));
-    }
-    @media (max-width: 767px) {
-      body {
-        padding-bottom: calc(6rem + env(safe-area-inset-bottom));
-      }
-    }
-    .font-display {
-      font-family: 'Chakra Petch', sans-serif;
-    }
-    .font-mono-num {
-      font-family: 'JetBrains Mono', monospace;
-    }
+    h1, h2, h3 { text-wrap: balance; }
+    p { text-wrap: pretty; }
+    img, svg { max-inline-size: 100%; }
 
-    /* Utility Classes Tematizzate */
-    .t-bg-base { background-color: var(--bg-950); }
-    .t-bg-card { background-color: var(--bg-900); box-shadow: var(--card-shadow); }
+    .font-display { font-family: 'Chakra Petch', sans-serif; }
+    .font-mono-num { font-family: 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; }
+
+    /* Custom slim scrollbar */
+    ::-webkit-scrollbar { width: 5px; height: 5px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.28); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+
+    /* =====================================================================
+       SURFACES & THEME UTILITY CLASSES
+       ===================================================================== */
+    .t-bg-base { background-color: var(--surface-inner); }
+    .t-bg-card {
+      background: var(--bg-900);
+      backdrop-filter: blur(14px) saturate(135%);
+      -webkit-backdrop-filter: blur(14px) saturate(135%);
+      box-shadow: var(--card-shadow), var(--inner-highlight);
+      contain: layout style;
+    }
     .t-bg-elevated { background-color: var(--bg-800); }
     .t-bg-control { background-color: var(--bg-700); }
-    .t-glass { background-color: var(--glass-nav); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); }
+    .t-glass {
+      background: var(--glass-nav);
+      backdrop-filter: blur(18px) saturate(145%);
+      -webkit-backdrop-filter: blur(18px) saturate(145%);
+      box-shadow: var(--card-shadow), var(--inner-highlight);
+    }
     .t-border { border-color: var(--border-col); }
     .t-border-strong { border-color: var(--border-strong); }
     .t-input-border { border-color: var(--input-border); }
@@ -202,10 +264,15 @@
     .t-text-sub { color: var(--text-sub); }
     .t-text-muted { color: var(--text-muted); }
     .t-accent-text { color: var(--accent); }
-    .t-accent-bg { background-color: var(--accent); color: var(--accent-contrast); }
-    .t-accent-bg:hover { background-color: var(--accent-hover); }
+    .t-accent-bg {
+      background: var(--accent-pill-bg);
+      color: var(--accent-contrast);
+      box-shadow: 0 3px 14px -3px var(--accent-glow);
+    }
+    .t-accent-bg:hover { filter: brightness(1.1); }
     .t-accent-soft { background-color: var(--accent-soft); color: var(--accent); }
-    .t-accent-border { border-color: var(--accent); }
+    .t-accent-border { border-color: var(--border-strong); }
+
     .t-svg-box {
       background-color: var(--svg-bg);
       background-image:
@@ -214,38 +281,404 @@
       background-size: 14px 14px;
     }
 
-    /* Card hover & Apex Noir details */
+    /* =====================================================================
+       FLOATING CAPSULE HEADER & CYBERPUNK NEON LOGO
+       ===================================================================== */
+    .top-header-wrap {
+      position: sticky;
+      top: max(0.55rem, env(safe-area-inset-top, 0px));
+      z-index: 40;
+      width: min(1320px, calc(100% - 1.5rem));
+      margin: max(0.55rem, env(safe-area-inset-top, 0px)) auto 0;
+      transform: translateZ(0);
+    }
+
+    .top-header {
+      border: 1px solid var(--border-col);
+      border-radius: 9999px;
+      padding: 0.42rem 0.65rem 0.42rem 0.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      min-width: 0;
+    }
+
+    .brand-logo-btn {
+      position: relative;
+      width: 42px;
+      height: 42px;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: none;
+      background: transparent;
+      padding: 0;
+      cursor: pointer;
+    }
+
+    .brand-logo-svg {
+      width: 42px;
+      height: 42px;
+      display: block;
+      filter: drop-shadow(0 0 8px var(--logo-glow));
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .brand-logo-btn { transition: transform 0.2s var(--ease-spring); }
+      .brand-logo-svg { transition: filter 0.2s var(--ease-fast); }
+      .brand-logo-btn:hover { transform: scale(1.07); }
+      .brand-logo-btn:hover .brand-logo-svg { filter: drop-shadow(0 0 14px var(--logo-glow)); }
+      .brand-logo-btn:active { transform: scale(0.94); }
+    }
+
+    .brand-wordmark {
+      background: linear-gradient(90deg, #ffffff 0%, var(--logo-c1) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: 0.06em;
+    }
+
+    .pro-chip {
+      background: var(--accent-pill-bg);
+      color: #ffffff;
+      box-shadow: 0 0 12px -2px var(--accent-glow);
+    }
+
+    .header-pill-btn {
+      min-height: 36px;
+      background: var(--surface-hover);
+      border: 1px solid var(--border-col);
+      color: var(--text-main);
+      border-radius: 9999px;
+      padding: 0.38rem 0.72rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.38rem;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: background-color 0.16s var(--ease-fast), border-color 0.16s var(--ease-fast);
+    }
+
+    .header-pill-btn:hover {
+      background: var(--bg-800);
+      border-color: var(--border-strong);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .header-pill-btn {
+        transition: transform 0.16s var(--ease-spring), background-color 0.16s var(--ease-fast), border-color 0.16s var(--ease-fast);
+      }
+      .header-pill-btn:hover { transform: translate3d(0, -1px, 0); }
+      .header-pill-btn:active { transform: scale(0.96); }
+    }
+
+    .theme-swatch-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 9999px;
+      background: var(--accent-gradient);
+      box-shadow: 0 0 9px var(--logo-glow);
+      flex-shrink: 0;
+    }
+
+    .desktop-nav-tabs {
+      display: none;
+    }
+    @media (min-width: 860px) {
+      .desktop-nav-tabs {
+        display: inline-flex;
+      }
+    }
+
+    /* =====================================================================
+       MAIN WORKSPACE, CONTAINER QUERIES & ZERO HORIZONTAL SCROLL FILTERS
+       ===================================================================== */
+    .main-workspace {
+      position: relative;
+      z-index: 1;
+      width: min(1320px, 100%);
+      margin: 0 auto;
+      padding: 0.9rem 0.75rem 6rem;
+      flex: 1;
+      min-width: 0;
+    }
+    @media (min-width: 860px) {
+      .main-workspace {
+        padding: 1.1rem 1.25rem 3rem;
+      }
+    }
+
+    /* Stats Bento Grid */
+    .stats-bento-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.65rem;
+    }
+    @media (min-width: 740px) {
+      .stats-bento-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 0.85rem;
+      }
+    }
+
+    /* Muscle & Equipment Filters — Clean wrapping, ZERO horizontal scrollbar! */
+    .muscle-filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.42rem;
+      min-width: 0;
+    }
+
+    .muscle-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.36rem;
+      padding: 0.44rem 0.74rem;
+      min-height: 36px;
+      border-radius: 9999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      border: 1px solid var(--border-col);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.15s var(--ease-fast), border-color 0.15s var(--ease-fast), color 0.15s var(--ease-fast);
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .muscle-pill {
+        transition: transform 0.15s var(--ease-spring), background-color 0.15s var(--ease-fast), border-color 0.15s var(--ease-fast), color 0.15s var(--ease-fast);
+      }
+      .muscle-pill:active { transform: scale(0.96); }
+    }
+
+    .equip-filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.24rem;
+      background: var(--surface-inner);
+      padding: 0.25rem;
+      border-radius: 14px;
+      border: 1px solid var(--border-col);
+      min-width: 0;
+    }
+
+    .equip-pill {
+      padding: 0.38rem 0.68rem;
+      min-height: 34px;
+      border-radius: 10px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+      cursor: pointer;
+      white-space: nowrap;
+      text-align: center;
+      transition: background-color 0.14s var(--ease-fast), color 0.14s var(--ease-fast), border-color 0.14s var(--ease-fast);
+    }
+
+    /* Container-query driven Catalog & Planner Grids (PC, Z Fold Inner, Z Fold Cover) */
+    #viewCatalog {
+      container: catalog / inline-size;
+    }
+    #viewPlanner {
+      container: planner / inline-size;
+    }
+
+    .catalog-bento-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.8rem;
+      min-width: 0;
+    }
+    @container catalog (inline-size >= 600px) {
+      .catalog-bento-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.9rem;
+      }
+    }
+    @container catalog (inline-size >= 1020px) {
+      .catalog-bento-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1rem;
+      }
+    }
+
+    .planner-days-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1rem;
+      min-width: 0;
+    }
+    @container planner (inline-size >= 660px) {
+      .planner-days-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    @container planner (inline-size >= 1060px) {
+      .planner-days-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    /* Exercise Cards — 120Hz+ GPU motion + below-the-fold content-visibility */
     .exercise-card {
       position: relative;
-      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, box-shadow 0.2s ease;
+      border-radius: 18px;
+      transition: border-color 0.18s var(--ease-fast);
     }
     .exercise-card:hover {
-      transform: translateY(-2px);
+      border-color: var(--border-bright);
     }
-    [data-theme="apex"] .exercise-card.has-pr {
-      box-shadow: 0 12px 30px -8px rgba(0, 0, 0, 0.8), 0 0 20px -6px rgba(184, 255, 1, 0.22);
-    }
-
-    /* Logo Glow & Pulse */
-    .brand-emblem {
-      box-shadow: 0 0 22px -3px var(--accent-glow), inset 0 1px 1px rgba(255, 255, 255, 0.25);
+    .exercise-card.has-pr {
+      border-color: var(--border-strong);
+      box-shadow: var(--card-shadow), var(--inner-highlight), 0 0 22px -10px var(--accent-glow);
     }
 
-    @keyframes prPulse {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.03); box-shadow: 0 0 24px var(--accent-glow); }
+    /* Defer layout/paint strictly for below-the-fold cards (7th onward) to keep 120Hz scrolling locked */
+    .exercise-card:nth-child(n + 7) {
+      content-visibility: auto;
+      contain-intrinsic-size: auto none auto 252px;
     }
-    .pr-animate {
-      animation: prPulse 0.55s ease-in-out;
+    @supports not (content-visibility: auto) {
+      .exercise-card:nth-child(n + 7) {
+        contain: layout style paint;
+      }
     }
 
+    @media (prefers-reduced-motion: no-preference) {
+      .exercise-card {
+        transition: transform 0.2s var(--ease-spring), border-color 0.18s var(--ease-fast);
+      }
+      .exercise-card:hover {
+        transform: translate3d(0, -3px, 0);
+      }
+      @keyframes prPulse {
+        0%, 100% { transform: scale3d(1, 1, 1); opacity: 1; }
+        50% { transform: scale3d(1.018, 1.018, 1); opacity: 0.96; }
+      }
+      .pr-animate {
+        animation: prPulse 0.45s var(--ease-spring);
+      }
+    }
+
+    /* Ergonomic stepper buttons for gym gloves / touch screens */
+    .step-btn {
+      min-width: 34px;
+      height: 38px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: background-color 0.14s var(--ease-fast), color 0.14s var(--ease-fast);
+    }
+    @media (pointer: coarse) {
+      .step-btn { min-width: 38px; height: 42px; }
+      .step-input { height: 42px; }
+    }
+
+    /* =====================================================================
+       MOBILE & Z FOLD8 ULTRA COVER / INNER TUNING
+       ===================================================================== */
+    .mobile-bottom-nav {
+      display: block;
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 40;
+      border-top: 1px solid var(--border-col);
+      padding-top: 0.35rem;
+      padding-bottom: max(0.45rem, env(safe-area-inset-bottom, 0px));
+      padding-left: max(0.5rem, env(safe-area-inset-left, 0px));
+      padding-right: max(0.5rem, env(safe-area-inset-right, 0px));
+      transform: translateZ(0);
+    }
+    @media (min-width: 860px) {
+      .mobile-bottom-nav { display: none; }
+    }
+
+    .mobile-nav-btn {
+      min-height: var(--target-size);
+    }
+
+    /* Z Fold Inner Portrait / Tablet (<= 859px) */
+    @media (max-width: 859px) {
+      .top-header-wrap {
+        width: calc(100% - 1rem);
+      }
+      .top-header {
+        border-radius: 20px;
+        padding: 0.42rem 0.55rem;
+      }
+    }
+
+    /* Smartphone & Z Fold8 Ultra Cover Display (<= 600px) */
+    @media (max-width: 600px) {
+      .top-header-wrap {
+        width: calc(100% - 0.8rem);
+      }
+      .top-header {
+        border-radius: 16px;
+        padding: 0.38rem 0.48rem;
+        gap: 0.35rem;
+      }
+      .brand-logo-btn,
+      .brand-logo-svg {
+        width: 34px;
+        height: 34px;
+      }
+      .header-pill-btn {
+        padding: 0.34rem 0.56rem;
+        font-size: 0.7rem;
+        min-height: 36px;
+        gap: 0.28rem;
+      }
+      .main-workspace {
+        padding: 0.72rem 0.5rem calc(5.5rem + env(safe-area-inset-bottom, 0px));
+      }
+      .muscle-pill {
+        padding: 0.36rem 0.58rem;
+        font-size: 0.69rem;
+        min-height: 34px;
+      }
+      .equip-filter-bar {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        width: 100%;
+      }
+      .equip-pill {
+        padding: 0.4rem 0.25rem;
+        font-size: 0.69rem;
+        min-width: 0;
+      }
+    }
+
+    /* Ultra-narrow cover display (<= 380px) */
+    @media (max-width: 380px) {
+      #syncBadge { display: none; }
+      .header-pill-btn { padding: 0.32rem 0.46rem; }
+    }
+
+    /* Forced Colors (Windows High Contrast) accessibility */
     @media (forced-colors: active) {
-      .t-border, .t-border-strong, .t-accent-border, .t-input-border {
+      .t-border, .t-border-strong, .t-accent-border, .t-input-border, .top-header, .header-pill-btn, .muscle-pill, .equip-pill {
         border-color: CanvasText;
       }
-      .t-accent-bg {
-        background-color: Highlight;
+      .t-accent-bg, .pro-chip {
+        background: Highlight;
         color: HighlightText;
+        border: 1px solid HighlightText;
+      }
+      .brand-wordmark {
+        background: none;
+        -webkit-text-fill-color: CanvasText;
+        color: CanvasText;
       }
     }
 
@@ -257,164 +690,109 @@
     input[type=number] { -moz-appearance: textfield; }
   </style>
 </head>
-<body class="min-h-screen flex flex-col pb-24 md:pb-12">
+<body class="flex flex-col">
+
+  <!-- GPU-ACCELERATED FIXED AMBIENT BACKGROUND LAYER -->
+  <div class="bg-canvas" aria-hidden="true"></div>
 
   <!-- ===================================================================== -->
-  <!-- TOP NAVBAR CON NUOVO LOGO FORGED-PRO, SELETTORE 4 TEMI, TIMER & CLOUD -->
+  <!-- FLOATING CAPSULE HEADER — CYBERPUNK NEON LOGO, 3 TEMI, TIMER & CLOUD  -->
   <!-- ===================================================================== -->
-  <header class="sticky top-0 z-40 t-glass border-b t-border pwa-safe-top">
-    <!-- Subtle Top Accent Line -->
-    <div class="h-[2px] w-full bg-gradient-to-r from-transparent via-[var(--accent)] to-transparent opacity-80"></div>
-
-    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 sm:py-3 flex items-center justify-between gap-2 sm:gap-3">
-      <!-- Brand + Bespoke Logo -->
-      <div class="flex items-center gap-2.5 sm:gap-3.5 min-w-0 flex-1 md:flex-initial">
-        <div class="relative group cursor-pointer shrink-0" onclick="switchMainTab('catalog')" title="IronLog Pro — Home">
-          <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl t-bg-elevated border-2 t-accent-border brand-emblem flex items-center justify-center overflow-hidden transition-transform group-hover:scale-105">
-            <!-- Custom SVG Emblem: Hexagonal Crest + Olympic Barbell + Volt Pulse -->
-            <svg class="w-8 h-8 sm:w-10 sm:h-10" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <!-- Outer Shield / Hex Frame -->
-              <path d="M24 3L42 11.5V26.5C42 36.2 34.2 42.6 24 45C13.8 42.6 6 36.2 6 26.5V11.5L24 3Z" fill="var(--bg-950)" stroke="var(--accent)" stroke-width="2" stroke-linejoin="round"/>
-              <!-- Inner Geometric Grid Accent -->
-              <path d="M24 7L38 13.6V25.8C38 33.2 31.8 38.4 24 40.5C16.2 38.4 10 33.2 10 25.8V13.6L24 7Z" fill="var(--accent-soft)"/>
-              <!-- Barbell Central Shaft -->
-              <line x1="8" y1="24" x2="40" y2="24" stroke="var(--text-main)" stroke-width="2.8" stroke-linecap="round"/>
-              <!-- Left Olympic Plates -->
-              <rect x="10.5" y="15" width="3.5" height="18" rx="1.2" fill="var(--accent)"/>
-              <rect x="15" y="17.5" width="2.8" height="13" rx="1" fill="var(--text-main)"/>
-              <!-- Right Olympic Plates -->
-              <rect x="34" y="15" width="3.5" height="18" rx="1.2" fill="var(--accent)"/>
-              <rect x="30.2" y="17.5" width="2.8" height="13" rx="1" fill="var(--text-main)"/>
-              <!-- Central Power Bolt / Pulse -->
-              <path d="M25.8 12L19.5 24.2H24.6L22.2 36L29.5 22.8H24.2L25.8 12Z" fill="var(--accent)" stroke="var(--bg-950)" stroke-width="1" stroke-linejoin="round"/>
-            </svg>
-          </div>
-          <span class="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 rounded-full t-accent-bg border-2 border-[var(--bg-950)] flex items-center justify-center text-[7px] font-black">⚡</span>
-        </div>
+  <div class="top-header-wrap">
+    <header class="top-header t-glass">
+      <!-- Brand + Bespoke Cyberpunk Neon Hex Barbell Logo -->
+      <div class="flex items-center gap-2 sm:gap-3 min-w-0 flex-1 lg:flex-initial">
+        <button type="button" class="brand-logo-btn" onclick="switchMainTab('catalog')" title="IronLog Pro — Torna al Catalogo" aria-label="IronLog Pro — Torna al Catalogo">
+          <svg class="brand-logo-svg" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <linearGradient id="ironCyberGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="var(--logo-c1)"/>
+                <stop offset="52%" stop-color="var(--logo-c2)"/>
+                <stop offset="100%" stop-color="var(--logo-c3)"/>
+              </linearGradient>
+              <linearGradient id="ironInnerGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="var(--logo-c1)" stop-opacity="0.24"/>
+                <stop offset="100%" stop-color="var(--logo-c3)" stop-opacity="0.06"/>
+              </linearGradient>
+            </defs>
+            <!-- Outer Cyberpunk Hex Frame -->
+            <polygon points="32,3 57,17.5 57,46.5 32,61 7,46.5 7,17.5" fill="#070b14" stroke="url(#ironCyberGrad)" stroke-width="2.6"/>
+            <!-- Inner Neon Chamber -->
+            <polygon points="32,9 51.5,20.5 51.5,43.5 32,55 12.5,43.5 12.5,20.5" fill="url(#ironInnerGrad)" stroke="url(#ironCyberGrad)" stroke-opacity="0.38" stroke-width="1"/>
+            <!-- Vertical Cyber Ticks -->
+            <path d="M32 3V9M32 55V61" stroke="url(#ironCyberGrad)" stroke-width="1.8" stroke-opacity="0.75"/>
+            <!-- Olympic Barbell Shaft -->
+            <line x1="13" y1="32" x2="51" y2="32" stroke="#f8fafc" stroke-width="2.8" stroke-linecap="square"/>
+            <!-- Cyber Hex Plates -->
+            <polygon points="16.5,21.5 20.5,21.5 20.5,42.5 16.5,42.5 15,40.5 15,23.5" fill="url(#ironCyberGrad)"/>
+            <rect x="22" y="24.5" width="3" height="15" rx="0.8" fill="#e2e8f0"/>
+            <polygon points="43.5,21.5 47.5,21.5 49,23.5 49,40.5 47.5,42.5 43.5,42.5" fill="url(#ironCyberGrad)"/>
+            <rect x="39" y="24.5" width="3" height="15" rx="0.8" fill="#e2e8f0"/>
+            <!-- Central Neon Volt Bolt -->
+            <path d="M34.5 16.5L26 32.5H32.5L29.5 47.5L38.5 31H31.8L34.5 16.5Z" fill="url(#ironCyberGrad)" stroke="#070b14" stroke-width="1.3" stroke-linejoin="round"/>
+            <!-- Micro Circuit Nodes -->
+            <circle cx="48.5" cy="16.5" r="2.1" fill="var(--logo-c1)"/>
+            <circle cx="15.5" cy="47.5" r="1.9" fill="var(--logo-c3)"/>
+          </svg>
+        </button>
 
         <div class="min-w-0">
-          <div class="flex items-center gap-1.5 sm:gap-2 min-w-0">
-            <h1 class="text-base sm:text-2xl font-extrabold tracking-tight font-display uppercase leading-none flex items-center gap-1 sm:gap-1.5 shrink-0">
-              <span>IRON<span class="t-accent-text">LOG</span></span>
-              <span class="text-[9px] sm:text-[11px] px-1.5 py-0.5 rounded-md t-accent-bg font-mono-num font-extrabold tracking-wider uppercase shadow-sm">PRO</span>
+          <div class="flex items-center gap-1.5 min-w-0">
+            <h1 class="text-sm sm:text-lg font-extrabold font-display uppercase leading-none flex items-center gap-1.5 shrink-0">
+              <span class="brand-wordmark">IRONLOG</span>
+              <span class="pro-chip text-[9px] sm:text-[10px] px-1.5 py-0.5 rounded-full font-mono-num font-extrabold tracking-wider uppercase">PRO</span>
             </h1>
-            <span id="syncBadge" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold t-bg-elevated t-text-sub border t-border min-w-0 max-w-[96px] sm:max-w-none">
-              <span id="syncDot" class="w-1.5 h-1.5 rounded-full bg-slate-400 shrink-0"></span>
+            <span id="syncBadge" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold t-bg-base t-text-sub border t-border min-w-0 max-w-[92px] sm:max-w-[140px]">
+              <span id="syncDot" class="w-1.5 h-1.5 rounded-full bg-slate-400 shrink-0" aria-hidden="true"></span>
               <span id="syncText" class="truncate">Locale</span>
             </span>
           </div>
-          <div class="flex items-center gap-2 mt-1">
-            <p class="text-[11px] t-text-muted hidden sm:flex items-center gap-1.5 font-medium">
-              <span class="inline-block w-1.5 h-1.5 rounded-full t-accent-bg"></span>
-              <span>Atlante Biomeccanico 88+ Esercizi • Calcolo 1RM • Cloud Sync</span>
-            </p>
-          </div>
+          <p class="text-[11px] t-text-muted hidden xl:block leading-tight mt-0.5">
+            Atlante Biomeccanico 88+ Esercizi &bull; 1RM &bull; Cloud Sync
+          </p>
         </div>
       </div>
 
-      <!-- Desktop Navigation Tabs -->
-      <div class="hidden md:flex items-center t-bg-base p-1.5 rounded-2xl border t-border shadow-inner shrink-0">
-        <button id="tabCatalogBtn" onclick="switchMainTab('catalog')" class="px-4 py-2 rounded-xl text-xs font-bold transition-all t-accent-bg shadow flex items-center gap-1.5">
-          <span>🏋️</span>
-          <span>Catalogo & Massimali</span>
+      <!-- Desktop / Z Fold Unfolded Navigation Tabs -->
+      <nav class="desktop-nav-tabs items-center t-bg-base p-1 rounded-full border t-border shrink-0" aria-label="Sezioni principali">
+        <button id="tabCatalogBtn" type="button" onclick="switchMainTab('catalog')" class="px-4 py-1.5 rounded-full text-xs font-bold transition-colors t-accent-bg flex items-center gap-1.5">
+          <span aria-hidden="true">🏋️</span>
+          <span>Catalogo &amp; Massimali</span>
         </button>
-        <button id="tabPlannerBtn" onclick="switchMainTab('planner')" class="px-4 py-2 rounded-xl text-xs font-bold transition-all t-text-muted hover:t-text-main flex items-center gap-1.5">
-          <span>📅</span>
-          <span>Schede & Consigli</span>
+        <button id="tabPlannerBtn" type="button" onclick="switchMainTab('planner')" class="px-4 py-1.5 rounded-full text-xs font-bold transition-colors t-text-muted hover:t-text-main flex items-center gap-1.5">
+          <span aria-hidden="true">📅</span>
+          <span>Schede &amp; Consigli</span>
         </button>
-      </div>
+      </nav>
 
-      <!-- Right Controls: Theme Picker, Timer Toggle, Add Ex, Auth -->
-      <div class="flex items-center gap-1.5 sm:gap-2 relative shrink-0">
-
-        <!-- Theme Picker Button & Popover -->
-        <div class="relative">
-          <button id="themeMenuBtn" onclick="toggleThemePopover(event)" title="Cambia Tema Grafico (4 Temi)" class="inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3 py-2 rounded-xl text-xs font-bold t-bg-elevated border t-border hover:t-border-strong transition">
-            <span id="activeThemeIcon" class="text-sm">🟢</span>
-            <span class="hidden lg:inline" id="activeThemeName">Apex Lime</span>
-            <svg class="w-3.5 h-3.5 opacity-70" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
-          </button>
-
-          <!-- Dropdown Selettore 4 Temi -->
-          <div id="themePopover" onclick="event.stopPropagation()" class="hidden absolute right-0 mt-2.5 w-72 max-w-[calc(100vw-1.5rem)] rounded-2xl t-bg-card border t-border-strong p-2.5 shadow-2xl z-50 space-y-1.5">
-            <div class="px-2.5 py-1 flex items-center justify-between">
-              <span class="text-[10px] font-extrabold uppercase tracking-wider t-text-muted">Seleziona Tema Visivo</span>
-              <span class="text-[9px] font-mono-num px-1.5 py-0.5 rounded t-accent-soft font-bold">4 Temi</span>
-            </div>
-
-            <!-- Tema 1 (NUOVO): Apex Noir & Lime -->
-            <button onclick="setAppTheme('apex')" id="themeOpt_apex" class="w-full flex items-center justify-between p-2.5 rounded-xl text-left transition hover:opacity-95">
-              <div class="flex items-center gap-2.5">
-                <span class="w-8 h-8 rounded-xl bg-[#050607] border-2 border-[#b8ff01] flex items-center justify-center text-sm shadow-sm">🟢</span>
-                <div>
-                  <div class="text-xs font-extrabold t-text-main flex items-center gap-1.5">
-                    <span>Apex Noir & Lime</span>
-                    <span class="text-[9px] px-1.5 py-0.2 rounded bg-[#b8ff01] text-black font-black uppercase">New</span>
-                  </div>
-                  <div class="text-[10px] t-text-muted">Nero Carbonio & Volt Lime Pro</div>
-                </div>
-              </div>
-              <span class="w-3.5 h-3.5 rounded-full bg-[#b8ff01] ring-2 ring-[#b8ff01]/30"></span>
-            </button>
-
-            <!-- Tema 2: Iron Classic -->
-            <button onclick="setAppTheme('iron')" id="themeOpt_iron" class="w-full flex items-center justify-between p-2.5 rounded-xl text-left transition hover:opacity-95">
-              <div class="flex items-center gap-2.5">
-                <span class="w-8 h-8 rounded-xl bg-[#0f131c] border-2 border-orange-500 flex items-center justify-center text-sm">🔥</span>
-                <div>
-                  <div class="text-xs font-bold t-text-main">Iron Classic</div>
-                  <div class="text-[10px] t-text-muted">Dark Slate & Arancio</div>
-                </div>
-              </div>
-              <span class="w-3.5 h-3.5 rounded-full bg-orange-500"></span>
-            </button>
-
-            <!-- Tema 3: OLED Cyber Lime -->
-            <button onclick="setAppTheme('cyber')" id="themeOpt_cyber" class="w-full flex items-center justify-between p-2.5 rounded-xl text-left transition hover:opacity-95">
-              <div class="flex items-center gap-2.5">
-                <span class="w-8 h-8 rounded-xl bg-black border-2 border-lime-400 flex items-center justify-center text-sm">⚡</span>
-                <div>
-                  <div class="text-xs font-bold t-text-main">OLED Cyber Lime</div>
-                  <div class="text-[10px] t-text-muted">Nero Assoluto & Verde Acido</div>
-                </div>
-              </div>
-              <span class="w-3.5 h-3.5 rounded-full bg-lime-400"></span>
-            </button>
-
-            <!-- Tema 4: Arctic Daylight -->
-            <button onclick="setAppTheme('light')" id="themeOpt_light" class="w-full flex items-center justify-between p-2.5 rounded-xl text-left transition hover:opacity-95">
-              <div class="flex items-center gap-2.5">
-                <span class="w-8 h-8 rounded-xl bg-slate-100 border-2 border-blue-600 flex items-center justify-center text-sm">☀️</span>
-                <div>
-                  <div class="text-xs font-bold t-text-main">Arctic Daylight</div>
-                  <div class="text-[10px] t-text-muted">Chiaro Sportivo & Blu</div>
-                </div>
-              </div>
-              <span class="w-3.5 h-3.5 rounded-full bg-blue-600"></span>
-            </button>
-          </div>
-        </div>
+      <!-- Right Controls: 1-Tap 3-Theme Switcher, Timer, Install, + New, Google Auth -->
+      <div class="flex items-center gap-1.5 shrink-0">
+        <!-- 1-Tap Theme Switcher (Obsidian -> Aurora -> OLED Black) -->
+        <button id="themeCycleBtn" type="button" onclick="cycleTheme()" title="Cambia Tema (Obsidian / Aurora / OLED Black)" aria-label="Cambia tema grafico" class="header-pill-btn">
+          <span class="theme-swatch-dot" aria-hidden="true"></span>
+          <span id="activeThemeName">Obsidian</span>
+        </button>
 
         <!-- Timer Rapido Button -->
-        <button onclick="toggleTimerDrawer()" title="Timer di Recupero" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl text-xs font-bold t-bg-elevated border t-border hover:t-border-strong transition">
-          <span>⏱️</span>
+        <button type="button" onclick="toggleTimerDrawer()" title="Timer di Recupero" aria-label="Apri timer di recupero" class="header-pill-btn">
+          <span aria-hidden="true">⏱️</span>
           <span id="navTimerDisplay" class="font-mono-num hidden sm:inline">Timer</span>
         </button>
 
         <!-- Installa PWA Button (mostrato solo se installabile) -->
-        <button id="installAppBtn" type="button" hidden title="Installa come App Fullscreen" class="inline-flex items-center gap-1 px-2.5 sm:px-3 py-2 rounded-xl text-xs font-extrabold t-accent-bg shadow-sm transition">
-          <span>📲</span>
+        <button id="installAppBtn" type="button" hidden title="Installa come App Fullscreen" aria-label="Installa app" class="header-pill-btn t-accent-bg border-0">
+          <span aria-hidden="true">📲</span>
           <span class="hidden sm:inline">Installa</span>
         </button>
 
-        <!-- + Nuovo Esercizio (Desktop) -->
-        <button onclick="openAddExerciseModal()" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-extrabold t-accent-soft border t-accent-border hover:t-accent-bg transition">
+        <!-- + Nuovo Esercizio (Desktop / Z Fold Unfolded) -->
+        <button type="button" onclick="openAddExerciseModal()" class="hidden md:inline-flex header-pill-btn t-accent-soft t-accent-border font-bold">
           <span>+ Esercizio</span>
         </button>
 
         <!-- Google Login / User Profile -->
-        <button id="googleLoginBtn" onclick="loginWithGoogle()" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl text-xs font-bold bg-white text-slate-900 hover:bg-slate-100 border border-slate-300 transition shadow-sm">
-          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24">
+        <button id="googleLoginBtn" type="button" onclick="loginWithGoogle()" aria-label="Accedi con Google" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3.5 py-1.5 min-h-[36px] rounded-full text-xs font-bold bg-white text-slate-900 hover:bg-slate-100 border border-white/25 transition shadow-sm cursor-pointer">
+          <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
             <path fill="#EA4335" d="M12 5c1.6 0 3 .6 4.1 1.7l3.1-3.1C17.3 1.8 14.8 1 12 1 7.4 1 3.5 3.6 1.6 7.4l3.7 2.8C6.2 7.2 8.9 5 12 5z"/>
             <path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5c-.3 1.5-1.1 2.8-2.4 3.6l3.7 2.9c2.2-2 3.7-5 3.7-8.7z"/>
             <path fill="#FBBC05" d="M5.3 14.8c-.2-.8-.4-1.6-.4-2.5s.2-1.7.4-2.5L1.6 7C.6 9 0 11.2 0 13.5s.6 4.5 1.6 6.5l3.7-2.9z"/>
@@ -423,136 +801,138 @@
           <span class="hidden sm:inline">Accedi</span>
         </button>
 
-        <div id="userProfileBox" class="hidden items-center gap-1.5 sm:gap-2 t-bg-elevated border t-border px-2 sm:px-2.5 py-1.5 rounded-xl">
-          <img id="userAvatar" src="" alt="Avatar" class="w-6 h-6 rounded-full border t-accent-border shrink-0" />
-          <span id="userName" class="text-xs font-semibold t-text-main max-w-[90px] truncate hidden sm:inline">Utente</span>
-          <button onclick="logoutGoogle()" title="Esci" class="text-[11px] t-text-muted hover:text-red-500 font-bold px-1">Esci</button>
+        <div id="userProfileBox" class="hidden items-center gap-1.5 t-bg-base border t-border px-2 py-1 rounded-full min-h-[36px]">
+          <img id="userAvatar" src="" alt="Avatar utente" class="w-6 h-6 rounded-full border t-accent-border shrink-0" />
+          <span id="userName" class="text-xs font-semibold t-text-main max-w-[85px] truncate hidden md:inline">Utente</span>
+          <button type="button" onclick="logoutGoogle()" title="Esci" aria-label="Esci dall'account Google" class="text-[11px] t-text-muted hover:text-rose-400 font-bold px-1.5 cursor-pointer">Esci</button>
         </div>
       </div>
-    </div>
-  </header>
+    </header>
+  </div>
 
   <!-- ===================================================================== -->
-  <!-- MAIN CONTAINER (BENTO GRID & ATLANTE BIOMECCANICO)                    -->
+  <!-- MAIN WORKSPACE (BENTO GRID & ATLANTE BIOMECCANICO)                    -->
   <!-- ===================================================================== -->
-  <main class="flex-1 max-w-7xl w-full min-w-0 mx-auto px-3 sm:px-6 py-4 sm:py-5">
+  <main class="main-workspace">
 
     <!-- BENTO STATS SUMMARY BAR -->
-    <section class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3.5 mb-5 sm:mb-6">
+    <section class="stats-bento-grid mb-4 sm:mb-5" aria-label="Statistiche rapide">
       <div class="t-bg-card border t-border rounded-2xl p-3 sm:p-4 flex items-center justify-between gap-2 relative overflow-hidden min-w-0">
-        <div class="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-[var(--accent)]/60 to-transparent"></div>
+        <div class="absolute inset-x-0 top-0 h-[2px] opacity-80" style="background: var(--accent-gradient);"></div>
         <div class="min-w-0">
-          <span class="text-[10px] uppercase tracking-wider t-text-muted font-extrabold block truncate">Esercizi in Catalogo</span>
-          <div id="statTotalExercises" class="text-2xl sm:text-3xl font-extrabold t-text-main font-mono-num mt-0.5">88</div>
+          <span class="text-[10px] uppercase tracking-wider t-text-muted font-bold block leading-tight">Esercizi</span>
+          <div id="statTotalExercises" class="text-2xl sm:text-3xl font-extrabold t-text-main font-mono-num mt-0.5 leading-tight">88</div>
         </div>
-        <span class="w-9 h-9 sm:w-11 sm:h-11 shrink-0 rounded-xl t-bg-elevated border t-border flex items-center justify-center text-base sm:text-lg">🏋️</span>
+        <span class="w-9 h-9 sm:w-10 sm:h-10 shrink-0 rounded-xl t-bg-base border t-border flex items-center justify-center text-base sm:text-lg" aria-hidden="true">🏋️</span>
       </div>
 
-      <div class="t-bg-card border t-border rounded-2xl p-3 sm:p-4 flex items-center justify-between gap-2 cursor-pointer hover:t-border-strong transition relative overflow-hidden min-w-0" onclick="toggleOnlyRecordedFilter()">
-        <div class="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-[var(--accent)] to-transparent"></div>
+      <button type="button" class="text-left t-bg-card border t-border rounded-2xl p-3 sm:p-4 flex items-center justify-between gap-2 cursor-pointer hover:t-border-strong transition relative overflow-hidden min-w-0" onclick="toggleOnlyRecordedFilter()">
+        <div class="absolute inset-x-0 top-0 h-[2px]" style="background: var(--accent-gradient);"></div>
         <div class="min-w-0">
-          <span class="text-[10px] uppercase tracking-wider t-text-muted font-extrabold block truncate">I Miei Massimali</span>
-          <div class="flex items-baseline gap-1.5 sm:gap-2 mt-0.5">
-            <span id="statRecorded" class="text-2xl sm:text-3xl font-extrabold t-accent-text font-mono-num">0</span>
-            <span class="text-[9px] sm:text-[10px] t-accent-soft px-1.5 py-0.5 rounded font-bold whitespace-nowrap">Filtra PR</span>
+          <span class="text-[10px] uppercase tracking-wider t-text-muted font-bold block leading-tight">Massimali</span>
+          <div class="flex items-baseline gap-1.5 mt-0.5 flex-wrap">
+            <span id="statRecorded" class="text-2xl sm:text-3xl font-extrabold t-accent-text font-mono-num leading-tight">0</span>
+            <span class="text-[9px] sm:text-[10px] t-accent-soft px-1.5 py-0.5 rounded-full font-bold whitespace-nowrap">Filtra PR</span>
           </div>
         </div>
-        <span class="w-9 h-9 sm:w-11 sm:h-11 shrink-0 rounded-xl t-accent-soft border t-accent-border flex items-center justify-center text-base sm:text-lg">🏆</span>
-      </div>
+        <span class="w-9 h-9 sm:w-10 sm:h-10 shrink-0 rounded-xl t-accent-soft border t-accent-border flex items-center justify-center text-base sm:text-lg" aria-hidden="true">🏆</span>
+      </button>
 
       <div class="t-bg-card border t-border rounded-2xl p-3 sm:p-4 flex items-center justify-between gap-2 relative overflow-hidden min-w-0">
-        <div class="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-emerald-400/70 to-transparent"></div>
+        <div class="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-emerald-400/80 to-transparent"></div>
         <div class="min-w-0 pr-1">
-          <span class="text-[10px] uppercase tracking-wider t-text-muted font-extrabold block truncate">Miglior 1RM Stimato</span>
-          <div id="statBest1RM" class="text-sm sm:text-lg font-extrabold text-emerald-400 font-mono-num mt-1 truncate">—</div>
+          <span class="text-[10px] uppercase tracking-wider t-text-muted font-bold block leading-tight">Miglior 1RM</span>
+          <div id="statBest1RM" class="text-sm sm:text-base font-extrabold text-emerald-400 font-mono-num mt-1 leading-snug break-words">—</div>
         </div>
-        <span class="w-9 h-9 sm:w-11 sm:h-11 shrink-0 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 flex items-center justify-center text-base sm:text-lg">📈</span>
+        <span class="w-9 h-9 sm:w-10 sm:h-10 shrink-0 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 flex items-center justify-center text-base sm:text-lg" aria-hidden="true">📈</span>
       </div>
 
-      <div class="t-bg-card border t-border rounded-2xl p-3 sm:p-4 flex items-center justify-between gap-2 cursor-pointer hover:t-border-strong transition relative overflow-hidden min-w-0" onclick="switchMainTab('planner')">
-        <div class="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-sky-400/70 to-transparent"></div>
+      <button type="button" class="text-left t-bg-card border t-border rounded-2xl p-3 sm:p-4 flex items-center justify-between gap-2 cursor-pointer hover:t-border-strong transition relative overflow-hidden min-w-0" onclick="switchMainTab('planner')">
+        <div class="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-sky-400/80 to-transparent"></div>
         <div class="min-w-0 pr-1">
-          <span class="text-[10px] uppercase tracking-wider t-text-muted font-extrabold block truncate">Programma Attivo</span>
-          <div id="statActivePlan" class="text-xs sm:text-sm font-extrabold t-text-main mt-1.5 truncate">Split 3 Giorni (Default)</div>
+          <span class="text-[10px] uppercase tracking-wider t-text-muted font-bold block leading-tight">Programma</span>
+          <div id="statActivePlan" class="text-xs sm:text-sm font-bold t-text-main mt-1 leading-snug break-words">Split 3 Giorni</div>
         </div>
-        <span class="w-9 h-9 sm:w-11 sm:h-11 shrink-0 rounded-xl t-bg-elevated border t-border flex items-center justify-center text-base sm:text-lg">📅</span>
-      </div>
+        <span class="w-9 h-9 sm:w-10 sm:h-10 shrink-0 rounded-xl t-bg-base border t-border flex items-center justify-center text-base sm:text-lg" aria-hidden="true">📅</span>
+      </button>
     </section>
+
     <!-- =================================================================== -->
     <!-- TAB 1: CATALOGO ESERCIZI & MASSIMALI                                -->
     <!-- =================================================================== -->
-    <section id="viewCatalog" class="space-y-4 min-w-0">
-      <!-- Muscle Group Pills -->
-      <div class="flex items-center gap-2 overflow-x-auto pb-1.5 w-full max-w-full min-w-0 overscroll-x-contain" id="muscleFilterBar"></div>
+    <section id="viewCatalog" class="space-y-3.5 sm:space-y-4 min-w-0">
+      <!-- Muscle Group Pills (Clean wrapping — ZERO horizontal scroll) -->
+      <div class="muscle-filter-bar" id="muscleFilterBar" role="group" aria-label="Filtra per gruppo muscolare"></div>
 
       <!-- Search, Recorded Toggle & Equipment Filter -->
-      <div class="flex flex-col lg:flex-row gap-3 items-stretch lg:items-center justify-between t-bg-card p-3 sm:p-3.5 rounded-2xl border t-border min-w-0">
-        <div class="flex items-center gap-2 sm:gap-2.5 flex-1 min-w-0">
+      <div class="flex flex-col xl:flex-row gap-2.5 sm:gap-3 items-stretch xl:items-center justify-between t-bg-card p-2.5 sm:p-3 rounded-2xl border t-border min-w-0">
+        <div class="flex items-center gap-2 flex-1 min-w-0">
           <div class="relative flex-1 min-w-0">
             <input
               id="searchInput"
               type="text"
               oninput="renderCatalog()"
-              placeholder="Cerca esercizio o macchinario..."
+              placeholder="Cerca esercizio, muscolo o macchinario..."
+              aria-label="Cerca esercizio o macchinario"
               class="w-full min-w-0 t-bg-base border t-input-border rounded-xl pl-9 pr-8 py-2.5 text-xs sm:text-sm t-text-main placeholder-slate-400 focus:outline-none focus:t-accent-border transition"
             />
-            <span class="absolute left-3 top-2.5 t-text-muted text-sm">🔍</span>
-            <button onclick="clearSearch()" id="clearSearchBtn" class="hidden absolute right-2.5 top-2.5 text-xs t-text-muted hover:t-text-main">✕</button>
+            <span class="absolute left-3 top-2.5 t-text-muted text-sm pointer-events-none" aria-hidden="true">🔍</span>
+            <button type="button" onclick="clearSearch()" id="clearSearchBtn" aria-label="Cancella ricerca" class="hidden absolute right-2 top-1/2 -translate-y-1/2 w-7 h-7 rounded-lg text-xs t-text-muted hover:t-text-main flex items-center justify-center cursor-pointer">✕</button>
           </div>
 
           <!-- Toggle Rapido "Solo con carico" -->
-          <button id="onlyRecordedBtn" onclick="toggleOnlyRecordedFilter()" class="shrink-0 px-3 sm:px-3.5 py-2.5 rounded-xl text-xs font-bold border t-input-border t-bg-base t-text-muted hover:t-text-main transition flex items-center gap-1.5">
-            <span>🏆</span>
+          <button id="onlyRecordedBtn" type="button" onclick="toggleOnlyRecordedFilter()" class="shrink-0 px-3 sm:px-3.5 min-h-[40px] rounded-xl text-xs font-bold border t-input-border t-bg-base t-text-muted hover:t-text-main transition flex items-center gap-1.5 cursor-pointer">
+            <span aria-hidden="true">🏆</span>
             <span class="hidden sm:inline">Solo Registrati</span>
           </button>
         </div>
 
-        <div class="flex items-center gap-1.5 overflow-x-auto pb-0.5 lg:pb-0 w-full lg:w-auto max-w-full min-w-0 overscroll-x-contain" id="equipFilterBar"></div>
+        <div class="equip-filter-bar" id="equipFilterBar" role="group" aria-label="Filtra per attrezzo"></div>
       </div>
 
-      <!-- Exercise Cards Bento Grid -->
-      <div id="catalogGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-4 min-w-0"></div>
+      <!-- Exercise Cards Bento Grid (Container-Query Driven) -->
+      <div id="catalogGrid" class="catalog-bento-grid"></div>
     </section>
 
     <!-- =================================================================== -->
     <!-- TAB 2: PIANIFICATORE SCHEDE & CONSIGLI                              -->
     <!-- =================================================================== -->
-    <section id="viewPlanner" class="hidden space-y-5 min-w-0">
+    <section id="viewPlanner" class="hidden space-y-4 sm:space-y-5 min-w-0">
       <!-- Mode Selector -->
       <div class="t-bg-card border t-border rounded-2xl p-4 sm:p-5">
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-          <div>
+        <div class="flex flex-wrap items-center justify-between gap-2.5 mb-4">
+          <div class="min-w-0">
             <h2 class="text-base sm:text-lg font-extrabold font-display uppercase tracking-wide t-text-main">Programma di Allenamento</h2>
-            <p class="text-xs t-text-muted">Clicca su 🔄 <b>Cambia</b> accanto a qualsiasi esercizio per scegliere una variante, oppure modifica i carichi in tempo reale.</p>
+            <p class="text-xs t-text-muted mt-0.5">Clicca su 🔄 <b>Cambia</b> accanto a qualsiasi esercizio per scegliere una variante, oppure modifica i carichi in tempo reale.</p>
           </div>
-          <button onclick="startRestTimer(90)" class="px-3.5 py-2 rounded-xl text-xs font-extrabold t-accent-soft border t-accent-border flex items-center gap-1.5 hover:t-accent-bg transition">
-            ⏱️ Avvia Recupero 90s
+          <button type="button" onclick="startRestTimer(90)" class="px-3.5 py-2 min-h-[38px] rounded-full text-xs font-bold t-accent-soft border t-accent-border flex items-center gap-1.5 hover:t-accent-bg transition cursor-pointer">
+            <span aria-hidden="true">⏱️</span> Avvia Recupero 90s
           </button>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
-          <button id="planBtn_split3" onclick="selectWorkoutPlan('split3')" class="text-left p-4 rounded-2xl border-2 transition-all t-accent-border t-accent-soft">
-            <div class="flex items-center justify-between mb-1">
-              <span class="text-[10px] font-extrabold uppercase tracking-wider t-accent-text">Opzione 1 • Default</span>
-              <span class="text-[10px] px-2 py-0.5 rounded-full t-accent-bg font-bold">3 Giorni</span>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+          <button type="button" id="planBtn_split3" onclick="selectWorkoutPlan('split3')" class="text-left p-4 rounded-2xl border-2 transition t-accent-border t-accent-soft cursor-pointer">
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <span class="text-[10px] font-extrabold uppercase tracking-wider t-accent-text">Opzione 1 &bull; Default</span>
+              <span class="text-[10px] px-2 py-0.5 rounded-full t-accent-bg font-bold shrink-0">3 Giorni</span>
             </div>
             <div class="font-bold t-text-main text-sm font-display uppercase">Il Tuo Split Classico 3 Giorni</div>
-            <p class="text-xs t-text-muted mt-1">G1: Petto + Bicipiti • G2: Gambe + Spalle • G3: Dorso + Tricipiti (+ Addome)</p>
+            <p class="text-xs t-text-muted mt-1">G1: Petto + Bicipiti &bull; G2: Gambe + Spalle &bull; G3: Dorso + Tricipiti (+ Addome)</p>
           </button>
 
-          <button id="planBtn_fullbody3" onclick="selectWorkoutPlan('fullbody3')" class="text-left p-4 rounded-2xl border-2 transition-all t-border t-bg-base">
-            <div class="flex items-center justify-between mb-1">
-              <span class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-400">Opzione 2 • Total Body</span>
-              <span class="text-[10px] px-2 py-0.5 rounded-full t-bg-elevated t-text-sub font-bold">3 Giorni A/B/C</span>
+          <button type="button" id="planBtn_fullbody3" onclick="selectWorkoutPlan('fullbody3')" class="text-left p-4 rounded-2xl border-2 transition t-border t-bg-base hover:t-border-strong cursor-pointer">
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <span class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-400">Opzione 2 &bull; Total Body</span>
+              <span class="text-[10px] px-2 py-0.5 rounded-full t-bg-elevated t-text-sub font-bold shrink-0">3 Giorni A/B/C</span>
             </div>
             <div class="font-bold t-text-main text-sm font-display uppercase">Full Body 3 Giorni (con Variazioni)</div>
             <p class="text-xs t-text-muted mt-1">3 sedute Total Body diverse (A: Fondamentali, B: Manubri/Catena Post., C: Macchinari/Ipertrofia)</p>
           </button>
 
-          <button id="planBtn_custom" onclick="selectWorkoutPlan('custom')" class="text-left p-4 rounded-2xl border-2 transition-all t-border t-bg-base">
-            <div class="flex items-center justify-between mb-1">
-              <span class="text-[10px] font-extrabold uppercase tracking-wider text-sky-400">Opzione 3 • Generatore</span>
-              <span class="text-[10px] px-2 py-0.5 rounded-full t-bg-elevated t-text-sub font-bold">Su Misura</span>
+          <button type="button" id="planBtn_custom" onclick="selectWorkoutPlan('custom')" class="text-left p-4 rounded-2xl border-2 transition t-border t-bg-base hover:t-border-strong cursor-pointer">
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <span class="text-[10px] font-extrabold uppercase tracking-wider text-sky-400">Opzione 3 &bull; Generatore</span>
+              <span class="text-[10px] px-2 py-0.5 rounded-full t-bg-elevated t-text-sub font-bold shrink-0">Su Misura</span>
             </div>
             <div class="font-bold t-text-main text-sm font-display uppercase">Consigli per Gruppi Selezionati</div>
             <p class="text-xs t-text-muted mt-1">Scegli i muscoli da allenare oggi e ottieni la scheda completa per tutti i fasci muscolari.</p>
@@ -567,7 +947,7 @@
       </div>
 
       <!-- Workout Days Output -->
-      <div id="plannerDaysContainer" class="grid grid-cols-1 lg:grid-cols-3 gap-5"></div>
+      <div id="plannerDaysContainer" class="planner-days-grid"></div>
     </section>
 
   </main>
@@ -575,49 +955,49 @@
   <!-- ===================================================================== -->
   <!-- FLOATING REST TIMER DRAWER (60s / 90s / 120s / 180s)                  -->
   <!-- ===================================================================== -->
-  <div id="timerDrawer" class="fixed bottom-20 md:bottom-6 right-3 sm:right-4 z-40 hidden max-w-[calc(100vw-1.5rem)]">
-    <div class="t-bg-card border-2 t-accent-border rounded-2xl p-4 shadow-2xl w-72 max-w-full">
-      <div class="flex items-center justify-between mb-2">
-        <span class="text-[11px] font-extrabold uppercase tracking-wider t-accent-text flex items-center gap-1">
-          ⏱️ Timer Recupero Serie
+  <div id="timerDrawer" class="fixed bottom-20 md:bottom-6 right-3 sm:right-5 z-40 hidden max-w-[calc(100vw-1.5rem)]">
+    <div class="t-bg-card border t-accent-border rounded-2xl p-4 shadow-2xl w-72 max-w-full">
+      <div class="flex items-center justify-between mb-2.5">
+        <span class="text-[11px] font-extrabold uppercase tracking-wider t-accent-text flex items-center gap-1.5">
+          <span aria-hidden="true">⏱️</span> Timer Recupero Serie
         </span>
-        <button onclick="toggleTimerDrawer()" class="text-xs t-text-muted hover:t-text-main font-bold px-1.5">✕</button>
+        <button type="button" onclick="toggleTimerDrawer()" aria-label="Chiudi timer" class="w-7 h-7 rounded-lg t-bg-base text-xs t-text-muted hover:t-text-main font-bold flex items-center justify-center cursor-pointer">✕</button>
       </div>
       <div class="flex items-center justify-between t-bg-base border t-border rounded-xl px-3.5 py-2.5 mb-2.5">
         <div id="timerBigDisplay" class="text-3xl font-extrabold font-mono-num t-text-main">01:30</div>
         <div class="flex items-center gap-1.5">
-          <button onclick="pauseResumeTimer()" id="timerPlayPauseBtn" class="px-3 py-1.5 rounded-lg text-xs font-bold t-accent-bg">Avvia</button>
-          <button onclick="resetRestTimer()" class="px-2.5 py-1.5 rounded-lg text-xs font-bold t-bg-elevated t-text-sub">Reset</button>
+          <button type="button" onclick="pauseResumeTimer()" id="timerPlayPauseBtn" class="px-3 py-1.5 min-h-[34px] rounded-xl text-xs font-bold t-accent-bg cursor-pointer">Avvia</button>
+          <button type="button" onclick="resetRestTimer()" class="px-2.5 py-1.5 min-h-[34px] rounded-xl text-xs font-bold t-bg-elevated t-text-sub hover:t-text-main cursor-pointer">Reset</button>
         </div>
       </div>
       <div class="grid grid-cols-4 gap-1.5">
-        <button onclick="startRestTimer(60)" class="py-1.5 rounded-lg text-xs font-bold t-bg-elevated hover:t-accent-bg transition font-mono-num">60s</button>
-        <button onclick="startRestTimer(90)" class="py-1.5 rounded-lg text-xs font-bold t-bg-elevated hover:t-accent-bg transition font-mono-num">90s</button>
-        <button onclick="startRestTimer(120)" class="py-1.5 rounded-lg text-xs font-bold t-bg-elevated hover:t-accent-bg transition font-mono-num">120s</button>
-        <button onclick="startRestTimer(180)" class="py-1.5 rounded-lg text-xs font-bold t-bg-elevated hover:t-accent-bg transition font-mono-num">180s</button>
+        <button type="button" onclick="startRestTimer(60)" class="py-2 rounded-xl text-xs font-bold t-bg-elevated hover:t-accent-bg transition font-mono-num cursor-pointer">60s</button>
+        <button type="button" onclick="startRestTimer(90)" class="py-2 rounded-xl text-xs font-bold t-bg-elevated hover:t-accent-bg transition font-mono-num cursor-pointer">90s</button>
+        <button type="button" onclick="startRestTimer(120)" class="py-2 rounded-xl text-xs font-bold t-bg-elevated hover:t-accent-bg transition font-mono-num cursor-pointer">120s</button>
+        <button type="button" onclick="startRestTimer(180)" class="py-2 rounded-xl text-xs font-bold t-bg-elevated hover:t-accent-bg transition font-mono-num cursor-pointer">180s</button>
       </div>
     </div>
   </div>
 
   <!-- ===================================================================== -->
-  <!-- MOBILE BOTTOM NAVIGATION BAR (ERGONOMICA DA SALA PESI)                -->
+  <!-- MOBILE BOTTOM NAVIGATION BAR (ERGONOMICA DA SALA PESI & Z FOLD COVER) -->
   <!-- ===================================================================== -->
-  <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 t-glass border-t t-border px-2 py-1.5 pwa-safe-bottom">
-    <div class="grid grid-cols-4 gap-1 max-w-md mx-auto">
-      <button id="mobNavCatalog" onclick="switchMainTab('catalog')" class="flex flex-col items-center justify-center py-1.5 rounded-xl t-accent-soft font-bold">
-        <span class="text-base leading-none">🏋️</span>
+  <nav class="mobile-bottom-nav t-glass" aria-label="Navigazione mobile">
+    <div class="grid grid-cols-4 gap-1.5 max-w-md mx-auto">
+      <button type="button" id="mobNavCatalog" onclick="switchMainTab('catalog')" class="mobile-nav-btn flex flex-col items-center justify-center py-1 rounded-xl t-accent-soft font-bold cursor-pointer">
+        <span class="text-base leading-none" aria-hidden="true">🏋️</span>
         <span class="text-[10px] mt-1">Catalogo</span>
       </button>
-      <button id="mobNavPlanner" onclick="switchMainTab('planner')" class="flex flex-col items-center justify-center py-1.5 rounded-xl t-text-muted font-semibold">
-        <span class="text-base leading-none">📅</span>
+      <button type="button" id="mobNavPlanner" onclick="switchMainTab('planner')" class="mobile-nav-btn flex flex-col items-center justify-center py-1 rounded-xl t-text-muted font-semibold cursor-pointer">
+        <span class="text-base leading-none" aria-hidden="true">📅</span>
         <span class="text-[10px] mt-1">Schede</span>
       </button>
-      <button onclick="toggleTimerDrawer()" class="flex flex-col items-center justify-center py-1.5 rounded-xl t-text-muted font-semibold">
-        <span class="text-base leading-none">⏱️</span>
+      <button type="button" onclick="toggleTimerDrawer()" class="mobile-nav-btn flex flex-col items-center justify-center py-1 rounded-xl t-text-muted font-semibold cursor-pointer">
+        <span class="text-base leading-none" aria-hidden="true">⏱️</span>
         <span id="mobTimerLabel" class="text-[10px] mt-1 font-mono-num">Recupero</span>
       </button>
-      <button onclick="openAddExerciseModal()" class="flex flex-col items-center justify-center py-1.5 rounded-xl t-text-muted font-semibold">
-        <span class="text-base leading-none">➕</span>
+      <button type="button" onclick="openAddExerciseModal()" class="mobile-nav-btn flex flex-col items-center justify-center py-1 rounded-xl t-text-muted font-semibold cursor-pointer">
+        <span class="text-base leading-none" aria-hidden="true">➕</span>
         <span class="text-[10px] mt-1">Nuovo</span>
       </button>
     </div>
@@ -626,42 +1006,42 @@
   <!-- ===================================================================== -->
   <!-- MODALS: ZOOM SVG BIOMECCANICO, SWAP VARIANT & ADD CUSTOM EXERCISE     -->
   <!-- ===================================================================== -->
-  <div id="svgZoomModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-md p-4" onclick="closeSvgModal()">
-    <div class="t-bg-card border-2 t-border-strong rounded-2xl max-w-lg w-full p-5 shadow-2xl" onclick="event.stopPropagation()">
+  <div id="svgZoomModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-md p-3 sm:p-4" onclick="closeSvgModal()" role="dialog" aria-modal="true" aria-labelledby="zoomTitle">
+    <div class="t-bg-card border t-border-strong rounded-2xl max-w-lg w-full p-4 sm:p-5 shadow-2xl" onclick="event.stopPropagation()">
       <div class="flex items-start justify-between gap-3 mb-3">
-        <div>
-          <span id="zoomMuscleBadge" class="text-[11px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded t-accent-soft"></span>
+        <div class="min-w-0">
+          <span id="zoomMuscleBadge" class="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full t-accent-soft inline-block"></span>
           <h3 id="zoomTitle" class="text-lg sm:text-xl font-extrabold t-text-main font-display mt-1"></h3>
         </div>
-        <button onclick="closeSvgModal()" class="w-8 h-8 rounded-xl t-bg-elevated t-text-sub hover:t-accent-bg font-bold transition">✕</button>
+        <button type="button" onclick="closeSvgModal()" aria-label="Chiudi anteprima" class="w-9 h-9 shrink-0 rounded-xl t-bg-elevated t-text-sub hover:t-accent-bg font-bold transition flex items-center justify-center cursor-pointer">✕</button>
       </div>
-      <div id="zoomSvgContainer" class="w-full h-64 sm:h-72 t-svg-box rounded-2xl border t-border-strong flex items-center justify-center p-3 mb-3 shadow-inner"></div>
-      <div class="flex items-center justify-between text-[11px] t-text-muted mb-2 px-1">
-        <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full t-accent-bg inline-block"></span> Muscolo / Carico Attivo</span>
-        <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-emerald-400 inline-block"></span> Vettore di Spinta / Traiettoria</span>
+      <div id="zoomSvgContainer" class="w-full h-60 sm:h-72 t-svg-box rounded-2xl border t-border-strong flex items-center justify-center p-3 mb-3 shadow-inner"></div>
+      <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] t-text-muted mb-2.5 px-1">
+        <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full t-accent-bg inline-block" aria-hidden="true"></span> Muscolo / Carico Attivo</span>
+        <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-emerald-400 inline-block" aria-hidden="true"></span> Vettore di Spinta / Traiettoria</span>
       </div>
       <p id="zoomSubtarget" class="text-xs t-text-sub t-bg-base border t-border rounded-xl p-3"></p>
     </div>
   </div>
 
-  <div id="swapExModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-md p-4" onclick="closeSwapModal()">
-    <div class="t-bg-card border-2 t-border-strong rounded-2xl max-w-lg w-full p-5 shadow-2xl max-h-[85vh] flex flex-col" onclick="event.stopPropagation()">
-      <div class="flex items-center justify-between mb-3">
-        <div>
-          <span class="text-[11px] font-bold uppercase tracking-wider t-accent-text">Sostituisci Variante</span>
+  <div id="swapExModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-md p-3 sm:p-4" onclick="closeSwapModal()" role="dialog" aria-modal="true" aria-labelledby="swapModalTitle">
+    <div class="t-bg-card border t-border-strong rounded-2xl max-w-lg w-full p-4 sm:p-5 shadow-2xl max-h-[85dvh] flex flex-col" onclick="event.stopPropagation()">
+      <div class="flex items-center justify-between gap-2 mb-3">
+        <div class="min-w-0">
+          <span class="text-[10px] font-bold uppercase tracking-wider t-accent-text">Sostituisci Variante</span>
           <h3 id="swapModalTitle" class="text-base font-extrabold t-text-main font-display">Scegli un altro esercizio</h3>
         </div>
-        <button onclick="closeSwapModal()" class="w-8 h-8 rounded-lg t-bg-elevated t-text-sub">✕</button>
+        <button type="button" onclick="closeSwapModal()" aria-label="Chiudi sostituzione" class="w-9 h-9 shrink-0 rounded-xl t-bg-elevated t-text-sub hover:t-accent-bg flex items-center justify-center cursor-pointer">✕</button>
       </div>
       <div id="swapModalList" class="space-y-2 overflow-y-auto pr-1 flex-1"></div>
     </div>
   </div>
 
-  <div id="addExModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-md p-4" onclick="closeAddExerciseModal()">
-    <div class="t-bg-card border-2 t-border-strong rounded-2xl max-w-md w-full p-5 shadow-2xl" onclick="event.stopPropagation()">
+  <div id="addExModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-md p-3 sm:p-4" onclick="closeAddExerciseModal()" role="dialog" aria-modal="true" aria-labelledby="addExTitle">
+    <div class="t-bg-card border t-border-strong rounded-2xl max-w-md w-full p-4 sm:p-5 shadow-2xl max-h-[90dvh] overflow-y-auto" onclick="event.stopPropagation()">
       <div class="flex items-center justify-between mb-4">
-        <h3 class="text-base font-extrabold t-text-main font-display uppercase">+ Aggiungi Nuovo Esercizio</h3>
-        <button onclick="closeAddExerciseModal()" class="w-8 h-8 rounded-lg t-bg-elevated t-text-sub">✕</button>
+        <h3 id="addExTitle" class="text-base font-extrabold t-text-main font-display uppercase">+ Aggiungi Nuovo Esercizio</h3>
+        <button type="button" onclick="closeAddExerciseModal()" aria-label="Chiudi finestra" class="w-9 h-9 shrink-0 rounded-xl t-bg-elevated t-text-sub hover:t-accent-bg flex items-center justify-center cursor-pointer">✕</button>
       </div>
       <div class="space-y-3">
         <div>
@@ -2226,12 +2606,26 @@
     };
 
     // =========================================================================
-    // 4. STATO DELL'APPLICAZIONE, 4 TEMI & LOCALSTORAGE
+    // 4. STATO DELL'APPLICAZIONE, 3 TEMI (OBSIDIAN / AURORA / OLED) & STORAGE
     // =========================================================================
     const STORAGE_KEY = 'ironlog_pro_state_v3';
-    const THEME_UPGRADE_FLAG = 'ironlog_apex_theme_init_v4';
+    const THEME_UPGRADE_FLAG = 'ironlog_neon3_theme_v5';
+    const THEME_ORDER = ['obsidian', 'aurora', 'oled'];
+    const THEME_META = {
+      obsidian: { name: 'Obsidian', metaColor: '#060911' },
+      aurora: { name: 'Aurora', metaColor: '#070510' },
+      oled: { name: 'OLED Black', metaColor: '#000000' }
+    };
+
+    function normalizeTheme(themeKey) {
+      if (THEME_ORDER.includes(themeKey)) return themeKey;
+      if (themeKey === 'midnight') return 'aurora';
+      if (themeKey === 'cyber') return 'oled';
+      return 'obsidian';
+    }
+
     let state = {
-      theme: 'apex',
+      theme: 'obsidian',
       activeTab: 'catalog',
       selectedMuscle: 'tutti',
       selectedEquip: 'Tutti',
@@ -2252,16 +2646,17 @@
           const parsed = JSON.parse(raw);
           state = { ...state, ...parsed };
         }
-        // Attiva automaticamente il nuovo tema Black & Lime (Apex) al primo avvio del nuovo design
         if (!localStorage.getItem(THEME_UPGRADE_FLAG)) {
-          state.theme = 'apex';
+          state.theme = 'obsidian';
           localStorage.setItem(THEME_UPGRADE_FLAG, '1');
           localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } else {
+          state.theme = normalizeTheme(state.theme);
         }
       } catch (e) {
         console.warn('Errore lettura localStorage:', e);
       }
-      applyThemeToDOM(state.theme || 'apex');
+      applyThemeToDOM(state.theme || 'obsidian');
     }
 
     function saveLocalState() {
@@ -2276,53 +2671,35 @@
       }
     }
 
-    // Gestione Selettore 4 Temi
-    const THEME_META = {
-      apex: { icon: '🟢', name: 'Apex Lime', metaColor: '#050607' },
-      iron: { icon: '🔥', name: 'Iron', metaColor: '#090b10' },
-      cyber: { icon: '⚡', name: 'Cyber OLED', metaColor: '#000000' },
-      light: { icon: '☀️', name: 'Daylight', metaColor: '#f1f5f9' }
-    };
-
-    function toggleThemePopover(e) {
-      e.stopPropagation();
-      const pop = document.getElementById('themePopover');
-      pop.classList.toggle('hidden');
-    }
-
-    document.addEventListener('click', () => {
-      const pop = document.getElementById('themePopover');
-      if (pop && !pop.classList.contains('hidden')) pop.classList.add('hidden');
-    });
-
     function applyThemeToDOM(themeKey) {
-      const valid = ['apex', 'iron', 'cyber', 'light'].includes(themeKey) ? themeKey : 'apex';
+      const valid = normalizeTheme(themeKey);
       document.documentElement.setAttribute('data-theme', valid);
       const meta = THEME_META[valid];
-      const iconEl = document.getElementById('activeThemeIcon');
       const nameEl = document.getElementById('activeThemeName');
       const themeColorMeta = document.querySelector('meta[name="theme-color"]');
-      if (iconEl) iconEl.textContent = meta.icon;
       if (nameEl) nameEl.textContent = meta.name;
       if (themeColorMeta) themeColorMeta.setAttribute('content', meta.metaColor);
-
-      ['apex', 'iron', 'cyber', 'light'].forEach(k => {
-        const btn = document.getElementById(`themeOpt_${k}`);
-        if (!btn) return;
-        if (k === valid) {
-          btn.className = 'w-full flex items-center justify-between p-2.5 rounded-xl text-left transition t-accent-soft border t-accent-border';
-        } else {
-          btn.className = 'w-full flex items-center justify-between p-2.5 rounded-xl text-left transition hover:opacity-90 border border-transparent';
-        }
-      });
     }
 
     function setAppTheme(themeKey) {
-      state.theme = themeKey;
-      applyThemeToDOM(themeKey);
-      document.getElementById('themePopover')?.classList.add('hidden');
+      state.theme = normalizeTheme(themeKey);
+      applyThemeToDOM(state.theme);
       saveLocalState();
     }
+
+    function cycleTheme() {
+      const idx = THEME_ORDER.indexOf(normalizeTheme(state.theme));
+      const next = THEME_ORDER[(idx + 1) % THEME_ORDER.length];
+      setAppTheme(next);
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeSvgModal();
+        closeSwapModal();
+        closeAddExerciseModal();
+      }
+    });
 
     function getAllExercises() {
       const custom = Array.isArray(state.customExercises) ? state.customExercises : [];
@@ -2354,18 +2731,18 @@
       if (tab === 'catalog') {
         catView.classList.remove('hidden');
         planView.classList.add('hidden');
-        if (catBtn) catBtn.className = 'px-4 py-2 rounded-xl text-xs font-bold transition-all t-accent-bg shadow flex items-center gap-1.5';
-        if (planBtn) planBtn.className = 'px-4 py-2 rounded-xl text-xs font-bold transition-all t-text-muted hover:t-text-main flex items-center gap-1.5';
-        if (mobCat) mobCat.className = 'flex flex-col items-center justify-center py-1.5 rounded-xl t-accent-soft font-bold';
-        if (mobPlan) mobPlan.className = 'flex flex-col items-center justify-center py-1.5 rounded-xl t-text-muted font-semibold';
+        if (catBtn) catBtn.className = 'px-4 py-1.5 rounded-full text-xs font-bold transition-colors t-accent-bg flex items-center gap-1.5';
+        if (planBtn) planBtn.className = 'px-4 py-1.5 rounded-full text-xs font-bold transition-colors t-text-muted hover:t-text-main flex items-center gap-1.5';
+        if (mobCat) mobCat.className = 'mobile-nav-btn flex flex-col items-center justify-center py-1 rounded-xl t-accent-soft font-bold cursor-pointer';
+        if (mobPlan) mobPlan.className = 'mobile-nav-btn flex flex-col items-center justify-center py-1 rounded-xl t-text-muted font-semibold cursor-pointer';
         renderCatalog();
       } else {
         catView.classList.add('hidden');
         planView.classList.remove('hidden');
-        if (planBtn) planBtn.className = 'px-4 py-2 rounded-xl text-xs font-bold transition-all t-accent-bg shadow flex items-center gap-1.5';
-        if (catBtn) catBtn.className = 'px-4 py-2 rounded-xl text-xs font-bold transition-all t-text-muted hover:t-text-main flex items-center gap-1.5';
-        if (mobPlan) mobPlan.className = 'flex flex-col items-center justify-center py-1.5 rounded-xl t-accent-soft font-bold';
-        if (mobCat) mobCat.className = 'flex flex-col items-center justify-center py-1.5 rounded-xl t-text-muted font-semibold';
+        if (planBtn) planBtn.className = 'px-4 py-1.5 rounded-full text-xs font-bold transition-colors t-accent-bg flex items-center gap-1.5';
+        if (catBtn) catBtn.className = 'px-4 py-1.5 rounded-full text-xs font-bold transition-colors t-text-muted hover:t-text-main flex items-center gap-1.5';
+        if (mobPlan) mobPlan.className = 'mobile-nav-btn flex flex-col items-center justify-center py-1 rounded-xl t-accent-soft font-bold cursor-pointer';
+        if (mobCat) mobCat.className = 'mobile-nav-btn flex flex-col items-center justify-center py-1 rounded-xl t-text-muted font-semibold cursor-pointer';
         renderPlanner();
       }
     }
@@ -2375,8 +2752,8 @@
       const btn = document.getElementById('onlyRecordedBtn');
       if (btn) {
         btn.className = state.onlyRecorded
-          ? 'shrink-0 px-3.5 py-2.5 rounded-xl text-xs font-bold border t-accent-border t-accent-soft transition flex items-center gap-1.5'
-          : 'shrink-0 px-3.5 py-2.5 rounded-xl text-xs font-bold border t-input-border t-bg-base t-text-muted hover:t-text-main transition flex items-center gap-1.5';
+          ? 'shrink-0 px-3 sm:px-3.5 min-h-[40px] rounded-xl text-xs font-bold border t-accent-border t-accent-soft transition flex items-center gap-1.5 cursor-pointer'
+          : 'shrink-0 px-3 sm:px-3.5 min-h-[40px] rounded-xl text-xs font-bold border t-input-border t-bg-base t-text-muted hover:t-text-main transition flex items-center gap-1.5 cursor-pointer';
       }
       if (state.activeTab !== 'catalog') switchMainTab('catalog');
       else renderCatalog();
@@ -2394,22 +2771,22 @@
       mBar.innerHTML = MUSCLE_GROUPS.map(m => {
         const active = state.selectedMuscle === m.id;
         const count = m.id === 'tutti' ? all.length : all.filter(x => x.muscle === m.id).length;
-        return `<button onclick="setMuscleFilter('${m.id}')" class="shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 border ${
+        return `<button type="button" onclick="setMuscleFilter('${m.id}')" class="muscle-pill ${
           active
-            ? 't-accent-bg t-accent-border shadow-md'
-            : 't-bg-card t-text-sub t-border hover:t-border-strong'
+            ? 't-accent-bg border-transparent'
+            : 't-bg-card t-text-sub hover:t-border-strong'
         }">
-          <span>${m.icon}</span>
+          <span aria-hidden="true">${m.icon}</span>
           <span class="font-display uppercase tracking-wide">${m.label}</span>
-          <span class="text-[10px] px-1.5 py-0.2 rounded-full font-mono-num ${active ? 'bg-black/25' : 't-bg-elevated t-text-muted'}">${count}</span>
+          <span class="text-[10px] px-1.5 py-0.5 rounded-full font-mono-num leading-none ${active ? 'bg-black/25 text-white' : 't-bg-base t-text-muted'}">${count}</span>
         </button>`;
       }).join('');
 
       const eBar = document.getElementById('equipFilterBar');
       eBar.innerHTML = EQUIP_TYPES.map(eq => {
         const active = state.selectedEquip === eq;
-        return `<button onclick="setEquipFilter('${eq}')" class="shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold transition border ${
-          active ? 't-accent-soft t-accent-border' : 't-bg-base t-text-muted t-border hover:t-text-main'
+        return `<button type="button" onclick="setEquipFilter('${eq}')" class="equip-pill ${
+          active ? 't-accent-bg font-bold' : 'bg-transparent t-text-muted hover:t-text-main hover:bg-white/5'
         }">${eq}</button>`;
       }).join('');
     }
@@ -2462,69 +2839,74 @@
         const oneRm = calculate1RM(rec.weight, rec.reps);
 
         return `
-        <div id="card_${ex.id}" class="exercise-card t-bg-card border ${hasLoad ? 't-accent-border has-pr' : 't-border'} hover:t-border-strong rounded-2xl p-3.5 sm:p-4 flex flex-col justify-between group min-w-0">
+        <article id="card_${ex.id}" class="exercise-card t-bg-card border ${hasLoad ? 'has-pr' : 't-border'} p-3.5 sm:p-4 flex flex-col justify-between group min-w-0">
           <div class="min-w-0">
-            <!-- Header con Miniatura Biomeccanica HD Ingrandita e PR Badge -->
-            <div class="flex items-start gap-3 sm:gap-3.5 mb-3.5 min-w-0">
-              <button onclick="openSvgModal('${ex.id}')" title="Clicca per ingrandire lo schema biomeccanico" class="w-20 h-[60px] sm:w-24 sm:h-[68px] shrink-0 rounded-xl t-svg-box border t-border group-hover:t-accent-border p-1 flex items-center justify-center transition relative overflow-hidden shadow-inner">
+            <!-- Header con Miniatura Biomeccanica HD e PR Badge -->
+            <div class="flex items-start gap-3 mb-3 min-w-0">
+              <button type="button" onclick="openSvgModal('${ex.id}')" title="Ingrandisci schema biomeccanico" aria-label="Ingrandisci schema biomeccanico di ${ex.name.replace(/"/g, '&quot;')}" class="w-20 h-[60px] sm:w-24 sm:h-[68px] shrink-0 rounded-xl t-svg-box border t-border group-hover:t-accent-border p-1 flex items-center justify-center transition relative overflow-hidden shadow-inner cursor-pointer">
                 ${getExerciseSVG(ex.svgType)}
-                <span class="absolute bottom-1 right-1 w-4 h-4 rounded bg-black/65 text-[9px] text-white/80 flex items-center justify-center opacity-0 group-hover:opacity-100 transition">🔍</span>
+                <span class="absolute bottom-1 right-1 w-4 h-4 rounded bg-black/70 text-[9px] text-white/90 flex items-center justify-center opacity-0 group-hover:opacity-100 transition" aria-hidden="true">🔍</span>
               </button>
               <div class="flex-1 min-w-0">
                 <div class="flex items-center gap-1.5 flex-wrap mb-1">
-                  <span class="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded t-accent-soft">${ex.muscle}</span>
-                  <span class="text-[10px] font-semibold px-2 py-0.5 rounded t-bg-elevated t-text-sub border t-border">${ex.equip}</span>
-                  ${hasLoad ? `<span class="ml-auto text-[10px] font-extrabold px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-400 border border-amber-500/30">🏆 PR</span>` : ''}
+                  <span class="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full t-accent-soft">${ex.muscle}</span>
+                  <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full t-bg-base t-text-sub border t-border">${ex.equip}</span>
+                  <span id="pr_badge_${ex.id}" class="${hasLoad ? 'inline-flex' : 'hidden'} ml-auto text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-400/35 items-center gap-0.5">🏆 PR</span>
                 </div>
                 <h3 class="text-sm font-bold t-text-main leading-snug font-display break-words">${ex.name}</h3>
-                <p class="text-[11px] t-text-muted mt-0.5 line-clamp-1">${ex.target}</p>
+                <p class="text-[11px] t-text-muted mt-0.5 line-clamp-2">${ex.target}</p>
               </div>
             </div>
           </div>
 
           <!-- Controlli Ergonomici Sala Pesi: Peso Max & Ripetizioni -->
           <div class="t-bg-base border t-border rounded-xl p-2.5 sm:p-3 space-y-2.5 min-w-0">
-            <div class="grid grid-cols-2 gap-2 sm:gap-2.5">
+            <div class="grid grid-cols-2 gap-2">
               <!-- Peso Max -->
               <div class="min-w-0">
-                <label class="text-[10px] uppercase tracking-wider t-text-muted font-bold block mb-1 truncate">Peso Max (kg)</label>
+                <label for="input_w_${ex.id}" class="text-[10px] uppercase tracking-wider t-text-muted font-bold block mb-1 truncate">Peso Max (kg)</label>
                 <div class="flex items-center min-w-0">
-                  <button onclick="stepRecord('${ex.id}', 'weight', -2.5)" class="w-7 sm:w-8 h-9 shrink-0 t-bg-elevated hover:t-accent-bg border-y border-l t-input-border rounded-l-lg text-sm font-extrabold transition">-</button>
+                  <button type="button" aria-label="Riduci peso di 2.5 kg" onclick="stepRecord('${ex.id}', 'weight', -2.5)" class="step-btn shrink-0 t-bg-elevated hover:t-accent-bg border-y border-l t-input-border rounded-l-xl">-</button>
                   <input
+                    id="input_w_${ex.id}"
                     type="number"
+                    inputmode="decimal"
                     step="0.5"
                     placeholder="0"
                     value="${rec.weight !== undefined ? rec.weight : ''}"
                     oninput="updateRecord('${ex.id}', 'weight', this.value)"
-                    class="w-full min-w-0 h-9 t-bg-card border-y t-input-border text-center text-base font-extrabold t-accent-text font-mono-num focus:outline-none"
+                    class="step-input w-full min-w-0 h-[38px] t-bg-base border-y t-input-border text-center text-sm sm:text-base font-extrabold t-accent-text font-mono-num focus:outline-none"
                   />
-                  <button onclick="stepRecord('${ex.id}', 'weight', 2.5)" class="w-7 sm:w-8 h-9 shrink-0 t-bg-elevated hover:t-accent-bg border-y border-r t-input-border rounded-r-lg text-sm font-extrabold transition">+</button>
+                  <button type="button" aria-label="Aumenta peso di 2.5 kg" onclick="stepRecord('${ex.id}', 'weight', 2.5)" class="step-btn shrink-0 t-bg-elevated hover:t-accent-bg border-y border-r t-input-border rounded-r-xl">+</button>
                 </div>
               </div>
 
               <!-- Ripetizioni -->
               <div class="min-w-0">
-                <label class="text-[10px] uppercase tracking-wider t-text-muted font-bold block mb-1 truncate">Ripetizioni</label>
+                <label for="input_r_${ex.id}" class="text-[10px] uppercase tracking-wider t-text-muted font-bold block mb-1 truncate">Ripetizioni</label>
                 <div class="flex items-center min-w-0">
-                  <button onclick="stepRecord('${ex.id}', 'reps', -1)" class="w-7 sm:w-8 h-9 shrink-0 t-bg-elevated hover:t-accent-bg border-y border-l t-input-border rounded-l-lg text-sm font-extrabold transition">-</button>
+                  <button type="button" aria-label="Riduci ripetizioni di 1" onclick="stepRecord('${ex.id}', 'reps', -1)" class="step-btn shrink-0 t-bg-elevated hover:t-accent-bg border-y border-l t-input-border rounded-l-xl">-</button>
                   <input
+                    id="input_r_${ex.id}"
                     type="number"
+                    inputmode="numeric"
                     step="1"
                     placeholder="0"
                     value="${rec.reps !== undefined ? rec.reps : ''}"
                     oninput="updateRecord('${ex.id}', 'reps', this.value)"
-                    class="w-full min-w-0 h-9 t-bg-card border-y t-input-border text-center text-base font-extrabold t-text-main font-mono-num focus:outline-none"
+                    class="step-input w-full min-w-0 h-[38px] t-bg-base border-y t-input-border text-center text-sm sm:text-base font-extrabold t-text-main font-mono-num focus:outline-none"
                   />
-                  <button onclick="stepRecord('${ex.id}', 'reps', 1)" class="w-7 sm:w-8 h-9 shrink-0 t-bg-elevated hover:t-accent-bg border-y border-r t-input-border rounded-r-lg text-sm font-extrabold transition">+</button>
+                  <button type="button" aria-label="Aumenta ripetizioni di 1" onclick="stepRecord('${ex.id}', 'reps', 1)" class="step-btn shrink-0 t-bg-elevated hover:t-accent-bg border-y border-r t-input-border rounded-r-xl">+</button>
                 </div>
               </div>
             </div>
 
             <!-- Note & 1RM Stimato -->
-            <div class="flex items-center justify-between gap-2 pt-1.5 border-t t-border min-w-0">
+            <div class="flex items-center justify-between gap-2 pt-2 border-t t-border min-w-0">
               <input
                 type="text"
                 placeholder="Note (es. sedile 4, presa larga...)"
+                aria-label="Note esercizio"
                 value="${(rec.note || '').replace(/"/g, '&quot;')}"
                 oninput="updateRecord('${ex.id}', 'note', this.value)"
                 class="flex-1 min-w-0 bg-transparent text-[11px] t-text-sub placeholder-slate-500 focus:outline-none"
@@ -2534,7 +2916,7 @@
               </span>
             </div>
           </div>
-        </div>`;
+        </article>`;
       }).join('');
     }
 
@@ -2546,20 +2928,34 @@
       state.records[exId][field] = value;
       state.records[exId].updatedAt = new Date().toISOString();
 
-      if (field === 'weight' && parseFloat(value) > prevWeight) {
-        const card = document.getElementById(`card_${exId}`);
-        if (card) {
+      const newWeight = parseFloat(state.records[exId].weight) || 0;
+      const card = document.getElementById(`card_${exId}`);
+      if (card) {
+        if (newWeight > 0) {
+          card.classList.add('has-pr');
+          card.classList.remove('t-border');
+        } else {
+          card.classList.remove('has-pr');
+          card.classList.add('t-border');
+        }
+        if (field === 'weight' && newWeight > prevWeight) {
           card.classList.remove('pr-animate');
           void card.offsetWidth;
           card.classList.add('pr-animate');
         }
       }
 
+      const prBadge = document.getElementById(`pr_badge_${exId}`);
+      if (prBadge) {
+        prBadge.classList.toggle('hidden', newWeight <= 0);
+        prBadge.classList.toggle('inline-flex', newWeight > 0);
+      }
+
       const badge = document.getElementById(`onerm_${exId}`);
       if (badge) {
         const oneRm = calculate1RM(state.records[exId].weight, state.records[exId].reps);
         badge.textContent = `1RM: ${oneRm > 0 ? oneRm + ' kg' : '—'}`;
-        badge.className = `text-[11px] font-mono-num font-extrabold ${oneRm > 0 ? 'text-emerald-400' : 't-text-muted'}`;
+        badge.className = `shrink-0 text-[11px] font-mono-num font-extrabold ${oneRm > 0 ? 'text-emerald-400' : 't-text-muted'}`;
       }
       saveLocalState();
     }
@@ -2567,9 +2963,14 @@
     function stepRecord(exId, field, delta) {
       const current = parseFloat(state.records[exId]?.[field]) || 0;
       const next = Math.max(0, Number((current + delta).toFixed(1)));
+      const inputEl = document.getElementById(field === 'weight' ? `input_w_${exId}` : `input_r_${exId}`);
+      if (inputEl) inputEl.value = next;
       updateRecord(exId, field, next);
-      if (state.activeTab === 'catalog') renderCatalog();
-      else renderPlanner();
+      if (state.activeTab === 'catalog' && state.onlyRecorded && next <= 0) {
+        renderCatalog();
+      } else if (state.activeTab === 'planner') {
+        renderPlanner();
+      }
     }
 
     // =========================================================================
@@ -2701,7 +3102,7 @@
 
       container.className = days.length === 1
         ? 'grid grid-cols-1 max-w-3xl mx-auto gap-5 min-w-0'
-        : 'grid grid-cols-1 lg:grid-cols-3 gap-5 min-w-0';
+        : 'planner-days-grid';
 
       container.innerHTML = days.map((day, dIdx) => {
         const itemsHtml = day.exercises.map((defaultExId, slotIdx) => {
@@ -2711,44 +3112,50 @@
           if (!ex) return '';
           const rec = state.records[ex.id] || { weight: '', reps: '' };
           return `
-            <div class="t-bg-base border t-border rounded-xl p-2.5 flex items-center gap-2 sm:gap-2.5 min-w-0">
-              <button onclick="openSvgModal('${ex.id}')" class="w-12 h-10 sm:w-16 sm:h-12 shrink-0 rounded-lg t-svg-box border t-border p-1 flex items-center justify-center">
-                ${getExerciseSVG(ex.svgType)}
-              </button>
-              <div class="flex-1 min-w-0">
-                <div class="flex items-center gap-1 sm:gap-1.5 min-w-0">
-                  <span class="text-[10px] font-extrabold uppercase t-accent-text truncate">${ex.muscle}</span>
-                  <span class="text-[10px] t-text-muted font-mono-num shrink-0">• ${ex.sets || '3x10'}</span>
-                  <button onclick="openSwapModal('${state.activePlan}', ${dIdx}, ${slotIdx}, '${ex.id}')" title="Sostituisci variante" class="ml-auto shrink-0 text-[10px] px-1.5 py-0.5 rounded t-bg-elevated t-text-sub hover:t-accent-bg transition font-bold">
-                    🔄 Cambia
-                  </button>
+            <div class="t-bg-base border t-border rounded-xl p-2.5 sm:p-3 space-y-2.5 min-w-0">
+              <div class="flex items-start gap-2.5 min-w-0">
+                <button type="button" onclick="openSvgModal('${ex.id}')" aria-label="Ingrandisci schema di ${ex.name.replace(/"/g, '&quot;')}" class="w-14 h-11 shrink-0 rounded-lg t-svg-box border t-border p-1 flex items-center justify-center cursor-pointer">
+                  ${getExerciseSVG(ex.svgType)}
+                </button>
+                <div class="flex-1 min-w-0">
+                  <div class="flex items-center justify-between gap-1.5 flex-wrap mb-0.5">
+                    <div class="flex items-center gap-1.5 flex-wrap">
+                      <span class="text-[10px] font-extrabold uppercase tracking-wider px-1.5 py-0.5 rounded-full t-accent-soft">${ex.muscle}</span>
+                      <span class="text-[10px] t-text-muted font-mono-num font-semibold">${ex.sets || '3x10'}</span>
+                    </div>
+                    <button type="button" onclick="openSwapModal('${state.activePlan}', ${dIdx}, ${slotIdx}, '${ex.id}')" title="Sostituisci variante" class="shrink-0 text-[10px] px-2 py-0.5 rounded-full t-bg-elevated border t-border t-text-sub hover:t-accent-bg transition font-bold cursor-pointer">
+                      🔄 Cambia
+                    </button>
+                  </div>
+                  <div class="text-xs sm:text-sm font-bold t-text-main font-display leading-snug break-words">${ex.name}</div>
+                  <div class="text-[10px] t-text-muted leading-snug mt-0.5 line-clamp-1">${ex.target}</div>
                 </div>
-                <div class="text-xs font-bold t-text-main truncate font-display">${ex.name}</div>
-                <div class="text-[10px] t-text-muted truncate">${ex.target}</div>
               </div>
-              <div class="flex items-center gap-1 sm:gap-1.5 shrink-0">
-                <div class="text-center">
-                  <span class="text-[9px] t-text-muted font-bold block">KG</span>
+              <div class="grid grid-cols-2 gap-2 pt-2 border-t t-border">
+                <label class="flex items-center justify-between gap-2 t-bg-elevated border t-input-border rounded-lg px-2.5 py-1.5 min-w-0">
+                  <span class="text-[10px] t-text-muted font-bold uppercase shrink-0">KG</span>
                   <input
                     type="number"
+                    inputmode="decimal"
                     step="0.5"
                     placeholder="0"
                     value="${rec.weight !== undefined ? rec.weight : ''}"
                     oninput="updateRecord('${ex.id}', 'weight', this.value)"
-                    class="w-11 sm:w-12 t-bg-card border t-input-border rounded-lg py-1 text-center text-xs font-extrabold t-accent-text font-mono-num"
+                    class="w-full min-w-0 bg-transparent text-right text-xs sm:text-sm font-extrabold t-accent-text font-mono-num focus:outline-none"
                   />
-                </div>
-                <div class="text-center">
-                  <span class="text-[9px] t-text-muted font-bold block">REPS</span>
+                </label>
+                <label class="flex items-center justify-between gap-2 t-bg-elevated border t-input-border rounded-lg px-2.5 py-1.5 min-w-0">
+                  <span class="text-[10px] t-text-muted font-bold uppercase shrink-0">REPS</span>
                   <input
                     type="number"
+                    inputmode="numeric"
                     step="1"
                     placeholder="0"
                     value="${rec.reps !== undefined ? rec.reps : ''}"
                     oninput="updateRecord('${ex.id}', 'reps', this.value)"
-                    class="w-10 sm:w-11 t-bg-card border t-input-border rounded-lg py-1 text-center text-xs font-extrabold t-text-main font-mono-num"
+                    class="w-full min-w-0 bg-transparent text-right text-xs sm:text-sm font-extrabold t-text-main font-mono-num focus:outline-none"
                   />
-                </div>
+                </label>
               </div>
             </div>
           `;
@@ -3100,7 +3507,7 @@
         try {
           const userDocRef = doc(db, 'users', currentUser.uid);
           await setDoc(userDocRef, {
-            theme: state.theme || 'apex',
+            theme: normalizeTheme(state.theme || 'obsidian'),
             records: state.records || {},
             customExercises: state.customExercises || [],
             activePlan: state.activePlan || 'split3',
@@ -3139,7 +3546,7 @@
             const cloudData = snap.data();
             isApplyingRemote = true;
             if (cloudData.theme) {
-              state.theme = cloudData.theme;
+              state.theme = normalizeTheme(cloudData.theme);
               applyThemeToDOM(state.theme);
             }
             state.records = { ...(state.records || {}), ...(cloudData.records || {}) };
