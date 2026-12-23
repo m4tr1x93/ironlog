@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ironlog-pro-v4';
+const CACHE_NAME = 'ironlog-pro-v5';
 const APP_SHELL = [
   '/',
   '/index.html',
